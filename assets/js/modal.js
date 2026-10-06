@@ -1,0 +1,151 @@
+/**
+ * PORTAL CAMPO ESCOLA DIGITAL (PCED) - MODAL & DIALOG ENGINE
+ * Gerencia Termo Jurídico, Cadastro de Acesso RV e Modais do Sistema
+ */
+
+class PCEDModalManager {
+  constructor() {
+    this.initLegalModal();
+    this.initAuthModal();
+    this.initDrawerCloseHandlers();
+  }
+
+  initLegalModal() {
+    const legalOverlay = document.getElementById("legalModalOverlay");
+    const openBtns = document.querySelectorAll(".btn-open-legal");
+    const closeBtn = document.getElementById("legalModalClose");
+    const acceptBtn = document.getElementById("legalModalAccept");
+
+    if (!legalOverlay) return;
+
+    openBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.populateLegalContent();
+        legalOverlay.classList.add("active");
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        legalOverlay.classList.remove("active");
+      });
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", () => {
+        legalOverlay.classList.remove("active");
+      });
+    }
+
+    legalOverlay.addEventListener("click", (e) => {
+      if (e.target === legalOverlay) {
+        legalOverlay.classList.remove("active");
+      }
+    });
+  }
+
+  populateLegalContent() {
+    const bodyEl = document.getElementById("legalModalBody");
+    if (!bodyEl) return;
+
+    const data = PCED_DATA.legalInstrument;
+    bodyEl.innerHTML = `
+      <div style="background:rgba(245, 158, 11, 0.08); border-left:3px solid var(--color-primary); padding:14px; margin-bottom:20px; border-radius:0 8px 8px 0;">
+        <h4 style="color:#ffffff; font-size:1.05rem; margin-bottom:4px;">${data.titulo}</h4>
+        <p style="font-size:0.78rem; color:var(--color-primary-light); font-family:var(--font-mono);">${data.versao}</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px; font-size:0.85rem; line-height:1.6; color:#cbd5e1;">
+        ${data.artigos.map(art => `
+          <div>
+            <strong style="color:#ffffff;">${art.num}:</strong>
+            <p style="margin-top:4px;">${art.texto}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  initAuthModal() {
+    const authOverlay = document.getElementById("authModalOverlay");
+    const openBtns = document.querySelectorAll(".btn-open-auth");
+    const closeBtn = document.getElementById("authModalClose");
+    const authForm = document.getElementById("authForm");
+
+    if (!authOverlay) return;
+
+    openBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        authOverlay.classList.add("active");
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        authOverlay.classList.remove("active");
+      });
+    }
+
+    authOverlay.addEventListener("click", (e) => {
+      if (e.target === authOverlay) {
+        authOverlay.classList.remove("active");
+      }
+    });
+
+    if (authForm) {
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = document.getElementById("authName") ? document.getElementById("authName").value : "Usuário";
+        const perfil = document.getElementById("authProfile") ? document.getElementById("authProfile").value : "Estudante";
+
+        // Salva estado de autenticação no sessionStorage
+        sessionStorage.setItem("pced_user", JSON.stringify({ nome, perfil, loggedIn: true }));
+
+        // Atualiza interface do usuário
+        this.updateAuthStatusInUi(nome);
+        authOverlay.classList.remove("active");
+
+        alert(`Bem-vindo(a), ${nome}! Seu acesso aos Ambientes Imersivos em RV de Alta Resolução foi ativado com sucesso.`);
+      });
+    }
+  }
+
+  updateAuthStatusInUi(userName) {
+    const authBtns = document.querySelectorAll(".btn-auth-header");
+    authBtns.forEach(btn => {
+      btn.innerHTML = `<span>👤</span> ${userName} (Logado)`;
+      btn.classList.add("btn-cyan");
+      btn.classList.remove("btn-primary");
+    });
+  }
+
+  initDrawerCloseHandlers() {
+    const closeBtn = document.getElementById("fieldDrawerCloseBtn");
+    const overlay = document.getElementById("fieldDrawerOverlay");
+
+    if (closeBtn && overlay) {
+      closeBtn.addEventListener("click", () => {
+        overlay.classList.remove("open");
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove("open");
+        }
+      });
+    }
+
+    // Tecla Escape para fechar tudo
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (overlay) overlay.classList.remove("open");
+        const legalOverlay = document.getElementById("legalModalOverlay");
+        if (legalOverlay) legalOverlay.classList.remove("active");
+        const authOverlay = document.getElementById("authModalOverlay");
+        if (authOverlay) authOverlay.classList.remove("active");
+      }
+    });
+  }
+}
