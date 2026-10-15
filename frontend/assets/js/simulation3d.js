@@ -3,7 +3,7 @@
  * Simulação Cinemática do Bombeio Mecânico (BM) e Estação de Gás com Carta Dinamométrica
  */
 
-class PCEDDigitalTwinSimulation {
+export class PCEDDigitalTwinSimulation {
   constructor() {
     this.canvas = document.getElementById("pcedSimCanvas");
     this.dynCanvas = document.getElementById("dynamometerCanvas");

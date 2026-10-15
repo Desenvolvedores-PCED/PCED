@@ -1,0 +1,15 @@
+{
+  "name": "pced-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Front-end da Plataforma PCED e do Grupo de Pesquisa Petro-Energia",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.3.4"
+  }
+}

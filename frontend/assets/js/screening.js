@@ -3,10 +3,10 @@
  * Simulador de Screening de Novos Usos dos Reservatórios Geológicos
  */
 
-class GeologicalScreeningSimulator {
-  constructor() {
-    this.technologies = PCED_DATA.screeningTechnologies;
-    this.fields = PCED_DATA.fields;
+export class GeologicalScreeningSimulator {
+  constructor(data) {
+    this.technologies = data.screeningTechnologies;
+    this.fields = data.fields;
     this.selectedField = "miranga"; // Default com alto potencial CCUS
     
     // Pesos Padrão (1 a 5 ou 0 a 100%)

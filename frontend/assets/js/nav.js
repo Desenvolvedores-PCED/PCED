@@ -2,7 +2,7 @@
  * Cabeçalho responsivo: escolhe o modo que cabe na largura atual
  * (completo, sem ícones ou recolhido em menu) e controla o menu recolhido.
  */
-document.addEventListener("DOMContentLoaded", () => {
+export function initHeaderNav() {
   const header = document.querySelector(".site-header");
   const inner = header && header.querySelector(".header-inner");
   const toggle = header && header.querySelector(".nav-toggle");
@@ -47,4 +47,4 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (e) => {
     if (!header.contains(e.target)) setOpen(false);
   });
-});
+}

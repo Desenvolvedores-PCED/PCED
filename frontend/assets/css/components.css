@@ -722,3 +722,20 @@
     height: min(540px, calc(100vh - 96px));
   }
 }
+
+/* Aviso de falha ao carregar dados da API */
+.api-error-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2500;
+  width: min(560px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: #1f1216;
+  color: #fecaca;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-lg);
+}

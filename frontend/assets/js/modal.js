@@ -3,8 +3,11 @@
  * Gerencia Termo Jurídico, Cadastro de Acesso RV e Modais do Sistema
  */
 
-class PCEDModalManager {
-  constructor() {
+import { registerRvAccess } from "./api.js";
+
+export class PCEDModalManager {
+  constructor(legalInstrument = null) {
+    this.legalInstrument = legalInstrument;
     this.initLegalModal();
     this.initAuthModal();
     this.initDrawerCloseHandlers();
@@ -46,9 +49,9 @@ class PCEDModalManager {
 
   populateLegalContent() {
     const bodyEl = document.getElementById("legalModalBody");
-    if (!bodyEl) return;
+    const data = this.legalInstrument;
+    if (!bodyEl || !data) return;
 
-    const data = PCED_DATA.legalInstrument;
     bodyEl.innerHTML = `
       <div style="background:rgba(245, 158, 11, 0.08); border-left:3px solid var(--color-primary); padding:14px; margin-bottom:20px; border-radius:0 8px 8px 0;">
         <h4 style="color:#ffffff; font-size:1.05rem; margin-bottom:4px;">${data.titulo}</h4>
@@ -93,20 +96,42 @@ class PCEDModalManager {
     });
 
     if (authForm) {
-      authForm.addEventListener("submit", (e) => {
+      authForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const nome = document.getElementById("authName") ? document.getElementById("authName").value : "Usuário";
-        const perfil = document.getElementById("authProfile") ? document.getElementById("authProfile").value : "Estudante";
+        const submitBtn = authForm.querySelector('[type="submit"]');
+        const payload = Object.fromEntries(new FormData(authForm));
+        payload.origem = document.body.dataset.page || "";
 
-        // Salva estado de autenticação no sessionStorage
-        sessionStorage.setItem("pced_user", JSON.stringify({ nome, perfil, loggedIn: true }));
+        submitBtn.disabled = true;
+        try {
+          const registration = await registerRvAccess(payload);
 
-        // Atualiza interface do usuário
-        this.updateAuthStatusInUi(nome);
-        authOverlay.classList.remove("active");
+          // Salva estado de autenticação no sessionStorage
+          sessionStorage.setItem("pced_user", JSON.stringify({
+            nome: registration.nome,
+            perfil: registration.perfil,
+            loggedIn: true
+          }));
 
-        alert(`Bem-vindo(a), ${nome}! Seu acesso aos Ambientes Imersivos em RV de Alta Resolução foi ativado com sucesso.`);
+          // Atualiza interface do usuário
+          this.updateAuthStatusInUi(registration.nome);
+          authOverlay.classList.remove("active");
+          authForm.reset();
+
+          alert(`Bem-vindo(a), ${registration.nome}! Seu acesso aos Ambientes Imersivos em RV de Alta Resolução foi ativado com sucesso.`);
+        } catch (err) {
+          console.error(err);
+          alert(err.message || "Não foi possível concluir o cadastro. Tente novamente.");
+        } finally {
+          submitBtn.disabled = false;
+        }
       });
+    }
+
+    // Mantém o estado de cadastro entre páginas da mesma sessão
+    const savedUser = JSON.parse(sessionStorage.getItem("pced_user") || "null");
+    if (savedUser && savedUser.loggedIn) {
+      this.updateAuthStatusInUi(savedUser.nome);
     }
   }
 

@@ -3,10 +3,10 @@
  * Mapa Espacial Interativo da Bacia do Recôncavo e Sumário de Categorias Dinâmico
  */
 
-class ReconcavoGISMap {
-  constructor() {
+export class ReconcavoGISMap {
+  constructor(fields) {
     this.svgContainer = document.getElementById("reconcavoMapSvg");
-    this.fields = PCED_DATA.fields;
+    this.fields = fields;
     this.currentCategory = "all";
     this.currentMethod = "all";
     this.activeLayers = {
@@ -553,3 +553,8 @@ function askAiAboutField(fieldName) {
     window.pcedAiChat.sendUserPrompt(`Explique os aspectos técnicos, histórico de produção e método de elevação do ${fieldName}.`);
   }
 }
+
+// Usadas pelos botões (onclick) do HTML gerado na gaveta do campo
+window.toggleAudioSimulation = toggleAudioSimulation;
+window.openSimulatorWithField = openSimulatorWithField;
+window.askAiAboutField = askAiAboutField;

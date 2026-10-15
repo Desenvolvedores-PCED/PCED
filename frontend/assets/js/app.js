@@ -1,43 +1,14 @@
 /**
  * PORTAL CAMPO ESCOLA DIGITAL (PCED) - MAIN APPLICATION ORCHESTRATOR
- * Suporta navegação modular na plataforma PCED e páginas integradas
+ * Renderizadores das seções alimentadas pela API do back-end Django
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Renderiza componentes presentes na página atual
-  renderResearchTeam();
-  renderSponsors();
-  renderThematicModules();
-  renderRegulatoryMilestones();
-  renderCollaborationDemands();
-
-  // Inicializa motores interativos se os elementos correspondentes existirem
-  if (document.getElementById("reconcavoMapSvg")) {
-    window.pcedGisMap = new ReconcavoGISMap();
-  }
-
-  if (document.getElementById("pcedSimCanvas")) {
-    window.pcedSimInstance = new PCEDDigitalTwinSimulation();
-  }
-
-  if (document.getElementById("screeningRadarSvg")) {
-    window.pcedScreeningInstance = new GeologicalScreeningSimulator();
-  }
-
-  if (document.getElementById("aiChatDrawer")) {
-    window.pcedAiChat = new PCEDAIAssistant();
-  }
-
-  window.pcedModals = new PCEDModalManager();
-
-  // Navegação suave em âncoras na mesma página
-  setupSmoothScrollNav();
-});
+import { expressInterest } from "./api.js";
 
 /**
  * Navegação suave em links de âncoras da página PCED
  */
-function setupSmoothScrollNav() {
+export function setupSmoothScrollNav() {
   const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
   navLinks.forEach(link => {
     link.addEventListener("click", (e) => {
@@ -56,11 +27,11 @@ function setupSmoothScrollNav() {
 /**
  * Renderiza Membros do Grupo de Pesquisa
  */
-function renderResearchTeam() {
+export function renderResearchTeam(data) {
   const teamGrid = document.getElementById("researchTeamGrid");
-  if (!teamGrid || !window.PCED_DATA) return;
+  if (!teamGrid) return;
 
-  teamGrid.innerHTML = PCED_DATA.researchTeam.map(member => `
+  teamGrid.innerHTML = data.researchTeam.map(member => `
     <div class="card-glass" style="display:flex; flex-direction:column; justify-content:space-between;">
       <div>
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
@@ -76,7 +47,7 @@ function renderResearchTeam() {
           ${member.bio}
         </p>
       </div>
-      <div style="border-top:1px solid var(--border-subtle); padding-top:10px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="border-top:1px solid var(--border-subtle); padding-top:10px; margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
         <span style="font-size:0.72rem; color:var(--text-dim);">${member.instituicao}</span>
         <span class="badge badge-method">${member.area}</span>
       </div>
@@ -87,12 +58,12 @@ function renderResearchTeam() {
 /**
  * Renderiza Patrocinadores e Apoiadores
  */
-function renderSponsors() {
+export function renderSponsors(data) {
   const sponsorsRow = document.getElementById("sponsorsRow");
-  if (!sponsorsRow || !window.PCED_DATA) return;
+  if (!sponsorsRow) return;
 
-  sponsorsRow.innerHTML = PCED_DATA.sponsors.map(sp => `
-    <div style="background:rgba(255, 255, 255, 0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 20px; display:flex; align-items:center; gap:12px; min-width:180px;">
+  sponsorsRow.innerHTML = data.sponsors.map(sp => `
+    <div style="background:rgba(255, 255, 255, 0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 20px; display:flex; align-items:center; gap:12px; min-width:180px; flex:1 1 180px;">
       <div style="width:10px; height:10px; border-radius:50%; background:var(--color-primary);"></div>
       <div>
         <div style="font-weight:700; color:#ffffff; font-size:0.95rem;">${sp.nome}</div>
@@ -105,11 +76,11 @@ function renderSponsors() {
 /**
  * Renderiza os 11 Eixos Temáticos Transversais
  */
-function renderThematicModules() {
+export function renderThematicModules(data) {
   const container = document.getElementById("thematicModulesAccordion");
-  if (!container || !window.PCED_DATA) return;
+  if (!container) return;
 
-  container.innerHTML = PCED_DATA.thematicModules.map(mod => `
+  container.innerHTML = data.thematicModules.map(mod => `
     <div class="card-glass" style="margin-bottom:12px; padding:18px;">
       <details style="cursor:pointer;">
         <summary style="display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:space-between; align-items:center; outline:none;">
@@ -140,11 +111,11 @@ function renderThematicModules() {
 /**
  * Renderiza Ritos Regulatórios ANP
  */
-function renderRegulatoryMilestones() {
+export function renderRegulatoryMilestones(data) {
   const timeline = document.getElementById("regulatoryTimelineContainer");
-  if (!timeline || !window.PCED_DATA) return;
+  if (!timeline) return;
 
-  timeline.innerHTML = PCED_DATA.regulatoryMilestones.map((milestone, idx) => `
+  timeline.innerHTML = data.regulatoryMilestones.map((milestone, idx) => `
     <div class="card-glass" style="margin-bottom:16px; position:relative;">
       <div style="display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:10px;">
@@ -178,11 +149,11 @@ function renderRegulatoryMilestones() {
 /**
  * Renderiza Mercado de Demandas e Colaboração
  */
-function renderCollaborationDemands() {
+export function renderCollaborationDemands(data) {
   const container = document.getElementById("demandsListContainer");
-  if (!container || !window.PCED_DATA) return;
+  if (!container) return;
 
-  container.innerHTML = PCED_DATA.collaborationDemands.map(dem => `
+  container.innerHTML = data.collaborationDemands.map(dem => `
     <div class="card-glass" style="margin-bottom:16px; border-left:4px solid var(--color-cyan);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
         <div>
@@ -197,12 +168,30 @@ function renderCollaborationDemands() {
       </p>
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px;">
         <span style="font-size:0.75rem; color:var(--text-muted);">
-          💬 ${dem.interessados} grupos interessados
+          💬 <span data-interest-count>${dem.interessados}</span> grupos interessados
         </span>
-        <button class="btn btn-outline btn-sm" onclick="alert('Manifestação de interesse enviada!')">
+        <button class="btn btn-outline btn-sm" data-demand-id="${dem.id}">
           Manifestar Interesse
         </button>
       </div>
     </div>
   `).join("");
+
+  container.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-demand-id]");
+    if (!btn || btn.disabled) return;
+
+    btn.disabled = true;
+    try {
+      const result = await expressInterest(btn.dataset.demandId);
+      const card = btn.closest(".card-glass");
+      const counter = card && card.querySelector("[data-interest-count]");
+      if (counter) counter.textContent = result.interessados;
+      btn.textContent = "Interesse Registrado ✔";
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      alert("Não foi possível registrar o interesse agora. Tente novamente.");
+    }
+  });
 }

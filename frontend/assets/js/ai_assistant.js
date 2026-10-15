@@ -3,7 +3,7 @@
  * Chatbot Especialista Técnico em Petróleo, Bacia do Recôncavo, Elevação e Regulação ANP
  */
 
-class PCEDAIAssistant {
+export class PCEDAIAssistant {
   constructor() {
     this.drawer = document.getElementById("aiChatDrawer");
     this.messagesContainer = document.getElementById("aiChatMessages");
