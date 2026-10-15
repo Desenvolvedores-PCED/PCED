@@ -1,6 +1,7 @@
 import json
 from io import StringIO
 
+from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -86,3 +87,11 @@ class DemandInterestApiTests(SeededTestCase):
         response = self.client.get(reverse("portal:demand-interest", args=["dem-101"]))
 
         self.assertEqual(response.status_code, 405)
+
+
+class HomeRedirectTests(TestCase):
+    def test_root_redirects_to_frontend(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], settings.FRONTEND_URL)
