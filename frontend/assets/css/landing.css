@@ -8,10 +8,6 @@
   --section-space: clamp(64px, 9vw, 112px);
 }
 
-html:has(body.landing) {
-  scroll-padding-top: var(--header-height);
-}
-
 .skip-link {
   position: fixed;
   top: 12px;
@@ -29,15 +25,6 @@ html:has(body.landing) {
 
 .skip-link:focus {
   transform: translateY(0);
-}
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 .landing :focus-visible {
@@ -82,72 +69,14 @@ html:has(body.landing) {
   -webkit-backdrop-filter: blur(16px);
 }
 
-.landing-brand-name {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-strong);
-  white-space: nowrap;
-}
-
-.landing-brand-name strong {
-  font-weight: 800;
-  background: linear-gradient(90deg, var(--color-primary-light), var(--color-cyan-light));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.landing-nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0 auto;
-}
-
-.landing-nav-link {
-  position: relative;
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
-  color: var(--text-main);
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
+/* Abas sobre o carrossel: sombra leve para ler sobre a foto */
+.landing .landing-header .primary-nav-link {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
-.landing .landing-header.is-scrolled .landing-nav-link,
-.landing .landing-header.nav-open .landing-nav-link {
+.landing .landing-header.is-scrolled .primary-nav-link,
+.landing .landing-header.nav-open .primary-nav-link {
   text-shadow: none;
-}
-
-.landing-nav-link::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 3px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-primary);
-  transform: scaleX(0);
-  transition: transform var(--transition-base);
-}
-
-.landing-nav-link:hover {
-  color: var(--text-strong);
-  background: var(--tint-2);
-}
-
-.landing-nav-link.is-active {
-  color: var(--text-strong);
-}
-
-.landing-nav-link.is-active::after {
-  transform: scaleX(1);
 }
 
 .landing-header-cta {
@@ -156,57 +85,11 @@ html:has(body.landing) {
   font-size: 0.88rem;
 }
 
-/* Tablet: abas continuam lado a lado; o CTA fica no carrossel */
+/* Tablet: o CTA do cabeçalho sai para as abas caberem (ele está no carrossel) */
 @media (min-width: 769px) and (max-width: 1023px) {
-  .landing .header-collapse {
-    margin-left: 12px;
-  }
-
-  .landing-nav-link {
-    padding: 8px 10px;
-    font-size: 0.86rem;
-  }
-
-  .landing-nav-link::after {
-    left: 10px;
-    right: 10px;
-  }
-
   .landing .header-collapse .header-actions {
     display: none;
   }
-}
-
-/* Celular: menu hambúrguer */
-.landing .site-header.nav-compact .landing-nav {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
-  margin: 0;
-}
-
-.landing .site-header.nav-compact .landing-nav-link {
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  font-size: 1rem;
-}
-
-.landing .site-header.nav-compact .landing-nav-link::after {
-  left: 0;
-  right: auto;
-  top: 12px;
-  bottom: 12px;
-  width: 3px;
-  height: auto;
-  transform: scaleY(0);
-}
-
-.landing .site-header.nav-compact .landing-nav-link.is-active {
-  background: rgba(245, 158, 11, 0.08);
-}
-
-.landing .site-header.nav-compact .landing-nav-link.is-active::after {
-  transform: scaleY(1);
 }
 
 /* ==========================================================================
@@ -991,13 +874,6 @@ html:has(body.landing) {
 }
 
 @media (max-width: 768px) {
-  .landing-brand-name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 1.02rem;
-  }
-
   .hero-carousel {
     min-height: 580px;
   }

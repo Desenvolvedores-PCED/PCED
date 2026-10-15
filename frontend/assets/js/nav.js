@@ -1,6 +1,6 @@
 /**
  * Cabeçalho responsivo: escolhe o modo que cabe na largura atual
- * (completo, sem ícones ou recolhido em menu) e controla o menu recolhido.
+ * (completo ou recolhido em menu) e controla o menu recolhido.
  *
  * Com `mobileQuery`, o menu só recolhe quando a media query casa
  * (ex.: celulares) e as abas ficam sempre lado a lado nas demais larguras.
@@ -21,11 +21,9 @@ export function initHeaderNav({ mobileQuery } = {}) {
   const overflows = () => inner.scrollWidth > inner.clientWidth + 1;
 
   const fitHeader = () => {
-    header.classList.remove("nav-tight", "nav-compact");
+    header.classList.remove("nav-compact");
     if (!overflows()) return setOpen(false);
-    header.classList.add("nav-tight");
-    if (!overflows()) return setOpen(false);
-    header.classList.replace("nav-tight", "nav-compact");
+    header.classList.add("nav-compact");
   };
 
   if (mobileQuery) {
@@ -60,4 +58,45 @@ export function initHeaderNav({ mobileQuery } = {}) {
   document.addEventListener("click", (e) => {
     if (!header.contains(e.target)) setOpen(false);
   });
+}
+
+/* --------------------------------------------------------------------------
+   Aba ativa conforme a seção visível
+   -------------------------------------------------------------------------- */
+export function initScrollSpy() {
+  const links = [...document.querySelectorAll(".primary-nav-link[href^='#']")];
+  const sections = links
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  const setActive = (id) => {
+    links.forEach(link => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  // Ativa a última seção cujo topo já passou de 40% da tela; no fim da
+  // página, a última seção (curta demais para chegar a essa linha).
+  // Antes da primeira seção (ex.: carrossel da landing) nenhuma aba fica ativa.
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const line = window.innerHeight * 0.4;
+    let current = null;
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= line) current = section.id;
+    });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && sections.length) current = sections[sections.length - 1].id;
+    setActive(current);
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 }

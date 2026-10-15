@@ -7,18 +7,18 @@ import {
   renderCollaborationDemands,
   renderRegulatoryMilestones,
   renderThematicModules,
-  setupSmoothScrollNav,
 } from "../app.js";
 import { PCEDAIAssistant } from "../ai_assistant.js";
 import { ReconcavoGISMap } from "../map.js";
 import { PCEDModalManager } from "../modal.js";
-import { initHeaderNav } from "../nav.js";
+import { initHeaderNav, initScrollSpy } from "../nav.js";
 import { initThemeToggle } from "../theme.js";
 import { GeologicalScreeningSimulator } from "../screening.js";
 
 initThemeToggle();
-initHeaderNav();
-setupSmoothScrollNav();
+// Abas lado a lado; hambúrguer só no celular
+initHeaderNav({ mobileQuery: "(max-width: 768px)" });
+initScrollSpy();
 
 // Modais e assistente funcionam mesmo antes (ou sem) os dados da API
 const modals = new PCEDModalManager();

@@ -7,14 +7,13 @@ import { LoopCarousel } from "../carousel.js";
 import {
   initHeaderScrollState,
   initReveal,
-  initScrollSpy,
   renderLoadFailure,
   renderPartners,
   renderPublications,
   renderStats,
   renderTeam,
 } from "../landing.js";
-import { initHeaderNav } from "../nav.js";
+import { initHeaderNav, initScrollSpy } from "../nav.js";
 import { initThemeToggle } from "../theme.js";
 
 initThemeToggle();

@@ -136,9 +136,18 @@ export class PCEDModalManager {
   }
 
   updateAuthStatusInUi(userName) {
+    // Só o primeiro nome no botão, para o cabeçalho não crescer; o nome completo fica no título
+    const firstName = String(userName).trim().split(/\s+/)[0] || userName;
     const authBtns = document.querySelectorAll(".btn-auth-header");
     authBtns.forEach(btn => {
-      btn.innerHTML = `<span>👤</span> ${userName} (Logado)`;
+      const icon = document.createElement("span");
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = "👤";
+      const label = document.createElement("span");
+      label.className = "auth-label";
+      label.textContent = firstName;
+      btn.replaceChildren(icon, " ", label);
+      btn.title = `Conectado como ${userName}`;
       btn.classList.add("btn-cyan");
       btn.classList.remove("btn-primary");
     });

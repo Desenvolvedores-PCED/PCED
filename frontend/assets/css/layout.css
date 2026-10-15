@@ -11,6 +11,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   color-scheme: dark;
 }
 
@@ -52,6 +53,16 @@ body::before {
   padding: 0 24px;
   position: relative;
   z-index: 1;
+}
+
+/* Texto só para leitores de tela */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -132,6 +143,175 @@ img.logo-on-dark {
 
 img.logo-on-light {
   display: var(--logo-on-light-display);
+}
+
+/* ==========================================================================
+   MARCA E ABAS PRINCIPAIS (landing e plataforma)
+   Abas lado a lado; o menu hambúrguer (.nav-compact) só no celular.
+   ========================================================================== */
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.brand-name strong {
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-cyan-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-context {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: var(--tint-1);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 auto;
+}
+
+.primary-nav-link {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.primary-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+}
+
+.primary-nav-link:hover {
+  color: var(--text-strong);
+  background: var(--tint-2);
+}
+
+.primary-nav-link.is-active {
+  color: var(--text-strong);
+}
+
+.primary-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Tablet: abas ainda lado a lado, mais compactas */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .header-collapse {
+    margin-left: 12px;
+  }
+
+  .primary-nav-link {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+
+  .primary-nav-link::after {
+    left: 10px;
+    right: 10px;
+  }
+}
+
+/* Celular: abas empilhadas dentro do menu hambúrguer */
+.site-header.nav-compact .primary-nav {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0;
+}
+
+.site-header.nav-compact .primary-nav-link {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+}
+
+.site-header.nav-compact .primary-nav-link::after {
+  left: 0;
+  right: auto;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  height: auto;
+  transform: scaleY(0);
+}
+
+.site-header.nav-compact .primary-nav-link.is-active {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.site-header.nav-compact .primary-nav-link.is-active::after {
+  transform: scaleY(1);
+}
+
+@media (max-width: 768px) {
+  .brand-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.02rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Cabeçalho da plataforma (pced.html)
+   -------------------------------------------------------------------------- */
+.platform-header .header-actions {
+  gap: 8px;
+}
+
+.platform-header .btn-auth-header,
+.platform-header .header-legal {
+  white-space: nowrap;
+}
+
+/* Tablet: só o símbolo da marca, sem o termo (está no mapa e no rodapé)
+   e o acesso apenas com ícone, para as abas caberem lado a lado */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .platform-header .brand-name,
+  .platform-header .header-legal,
+  .platform-header .auth-label {
+    display: none;
+  }
+
+  .platform-header .btn-auth-header {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .platform-header .brand-context {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -252,51 +432,6 @@ img.logo-on-light {
   font-size: 0.72rem;
   color: var(--text-muted);
   letter-spacing: 0.01em;
-}
-
-/* Nav Menu Tabs */
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--bg-glass);
-  padding: 4px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle);
-}
-
-.nav-tab-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-soft);
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: var(--transition-fast);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav-tab-btn:hover {
-  color: var(--text-main);
-  background: var(--tint-1);
-}
-
-.nav-tab-btn.active {
-  color: #0a0e17;
-  background: var(--color-primary);
-  font-weight: 600;
-  box-shadow: 0 2px 10px var(--color-primary-glow);
-}
-
-.nav-tab-btn.active .tab-icon {
-  filter: brightness(0.2);
 }
 
 /* Header Action Right */
@@ -444,10 +579,6 @@ main {
   margin-left: 24px;
 }
 
-.header-collapse .nav-menu {
-  margin: 0 auto;
-}
-
 .header-collapse .header-actions {
   margin-left: auto;
 }
@@ -573,12 +704,7 @@ main {
   gap: 24px;
 }
 
-/* Header modes set by nav.js when the full header does not fit:
-   .nav-tight hides the nav icons, .nav-compact collapses into a menu */
-.site-header.nav-tight .nav-tab-btn > span:first-child {
-  display: none;
-}
-
+/* Modo recolhido (.nav-compact), ligado por nav.js */
 .site-header.nav-compact .nav-toggle {
   display: inline-flex;
 }
@@ -607,20 +733,6 @@ main {
 
 .site-header.nav-compact.nav-open .header-collapse {
   display: flex;
-}
-
-.site-header.nav-compact .nav-menu {
-  margin: 0;
-  flex-direction: column;
-  align-items: stretch;
-  border-radius: var(--radius-lg);
-  padding: 6px;
-}
-
-.site-header.nav-compact .nav-tab-btn {
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  font-size: 0.95rem;
 }
 
 .site-header.nav-compact .header-actions {

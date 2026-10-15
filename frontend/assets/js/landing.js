@@ -28,44 +28,6 @@ export function initHeaderScrollState() {
   update();
 }
 
-export function initScrollSpy() {
-  const links = [...document.querySelectorAll(".landing-nav-link[href^='#']")];
-  const sections = links
-    .map(link => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-
-  const setActive = (id) => {
-    links.forEach(link => {
-      const active = link.getAttribute("href") === `#${id}`;
-      link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  };
-
-  // Ativa a última seção cujo topo já passou de 40% da tela; no fim da
-  // página, a última seção (curta demais para chegar a essa linha).
-  // No topo (carrossel) nenhuma aba fica ativa.
-  let frame = 0;
-  const update = () => {
-    frame = 0;
-    const line = window.innerHeight * 0.4;
-    let current = null;
-    sections.forEach(section => {
-      if (section.getBoundingClientRect().top <= line) current = section.id;
-    });
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom && sections.length) current = sections[sections.length - 1].id;
-    setActive(current);
-  };
-
-  window.addEventListener("scroll", () => {
-    if (!frame) frame = requestAnimationFrame(update);
-  }, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-}
-
 /* --------------------------------------------------------------------------
    Animação de entrada ao rolar
    -------------------------------------------------------------------------- */

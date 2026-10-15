@@ -36,28 +36,16 @@
 <body data-page="pced">
 
   <!-- ==========================================================================
-       HEADER & NAVBAR EXCLUSIVO DA PLATAFORMA PCED
+       CABEÇALHO DA PLATAFORMA: abas lado a lado; hambúrguer apenas no celular
        ========================================================================== -->
-  <header class="site-header">
+  <header class="site-header platform-header">
     <div class="container header-inner">
-      <!-- Identificação da Plataforma PCED -->
-      <div class="header-brand-group">
-        <a href="index.html" class="btn-legal-pill header-back" title="Voltar para a página institucional do Grupo de Pesquisa">
-          <span>⬅</span> Grupo de Pesquisa
-        </a>
-
-        <a href="pced.html" class="brand-wrapper">
-          <img class="brand-logo-mark logo-on-dark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
-          <img class="brand-logo-mark logo-on-light" src="assets/images/logo/logo-mark.png" alt="" width="266" height="215">
-          <div class="brand-text">
-            <h1>
-              PCED — Campo Escola Digital
-              <span class="brand-badge">Bacia do Recôncavo</span>
-            </h1>
-            <p>Ecossistema Web de Informações Heterogêneas de Campos Terrestres</p>
-          </div>
-        </a>
-      </div>
+      <a href="index.html" class="brand-wrapper" title="Ir para a página inicial do Campo Escola Digital">
+        <img class="brand-logo-mark logo-on-dark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+        <img class="brand-logo-mark logo-on-light" src="assets/images/logo/logo-mark.png" alt="" width="266" height="215">
+        <span class="brand-name">Campo Escola <strong>Digital</strong></span>
+        <span class="brand-context">Plataforma</span>
+      </a>
 
       <button type="button" class="theme-switch" role="switch" aria-checked="true" aria-label="Modo escuro" data-theme-toggle>
         <span class="theme-switch-icon theme-switch-sun" aria-hidden="true">
@@ -74,34 +62,22 @@
       </button>
 
       <div id="headerCollapse" class="header-collapse">
-      <!-- Navegação Interna da Plataforma -->
-      <nav class="nav-menu">
-        <a href="#mapa-bacia" class="nav-tab-btn active">
-          <span>🗺️</span> Mapa da Bacia (SIG)
-        </a>
-        <a href="#portais-rv" class="nav-tab-btn">
-          <span>🥽</span> Campos em RV
-        </a>
-        <a href="#modulos" class="nav-tab-btn">
-          <span>⚙️</span> Módulos Temáticos
-        </a>
-        <a href="#regulacao" class="nav-tab-btn">
-          <span>⚖️</span> Regulação ANP
-        </a>
-        <a href="#screening" class="nav-tab-btn">
-          <span>🧪</span> Screening
-        </a>
-      </nav>
+        <nav class="primary-nav" aria-label="Seções da plataforma">
+          <a href="#mapa-bacia" class="primary-nav-link">Mapa</a>
+          <a href="#portais-rv" class="primary-nav-link">Campos RV</a>
+          <a href="#modulos" class="primary-nav-link">Módulos</a>
+          <a href="#regulacao" class="primary-nav-link">Regulação</a>
+          <a href="#screening" class="primary-nav-link">Screening</a>
+        </nav>
 
-      <!-- Ações do Cabeçalho -->
-      <div class="header-actions">
-        <button class="btn-legal-pill btn-open-legal" title="Consultar Termo de Autorização e Isenção de Responsabilidade Técnica">
-          <span>📜</span> Termo Jurídico
-        </button>
-        <button class="btn-auth-header btn-open-auth">
-          <span>👤</span> Cadastrar / Entrar
-        </button>
-      </div>
+        <div class="header-actions">
+          <button class="btn-legal-pill btn-open-legal header-legal" title="Termo de Autorização e Isenção de Responsabilidade Técnica">
+            <span aria-hidden="true">📜</span> Termo
+          </button>
+          <button class="btn-auth-header btn-open-auth" title="Cadastrar ou entrar para acessar os ambientes em RV">
+            <span aria-hidden="true">👤</span> <span class="auth-label">Entrar</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -111,6 +87,7 @@
        ========================================================================== -->
   <main style="padding-top: 32px; padding-bottom: 64px;">
     <div class="container">
+      <h1 class="visually-hidden">Plataforma Campo Escola Digital</h1>
 
       <!-- ======================================================================
            SEÇÃO 1: MAPA RESPONSIVO DA BACIA DO RECÔNCAVO (SIG) (Quadro Branco)

@@ -6,25 +6,6 @@
 import { expressInterest } from "./api.js";
 
 /**
- * Navegação suave em links de âncoras da página PCED
- */
-export function setupSmoothScrollNav() {
-  const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
-  navLinks.forEach(link => {
-    link.addEventListener("click", (e) => {
-      const targetId = link.getAttribute("href").replace("#", "");
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        navLinks.forEach(l => l.classList.remove("active"));
-        link.classList.add("active");
-        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-  });
-}
-
-/**
  * Renderiza os 11 Eixos Temáticos Transversais
  */
 export function renderThematicModules(data) {
