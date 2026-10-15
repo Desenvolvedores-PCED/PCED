@@ -4,8 +4,10 @@
 
 import { PCEDModalManager } from "../modal.js";
 import { initHeaderNav } from "../nav.js";
+import { initThemeToggle } from "../theme.js";
 import { PCEDDigitalTwinSimulation } from "../simulation3d.js";
 
+initThemeToggle();
 initHeaderNav();
 
 window.pcedSimInstance = new PCEDDigitalTwinSimulation();

@@ -40,7 +40,7 @@ export function renderThematicModules(data) {
               ⚙️
             </div>
             <div>
-              <h4 style="color:#ffffff; font-size:1rem; font-family:var(--font-display);">${mod.titulo}</h4>
+              <h4 style="color:var(--text-strong); font-size:1rem; font-family:var(--font-display);">${mod.titulo}</h4>
               <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${mod.resumo}</p>
             </div>
           </div>
@@ -50,7 +50,7 @@ export function renderThematicModules(data) {
           <h5 style="color:var(--color-cyan-light); font-size:0.82rem; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em;">
             Tópicos e Aplicação Prática no Campo Escola:
           </h5>
-          <ul style="padding-left:20px; font-size:0.82rem; color:#cbd5e1; line-height:1.6;">
+          <ul style="padding-left:20px; font-size:0.82rem; color:var(--text-soft); line-height:1.6;">
             ${mod.topicos.map(top => `<li>${top}</li>`).join("")}
           </ul>
         </div>
@@ -75,7 +75,7 @@ export function renderRegulatoryMilestones(data) {
           </div>
           <div>
             <span class="badge badge-opc" style="margin-bottom:2px;">${milestone.fase}</span>
-            <h4 style="color:#ffffff; font-size:1.05rem;">${milestone.titulo}</h4>
+            <h4 style="color:var(--text-strong); font-size:1.05rem;">${milestone.titulo}</h4>
           </div>
         </div>
         <div style="text-align:right;">
@@ -85,7 +85,7 @@ export function renderRegulatoryMilestones(data) {
           <div style="font-size:0.7rem; color:var(--text-dim);">${milestone.orgao}</div>
         </div>
       </div>
-      <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+      <p style="font-size:0.82rem; color:var(--text-soft); line-height:1.5; margin-bottom:12px;">
         ${milestone.descricao}
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -109,12 +109,12 @@ export function renderCollaborationDemands(data) {
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
         <div>
           <span class="badge badge-transition" style="margin-bottom:4px;">${dem.categoria}</span>
-          <h4 style="color:#ffffff; font-size:1.05rem;">${dem.titulo}</h4>
+          <h4 style="color:var(--text-strong); font-size:1.05rem;">${dem.titulo}</h4>
           <p style="font-size:0.75rem; color:var(--text-dim);">Postado por: ${dem.autor}</p>
         </div>
         <span class="badge badge-oil">${dem.status}</span>
       </div>
-      <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+      <p style="font-size:0.82rem; color:var(--text-soft); line-height:1.5; margin-bottom:12px;">
         ${dem.descricao}
       </p>
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px;">

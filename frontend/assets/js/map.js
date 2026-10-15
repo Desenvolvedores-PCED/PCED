@@ -375,7 +375,7 @@ export class ReconcavoGISMap {
       <!-- Dados Oficiais da ANP (Integração BI ANP) -->
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h4 style="color:#fff; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
+          <h4 style="color:var(--text-strong); font-size:0.95rem; display:flex; align-items:center; gap:6px;">
             <span>📊</span> Painel de Produção & BI ANP (Dados Atualizados)
           </h4>
           <span class="badge badge-opc">Fonte Oficial: ANP / BDEP</span>
@@ -410,9 +410,9 @@ export class ReconcavoGISMap {
       </div>
 
       <!-- Gráfico Simulado do Histórico dos Últimos 12 Meses -->
-      <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
+      <div style="background: var(--tint-1); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
         <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:10px;">
-          <span style="color:#ffffff; font-weight:600;">Evolução da Produção (Últimos 12 Meses)</span>
+          <span style="color:var(--text-strong); font-weight:600;">Evolução da Produção (Últimos 12 Meses)</span>
           <span style="color:var(--color-primary-light); font-family:var(--font-mono);">Estável (+1.8%)</span>
         </div>
         <div style="display:flex; align-items:flex-end; gap:6px; height:80px; padding-top:10px;">
@@ -430,8 +430,8 @@ export class ReconcavoGISMap {
       </div>
 
       <!-- Quem Opera & Equipe Local (Requisito do Quadro do Professor!) -->
-      <div style="background:rgba(18, 25, 41, 0.6); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
-        <h4 style="color:#fff; font-size:0.95rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+      <div style="background:var(--bg-glass); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
+        <h4 style="color:var(--text-strong); font-size:0.95rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
           <span>👷</span> Quem Opera e Trabalha no Campo
         </h4>
         <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
@@ -447,7 +447,7 @@ export class ReconcavoGISMap {
 
       <!-- Acervo Científico & Produção Acadêmica Pública (Papers, TCCs, Teses) -->
       <div>
-        <h4 style="color:#fff; font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+        <h4 style="color:var(--text-strong); font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
           <span>📚</span> Acervo Científico & Produção Acadêmica do Campo (${field.academicPapers.length})
         </h4>
         ${field.academicPapers.map(paper => `
@@ -456,14 +456,14 @@ export class ReconcavoGISMap {
             <div class="paper-meta">
               <strong>${paper.tipo}</strong> • ${paper.autor} (${paper.ano}) • ${paper.instituicao}
             </div>
-            <p style="margin-top:6px; color:#cbd5e1; font-size:0.78rem; line-height:1.4;">${paper.resumo}</p>
+            <p style="margin-top:6px; color:var(--text-soft); font-size:0.78rem; line-height:1.4;">${paper.resumo}</p>
           </div>
         `).join("")}
       </div>
 
       <!-- Entrevista com Expert e Depoimento de Campo (Áudio e Multimídia) -->
       <div>
-        <h4 style="color:#fff; font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+        <h4 style="color:var(--text-strong); font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
           <span>🎙️</span> Entrevistas de Experts & Depoimentos de Campo
         </h4>
         
@@ -487,7 +487,7 @@ export class ReconcavoGISMap {
         </div>
 
         <!-- Trecho da Transcrição -->
-        <div style="font-size:0.78rem; color:#cbd5e1; font-style:italic; background:rgba(0,0,0,0.25); border-left:2px solid var(--color-primary); padding:8px 12px; margin-top:8px; border-radius:0 4px 4px 0;">
+        <div style="font-size:0.78rem; color:var(--text-soft); font-style:italic; background:var(--surface-inset); border-left:2px solid var(--color-primary); padding:8px 12px; margin-top:8px; border-radius:0 4px 4px 0;">
           "${field.midia.entrevistaExpert.trechoTranscricao}"
         </div>
 
@@ -496,7 +496,7 @@ export class ReconcavoGISMap {
           <div style="font-size:0.8rem; font-weight:600; color:var(--color-emerald-light); margin-bottom:4px;">
             Depoimento: ${field.midia.depoimentoTrabalhador.autor} (${field.midia.depoimentoTrabalhador.tempoAtuacao})
           </div>
-          <div style="font-size:0.78rem; color:#cbd5e1; line-height:1.4;">
+          <div style="font-size:0.78rem; color:var(--text-soft); line-height:1.4;">
             "${field.midia.depoimentoTrabalhador.depoimento}"
           </div>
         </div>

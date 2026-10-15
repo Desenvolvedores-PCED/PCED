@@ -13,8 +13,10 @@ import { PCEDAIAssistant } from "../ai_assistant.js";
 import { ReconcavoGISMap } from "../map.js";
 import { PCEDModalManager } from "../modal.js";
 import { initHeaderNav } from "../nav.js";
+import { initThemeToggle } from "../theme.js";
 import { GeologicalScreeningSimulator } from "../screening.js";
 
+initThemeToggle();
 initHeaderNav();
 setupSmoothScrollNav();
 

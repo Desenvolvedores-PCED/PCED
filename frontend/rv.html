@@ -6,6 +6,17 @@
   <title>Simulador RV 3D — PCED (Quiambina & Fazenda Mamoeiro)</title>
   <meta name="description" content="Ambientes Virtuais Imersivos do PCED: Bombeio Mecânico em Quiambina com Carta Dinamométrica e Estação de Gás de Fazenda Mamoeiro.">
   <meta name="theme-color" content="#0a0e17">
+  <script>
+    // Aplica o tema salvo (ou o do sistema) antes de pintar a página
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("ced-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 
@@ -34,7 +45,8 @@
         </a>
 
         <div class="brand-wrapper">
-          <img class="brand-logo-mark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+          <img class="brand-logo-mark logo-on-dark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+          <img class="brand-logo-mark logo-on-light" src="assets/images/logo/logo-mark.png" alt="" width="266" height="215">
           <div class="brand-text">
             <h1>
               Ambiente Virtual Imersivo (RV)
@@ -44,6 +56,16 @@
           </div>
         </div>
       </div>
+
+      <button type="button" class="theme-switch" role="switch" aria-checked="true" aria-label="Modo escuro" data-theme-toggle>
+        <span class="theme-switch-icon theme-switch-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </span>
+        <span class="theme-switch-icon theme-switch-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        </span>
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+      </button>
 
       <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="headerCollapse">
         <span class="nav-toggle-bars"></span>
@@ -72,7 +94,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
           <span class="section-tag tag-cyan">Simulação Cinemática & Diagnóstico Operacional</span>
-          <h2 style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:#fff;">
+          <h2 style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--text-strong);">
             Gêmeos Digitais dos Campos Base do Recôncavo
           </h2>
         </div>
@@ -216,7 +238,7 @@
         <button id="authModalClose" class="modal-close-btn">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:20px;">
+        <p style="font-size:0.85rem; color:var(--text-soft); margin-bottom:20px;">
           Cadastre seu perfil técnico para liberar a conexão com dispositivos VR (Meta Quest/HTC) e telemetria em tempo real.
         </p>
         <form id="authForm">

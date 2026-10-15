@@ -6,6 +6,17 @@
   <title>Plataforma PCED — Campo Escola Digital & Bacia do Recôncavo</title>
   <meta name="description" content="Plataforma integrada de campos terrestres da Bacia do Recôncavo, mapa SIG interativo, acervo público de dados da ANP e acesso aos ambientes simulados em RV.">
   <meta name="theme-color" content="#0a0e17">
+  <script>
+    // Aplica o tema salvo (ou o do sistema) antes de pintar a página
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("ced-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 
@@ -36,7 +47,8 @@
         </a>
 
         <a href="pced.html" class="brand-wrapper">
-          <img class="brand-logo-mark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+          <img class="brand-logo-mark logo-on-dark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+          <img class="brand-logo-mark logo-on-light" src="assets/images/logo/logo-mark.png" alt="" width="266" height="215">
           <div class="brand-text">
             <h1>
               PCED — Campo Escola Digital
@@ -46,6 +58,16 @@
           </div>
         </a>
       </div>
+
+      <button type="button" class="theme-switch" role="switch" aria-checked="true" aria-label="Modo escuro" data-theme-toggle>
+        <span class="theme-switch-icon theme-switch-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </span>
+        <span class="theme-switch-icon theme-switch-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        </span>
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+      </button>
 
       <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="headerCollapse">
         <span class="nav-toggle-bars"></span>
@@ -184,7 +206,7 @@
 
             <!-- Legenda Cartográfica -->
             <div class="map-legend">
-              <div style="font-weight:700; color:#fff; margin-bottom:2px;">Convenções Cartográficas</div>
+              <div style="font-weight:700; color:var(--text-strong); margin-bottom:2px;">Convenções Cartográficas</div>
               <div class="map-legend-item">
                 <span class="legend-dot dot-oil"></span> Óleo Terrestre (BM, BCP, BCS)
               </div>
@@ -206,14 +228,14 @@
            SEÇÃO 2: PORTAIS DE ACESSO PARA OS CAMPOS SIMULADOS EM RV (Quadro Branco)
            ====================================================================== -->
       <section id="portais-rv" style="margin-bottom: 56px;">
-        <div class="card-glass promo-card" style="border: 2px solid rgba(6, 182, 212, 0.35); background: radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.12) 0%, rgba(18, 25, 41, 0.85) 60%);">
+        <div class="card-glass promo-card" style="border: 2px solid rgba(6, 182, 212, 0.35); background: radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.12) 0%, var(--bg-card) 60%);">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 24px; flex-wrap:wrap; gap:16px;">
             <div>
               <span class="section-tag tag-cyan">Ambientes Virtuais Imersivos (AVIs)</span>
               <h3 class="promo-title" style="font-size:2rem; margin-bottom:8px;">
                 Portais para os Campos Simulados em RV / 3D
               </h3>
-              <p style="color:#cbd5e1; font-size:0.95rem; max-width:800px; line-height:1.6;">
+              <p style="color:var(--text-soft); font-size:0.95rem; max-width:800px; line-height:1.6;">
                 Ambientes virtuais fidedignos desenvolvidos para formação prática, análise de falhas operacionais e extensões por método de elevação. O acesso completo aos modelos imersivos e salas multiusuário requer cadastro de perfil técnico, que você pode realizar a partir deste portal.
               </p>
             </div>
@@ -227,12 +249,12 @@
           <!-- Cards dos Campos Base em RV -->
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap:20px;">
             <!-- Campo de Quiambina (RV Óleo - Bombeio Mecânico) -->
-            <div class="card-glass" style="background:rgba(10, 14, 23, 0.7); border:1px solid rgba(245, 158, 11, 0.3);">
+            <div class="card-glass" style="background:var(--surface-inset); border:1px solid rgba(245, 158, 11, 0.3);">
               <div style="height:160px; border-radius:var(--radius-md); overflow:hidden; margin-bottom:14px; position:relative;">
                 <img src="assets/images/quiambina_field.jpg" alt="Campo de Quiambina Bombeio Mecânico" style="width:100%; height:100%; object-fit:cover;">
                 <span class="badge badge-oil" style="position:absolute; top:10px; left:10px;">RV ÓLEO • BM</span>
               </div>
-              <h4 style="color:#fff; font-size:1.15rem; margin-bottom:6px;">Campo de Quiambina — Bombeio Mecânico</h4>
+              <h4 style="color:var(--text-strong); font-size:1.15rem; margin-bottom:6px;">Campo de Quiambina — Bombeio Mecânico</h4>
               <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
                 Unidade convencional C-456D em 3D, controle de SPM, traçado da Carta Dinamométrica de superfície e fundo, e logística de escoamento por carretas.
               </p>
@@ -245,12 +267,12 @@
             </div>
 
             <!-- Campo Fazenda Mamoeiro (RV Gás - Separação & Compressão) -->
-            <div class="card-glass" style="background:rgba(10, 14, 23, 0.7); border:1px solid rgba(59, 130, 246, 0.3);">
+            <div class="card-glass" style="background:var(--surface-inset); border:1px solid rgba(59, 130, 246, 0.3);">
               <div style="height:160px; border-radius:var(--radius-md); overflow:hidden; margin-bottom:14px; position:relative;">
                 <img src="assets/images/fazenda_mamoeiro.jpg" alt="Fazenda Mamoeiro Gás Natural" style="width:100%; height:100%; object-fit:cover;">
                 <span class="badge badge-gas" style="position:absolute; top:10px; left:10px;">RV GÁS • COMPRESSÃO</span>
               </div>
-              <h4 style="color:#fff; font-size:1.15rem; margin-bottom:6px;">Fazenda Mamoeiro — Estação de Gás</h4>
+              <h4 style="color:var(--text-strong); font-size:1.15rem; margin-bottom:6px;">Fazenda Mamoeiro — Estação de Gás</h4>
               <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
                 Manifold de alta pressão, separadores verticais bifásicos, compressores de gás natural e integração com gasoduto de escoamento da Bahiagás.
               </p>
@@ -263,10 +285,10 @@
             </div>
 
             <!-- Futuras Expansões em RV -->
-            <div class="card-glass" style="background:rgba(10, 14, 23, 0.7); border:1px solid var(--border-subtle); display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="card-glass" style="background:var(--surface-inset); border:1px solid var(--border-subtle); display:flex; flex-direction:column; justify-content:space-between;">
               <div>
                 <span class="badge badge-method" style="margin-bottom:10px;">BIBLIOTECA MODULAR</span>
-                <h4 style="color:#fff; font-size:1.15rem; margin-bottom:6px;">Expansões de Métodos de Elevação</h4>
+                <h4 style="color:var(--text-strong); font-size:1.15rem; margin-bottom:6px;">Expansões de Métodos de Elevação</h4>
                 <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
                   Modelos em desenvolvimento para derivação a partir do Ambiente Base: Bomba de Cavidades Progressivas (BCP), Gas Lift, Bombeio Centrífugo Submerso (BCS) e Plunger Lift.
                 </p>
@@ -328,7 +350,7 @@
         <div class="screening-grid">
           <!-- Ponderador de Pesos -->
           <div class="card-glass">
-            <h4 style="color:#fff; font-size:1.1rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+            <h4 style="color:var(--text-strong); font-size:1.1rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
               <span>⚖️</span> Seleção do Campo & Pesos
             </h4>
 
@@ -413,7 +435,7 @@
           <!-- Radar e Ranking -->
           <div style="display:flex; flex-direction:column; gap:20px;">
             <div class="card-glass" style="display:flex; flex-direction:column; align-items:center; padding:16px;">
-              <h4 style="color:#fff; font-size:1rem; align-self:flex-start; margin-bottom:10px;">
+              <h4 style="color:var(--text-strong); font-size:1rem; align-self:flex-start; margin-bottom:10px;">
                 <span>🕸️</span> Diagrama Radar Comparativo das Tecnologias
               </h4>
               <div id="screeningRadarSvg" style="width:100%; max-width:440px; height:340px;">
@@ -439,7 +461,7 @@
       <div class="field-drawer-header">
         <div>
           <span class="badge badge-oil" style="margin-bottom:6px;">Detalhamento Integrado</span>
-          <h3 id="drawerFieldTitle" style="color:#ffffff; font-size:1.4rem; font-family:var(--font-display);">Nome do Campo</h3>
+          <h3 id="drawerFieldTitle" style="color:var(--text-strong); font-size:1.4rem; font-family:var(--font-display);">Nome do Campo</h3>
           <p id="drawerFieldSubtitle" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Operador • Município</p>
         </div>
         <button id="fieldDrawerCloseBtn" class="modal-close-btn">&times;</button>
@@ -480,7 +502,7 @@
         <button id="authModalClose" class="modal-close-btn">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:20px;">
+        <p style="font-size:0.85rem; color:var(--text-soft); margin-bottom:20px;">
           Cadastre seu perfil técnico para desbloquear as salas virtuais multiusuário e download dos builds 3D WebGL dos campos de petróleo e gás.
         </p>
 
@@ -566,7 +588,8 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-            <img class="brand-logo-mark brand-logo-mark-sm" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215" loading="lazy">
+            <img class="brand-logo-mark brand-logo-mark-sm logo-on-dark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215" loading="lazy">
+            <img class="brand-logo-mark brand-logo-mark-sm logo-on-light" src="assets/images/logo/logo-mark.png" alt="" width="266" height="215" loading="lazy">
             <h4 style="margin:0;">PCED — Campo Escola Digital</h4>
           </div>
           <p style="font-size:0.8rem; line-height:1.6; margin-bottom:14px;">

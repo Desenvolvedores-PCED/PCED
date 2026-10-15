@@ -6,6 +6,17 @@
   <title>Campo Escola Digital — Pesquisa, formação e inovação na Bacia do Recôncavo</title>
   <meta name="description" content="Campo Escola Digital: plataforma aberta de pesquisa e formação em campos maduros terrestres da Bacia do Recôncavo, com mapa interativo, simuladores em RV e screening de novos usos do subsolo.">
   <meta name="theme-color" content="#0a0e17">
+  <script>
+    // Aplica o tema salvo (ou o do sistema) antes de pintar a página
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("ced-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 
@@ -31,9 +42,20 @@
   <header class="site-header landing-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand-wrapper" aria-label="Campo Escola Digital — início">
-        <img class="brand-logo-mark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+        <img class="brand-logo-mark logo-on-dark" src="assets/images/logo/logo-mark-light.png" alt="" width="266" height="215">
+        <img class="brand-logo-mark logo-on-light" src="assets/images/logo/logo-mark.png" alt="" width="266" height="215">
         <span class="landing-brand-name">Campo Escola <strong>Digital</strong></span>
       </a>
+
+      <button type="button" class="theme-switch" role="switch" aria-checked="true" aria-label="Modo escuro" data-theme-toggle>
+        <span class="theme-switch-icon theme-switch-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </span>
+        <span class="theme-switch-icon theme-switch-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        </span>
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+      </button>
 
       <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="headerCollapse">
         <span class="nav-toggle-bars"></span>
@@ -359,7 +381,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <img class="footer-logo" src="assets/images/logo/logo-campo-escola-light.png" alt="Projeto Campo Escola Digital" width="286" height="390" loading="lazy">
+          <img class="footer-logo logo-on-dark" src="assets/images/logo/logo-campo-escola-light.png" alt="Projeto Campo Escola Digital" width="286" height="390" loading="lazy">
+          <img class="footer-logo logo-on-light" src="assets/images/logo/logo-campo-escola.png" alt="Projeto Campo Escola Digital" width="286" height="390" loading="lazy">
           <p style="font-size:0.8rem; line-height:1.6; margin-bottom:12px;">
             Iniciativa de pesquisa e capacitação tecnológica da UFBA e do SENAI CIMATEC na Bacia do Recôncavo.
           </p>

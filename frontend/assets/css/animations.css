@@ -59,9 +59,9 @@
   bottom: 125%;
   left: 50%;
   transform: translateX(-50%) translateY(4px);
-  background: rgba(15, 23, 42, 0.95);
+  background: var(--surface-overlay);
   border: 1px solid var(--border-medium);
-  color: #fff;
+  color: var(--text-strong);
   padding: 5px 10px;
   font-size: 0.72rem;
   font-weight: 500;

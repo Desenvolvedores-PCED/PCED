@@ -39,7 +39,7 @@
 }
 
 .sim-asset-badge {
-  background: rgba(10, 14, 23, 0.85);
+  background: var(--surface-overlay);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(245, 158, 11, 0.4);
   padding: 8px 16px;
@@ -54,7 +54,7 @@
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .sim-asset-status {
@@ -70,7 +70,7 @@
   display: flex;
   gap: 6px;
   pointer-events: auto;
-  background: rgba(10, 14, 23, 0.8);
+  background: var(--surface-overlay);
   backdrop-filter: blur(8px);
   padding: 4px;
   border-radius: var(--radius-full);
@@ -89,8 +89,8 @@
 }
 
 .sim-tool-btn:hover, .sim-tool-btn.active {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--tint-3);
+  color: var(--text-strong);
 }
 
 /* Simulation HUD overlay bottom */
@@ -106,7 +106,7 @@
 }
 
 .sim-telemetry-hud {
-  background: rgba(10, 14, 23, 0.88);
+  background: var(--surface-overlay);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -154,7 +154,7 @@
 .card-control-section h4 {
   font-family: var(--font-display);
   font-size: 0.95rem;
-  color: #fff;
+  color: var(--text-strong);
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -211,7 +211,7 @@
 }
 
 .scenario-btn {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--tint-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
@@ -223,8 +223,8 @@
 }
 
 .scenario-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
-  color: #fff;
+  background: var(--tint-2);
+  color: var(--text-strong);
 }
 
 .scenario-btn.active {

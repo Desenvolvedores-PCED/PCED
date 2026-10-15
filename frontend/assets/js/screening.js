@@ -138,7 +138,7 @@ export class GeologicalScreeningSimulator {
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 8px;">
             <div>
               <span class="badge badge-method" style="margin-bottom:4px;">${rankBadge}</span>
-              <h4 style="color:#ffffff; font-size:1.05rem;">${tech.nome}</h4>
+              <h4 style="color:var(--text-strong); font-size:1.05rem;">${tech.nome}</h4>
               <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${tech.tag} • Potencial: ${tech.potencialBacia}</p>
             </div>
             <div style="text-align:right;">
@@ -149,17 +149,17 @@ export class GeologicalScreeningSimulator {
             </div>
           </div>
 
-          <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+          <p style="font-size:0.8rem; color:var(--text-soft); line-height:1.5; margin-bottom:12px;">
             ${tech.descricao}
           </p>
 
           <!-- Barra de Progresso Visual -->
-          <div style="width:100%; height:8px; background:rgba(255,255,255,0.08); border-radius:var(--radius-full); overflow:hidden; margin-bottom:12px;">
+          <div style="width:100%; height:8px; background: var(--tint-2); border-radius:var(--radius-full); overflow:hidden; margin-bottom:12px;">
             <div style="height:100%; width:${tech.finalScore}%; background:linear-gradient(90deg, ${tech.cor}, var(--color-cyan)); border-radius:var(--radius-full);"></div>
           </div>
 
           <!-- Lacunas de Dados e Riscos (Data Gaps) -->
-          <details style="font-size:0.76rem; color:var(--text-muted); background:rgba(0,0,0,0.25); border-radius:var(--radius-sm); padding:6px 10px;">
+          <details style="font-size:0.76rem; color:var(--text-muted); background:var(--surface-inset); border-radius:var(--radius-sm); padding:6px 10px;">
             <summary style="cursor:pointer; color:var(--color-cyan-light); font-weight:600;">
               ⚠️ Lacunas de Dados & Próximos Estudos Identificados (${tech.dataGaps.length})
             </summary>
@@ -200,7 +200,7 @@ export class GeologicalScreeningSimulator {
     let gridSvg = "";
     [0.2, 0.4, 0.6, 0.8, 1.0].forEach(level => {
       const r = maxRadius * level;
-      gridSvg += `<circle cx="${centerX}" cy="${centerY}" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />`;
+      gridSvg += `<circle cx="${centerX}" cy="${centerY}" r="${r}" fill="none" style="stroke:var(--border-subtle)" stroke-width="1" />`;
     });
 
     // Eixos radiais e rótulos
@@ -210,12 +210,12 @@ export class GeologicalScreeningSimulator {
       const x = centerX + Math.cos(angle) * maxRadius;
       const y = centerY + Math.sin(angle) * maxRadius;
 
-      axesSvg += `<line x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />`;
+      axesSvg += `<line x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}" style="stroke:var(--border-medium)" stroke-width="1" />`;
 
       const labelDist = maxRadius + 22;
       const lx = centerX + Math.cos(angle) * labelDist;
       const ly = centerY + Math.sin(angle) * labelDist + 4;
-      axesSvg += `<text x="${lx}" y="${ly}" font-family="var(--font-mono)" font-size="9" fill="#94a3b8" text-anchor="middle">${dim.label}</text>`;
+      axesSvg += `<text x="${lx}" y="${ly}" font-family="var(--font-mono)" font-size="9" style="fill:var(--text-muted)" text-anchor="middle">${dim.label}</text>`;
     });
 
     // Desenha polígonos das duas principais tecnologias concorrentes
@@ -249,10 +249,10 @@ export class GeologicalScreeningSimulator {
         <!-- Legenda do Gráfico Radar -->
         <g transform="translate(15, 380)" font-family="var(--font-sans)" font-size="10">
           <circle cx="5" cy="0" r="4" fill="var(--color-emerald)" />
-          <text x="14" y="3" fill="#ffffff">${top2[0] ? top2[0].nome : 'Top 1'}</text>
+          <text x="14" y="3" style="fill:var(--text-strong)">${top2[0] ? top2[0].nome : 'Top 1'}</text>
           
           <circle cx="210" cy="0" r="4" fill="var(--color-primary)" />
-          <text x="220" y="3" fill="#ffffff">${top2[1] ? top2[1].nome : 'Top 2'}</text>
+          <text x="220" y="3" style="fill:var(--text-strong)">${top2[1] ? top2[1].nome : 'Top 2'}</text>
         </g>
       </svg>
     `;

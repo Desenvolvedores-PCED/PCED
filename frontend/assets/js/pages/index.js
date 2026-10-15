@@ -15,7 +15,9 @@ import {
   renderTeam,
 } from "../landing.js";
 import { initHeaderNav } from "../nav.js";
+import { initThemeToggle } from "../theme.js";
 
+initThemeToggle();
 // Abas lado a lado; hambúrguer só no celular
 initHeaderNav({ mobileQuery: "(max-width: 768px)" });
 initHeaderScrollState();

@@ -54,14 +54,14 @@ export class PCEDModalManager {
 
     bodyEl.innerHTML = `
       <div style="background:rgba(245, 158, 11, 0.08); border-left:3px solid var(--color-primary); padding:14px; margin-bottom:20px; border-radius:0 8px 8px 0;">
-        <h4 style="color:#ffffff; font-size:1.05rem; margin-bottom:4px;">${data.titulo}</h4>
+        <h4 style="color:var(--text-strong); font-size:1.05rem; margin-bottom:4px;">${data.titulo}</h4>
         <p style="font-size:0.78rem; color:var(--color-primary-light); font-family:var(--font-mono);">${data.versao}</p>
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:16px; font-size:0.85rem; line-height:1.6; color:#cbd5e1;">
+      <div style="display:flex; flex-direction:column; gap:16px; font-size:0.85rem; line-height:1.6; color:var(--text-soft);">
         ${data.artigos.map(art => `
           <div>
-            <strong style="color:#ffffff;">${art.num}:</strong>
+            <strong style="color:var(--text-strong);">${art.num}:</strong>
             <p style="margin-top:4px;">${art.texto}</p>
           </div>
         `).join("")}
