@@ -1060,3 +1060,6 @@ const PCED_DATA = {
     ]
   }
 };
+
+// Expõe os dados para os scripts que verificam window.PCED_DATA
+window.PCED_DATA = PCED_DATA;

@@ -238,7 +238,53 @@
   .sim-container {
     grid-template-columns: 1fr;
   }
+  .sim-container {
+    min-height: 0;
+  }
   .sim-viewport-wrapper {
     height: 480px;
+  }
+  .sim-controls-panel {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 768px) {
+  /* HUD panels flow around the canvas instead of covering it */
+  .sim-viewport-wrapper {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .sim-canvas {
+    height: 320px;
+  }
+  .sim-hud-top,
+  .sim-hud-bottom {
+    position: static;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+  .sim-asset-badge {
+    border-radius: var(--radius-md);
+    min-width: 0;
+  }
+  .sim-asset-title {
+    font-size: 0.82rem;
+  }
+  .sim-hud-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sim-telemetry-hud {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+  .hud-metric-val {
+    font-size: 1rem;
   }
 }

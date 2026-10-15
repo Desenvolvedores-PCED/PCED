@@ -381,3 +381,55 @@
     height: 520px;
   }
 }
+
+@media (max-width: 992px) {
+  .map-dashboard-layout {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .map-canvas-container {
+    height: auto;
+  }
+
+  .map-toolbar {
+    position: static;
+    margin: 12px 12px 0;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .map-layer-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .gis-svg-wrapper {
+    aspect-ratio: 8 / 7;
+    height: auto;
+  }
+
+  .map-legend {
+    position: static;
+    margin: 0 12px 12px;
+  }
+
+  .field-drawer {
+    width: 100%;
+    max-width: 100vw;
+    border-left: none;
+  }
+
+  .field-drawer-header,
+  .field-drawer-body {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .field-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

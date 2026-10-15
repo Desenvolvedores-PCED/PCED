@@ -41,6 +41,11 @@
         </div>
       </a>
 
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="headerCollapse">
+        <span class="nav-toggle-bars"></span>
+      </button>
+
+      <div id="headerCollapse" class="header-collapse">
       <!-- Menu de Navegação da Página do Grupo de Pesquisa -->
       <nav class="nav-menu">
         <a href="#quem-somos" class="nav-tab-btn active">
@@ -66,6 +71,7 @@
           <span>🚀</span> Acessar Plataforma PCED ➔
         </a>
       </div>
+      </div>
     </div>
   </header>
 
@@ -79,13 +85,13 @@
            HERO: APRESENTAÇÃO INSTITUCIONAL DO GRUPO DE PESQUISA
            ====================================================================== -->
       <section id="quem-somos" class="card-glass" style="padding:0; margin-bottom:48px; overflow:hidden; border-color:rgba(245, 158, 11, 0.35);">
-        <div style="display:grid; grid-template-columns:1.15fr 1fr; align-items:center;">
+        <div class="hero-grid">
           <!-- Texto de Apresentação -->
-          <div style="padding: 48px;">
+          <div class="hero-text">
             <span class="section-tag tag-amber" style="margin-bottom:14px;">
               <span>🏛️</span> Núcleo Acadêmico & Tecnológico Aberto • Salvador, Bahia
             </span>
-            <h2 style="font-family:var(--font-display); font-size:2.5rem; font-weight:800; color:#ffffff; line-height:1.2; margin-bottom:18px;">
+            <h2 class="hero-title">
               Pesquisa de Fronteira em Campos Maduros e Energia do Futuro
             </h2>
             <p style="font-size:1.05rem; color:#cbd5e1; line-height:1.7; margin-bottom:24px;">
@@ -103,7 +109,7 @@
           </div>
 
           <!-- Imagem do Laboratório da Equipe -->
-          <div style="height:100%; min-height:420px; position:relative; overflow:hidden;">
+          <div class="hero-media">
             <img src="assets/images/team_research.jpg" alt="Laboratório de Pesquisa em Petróleo UFBA" style="width:100%; height:100%; object-fit:cover; filter:brightness(0.9);">
             <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(18, 25, 41, 0.9) 0%, rgba(18, 25, 41, 0.1) 100%);"></div>
           </div>
@@ -114,13 +120,13 @@
            PORTAL DE ENTRADA EM DESTAQUE PARA A PLATAFORMA PCED (Quadro Branco)
            ====================================================================== -->
       <section style="margin-bottom:64px;">
-        <div class="card-glass" style="background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.15) 0%, rgba(18, 25, 41, 0.85) 60%); border: 2px solid rgba(245, 158, 11, 0.4); padding: 40px; box-shadow: var(--shadow-lg);">
-          <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;">
+        <div class="card-glass promo-card" style="background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.15) 0%, rgba(18, 25, 41, 0.85) 60%); border: 2px solid rgba(245, 158, 11, 0.4); box-shadow: var(--shadow-lg);">
+          <div class="promo-grid">
             <div>
               <span class="badge badge-oil" style="padding: 6px 14px; font-size: 0.8rem; margin-bottom: 14px;">
                 ATIVO PRINCIPAL DO GRUPO DE PESQUISA
               </span>
-              <h3 style="font-family:var(--font-display); font-size:2.2rem; font-weight:800; color:#fff; line-height:1.2; margin-bottom:14px;">
+              <h3 class="promo-title">
                 Projeto Campo Escola Digital (PCED) & Novos Usos do Subsolo
               </h3>
               <p style="font-size:0.95rem; color:#cbd5e1; line-height:1.6; margin-bottom:20px;">
@@ -128,13 +134,13 @@
               </p>
 
               <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:26px;">
-                <div style="display:flex; align-items:center; gap:10px; font-size:0.88rem; color:#e2e8f0;">
+                <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
                   <span style="color:var(--color-primary-light); font-weight:bold;">✔</span> Mapa Interativo da Bacia do Recôncavo com sumário e categorias dinâmicas
                 </div>
-                <div style="display:flex; align-items:center; gap:10px; font-size:0.88rem; color:#e2e8f0;">
+                <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
                   <span style="color:var(--color-primary-light); font-weight:bold;">✔</span> Acesso aos Campos Simulados em RV (Bombeio Mecânico e Gás) com cadastro integrado
                 </div>
-                <div style="display:flex; align-items:center; gap:10px; font-size:0.88rem; color:#e2e8f0;">
+                <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
                   <span style="color:var(--color-primary-light); font-weight:bold;">✔</span> Simulador Multicritério de Screening de Novos Usos (CO2, Hidrogênio, Gás, CAES)
                 </div>
               </div>
@@ -147,7 +153,7 @@
             <!-- Mockup Visual da Plataforma PCED -->
             <div style="position:relative; border-radius:var(--radius-lg); overflow:hidden; border:1px solid rgba(255,255,255,0.15); box-shadow:var(--shadow-md);">
               <img src="assets/images/pced_flow_mockup.jpg" alt="Mockup da Plataforma PCED" style="width:100%; height:auto; display:block;">
-              <div style="position:absolute; bottom:12px; left:12px; right:12px; background:rgba(10, 14, 23, 0.85); backdrop-filter:blur(8px); padding:8px 14px; border-radius:var(--radius-sm); font-size:0.75rem; color:#cbd5e1; display:flex; justify-content:space-between; align-items:center;">
+              <div style="position:absolute; bottom:12px; left:12px; right:12px; background:rgba(10, 14, 23, 0.85); backdrop-filter:blur(8px); padding:8px 14px; border-radius:var(--radius-sm); font-size:0.75rem; color:#cbd5e1; display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:center;">
                 <span>Ambiente SIG & Simulador RV</span>
                 <span style="color:var(--color-primary-light); font-weight:700;">Clique no botão para abrir</span>
               </div>
@@ -168,7 +174,7 @@
           </p>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:20px;">
           <div class="card-glass">
             <div style="font-size:2rem; margin-bottom:12px;">⚙️</div>
             <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Elevação Artificial & Otimização</h4>
@@ -215,7 +221,7 @@
           </p>
         </div>
 
-        <div id="researchTeamGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px;">
+        <div id="researchTeamGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:20px;">
           <!-- Populado via app.js a partir do PCED_DATA.researchTeam -->
         </div>
       </section>
@@ -340,6 +346,7 @@
 
   <!-- Scripts -->
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/nav.js"></script>
   <script>
     // Renderiza membros e apoiadores na página institucional
     document.addEventListener("DOMContentLoaded", () => {
@@ -361,7 +368,7 @@
                 ${member.bio}
               </p>
             </div>
-            <div style="border-top:1px solid var(--border-subtle); padding-top:10px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="border-top:1px solid var(--border-subtle); padding-top:10px; margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
               <span style="font-size:0.72rem; color:var(--text-dim);">${member.instituicao}</span>
               <span class="badge badge-method">${member.area}</span>
             </div>
@@ -372,7 +379,7 @@
       const sponsorsRow = document.getElementById("sponsorsRow");
       if (sponsorsRow && window.PCED_DATA) {
         sponsorsRow.innerHTML = PCED_DATA.sponsors.map(sp => `
-          <div style="background:rgba(255, 255, 255, 0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 20px; display:flex; align-items:center; gap:12px; min-width:180px;">
+          <div style="background:rgba(255, 255, 255, 0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 20px; display:flex; align-items:center; gap:12px; min-width:180px; flex:1 1 180px;">
             <div style="width:10px; height:10px; border-radius:50%; background:var(--color-primary);"></div>
             <div>
               <div style="font-weight:700; color:#ffffff; font-size:0.95rem;">${sp.nome}</div>

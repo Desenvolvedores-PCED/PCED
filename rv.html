@@ -26,8 +26,8 @@
        ========================================================================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <div style="display:flex; align-items:center; gap:14px;">
-        <a href="pced.html" class="btn-legal-pill" title="Voltar para a página da Plataforma PCED">
+      <div class="header-brand-group">
+        <a href="pced.html" class="btn-legal-pill header-back" title="Voltar para a página da Plataforma PCED">
           <span>⬅</span> Voltar ao PCED
         </a>
 
@@ -45,6 +45,11 @@
         </div>
       </div>
 
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="headerCollapse">
+        <span class="nav-toggle-bars"></span>
+      </button>
+
+      <div id="headerCollapse" class="header-collapse">
       <!-- Ações do Cabeçalho -->
       <div class="header-actions">
         <a href="index.html" class="btn-legal-pill">
@@ -53,6 +58,7 @@
         <button class="btn-auth-header btn-open-auth">
           <span>👤</span> Sessão RV
         </button>
+      </div>
       </div>
     </div>
   </header>
@@ -238,6 +244,7 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/simulation3d.js"></script>
   <script src="assets/js/modal.js"></script>
+  <script src="assets/js/nav.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       window.pcedSimInstance = new PCEDDigitalTwinSimulation();

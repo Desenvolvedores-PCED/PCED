@@ -112,7 +112,7 @@ function renderThematicModules() {
   container.innerHTML = PCED_DATA.thematicModules.map(mod => `
     <div class="card-glass" style="margin-bottom:12px; padding:18px;">
       <details style="cursor:pointer;">
-        <summary style="display:flex; justify-content:space-between; align-items:center; outline:none;">
+        <summary style="display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:space-between; align-items:center; outline:none;">
           <div style="display:flex; align-items:center; gap:12px;">
             <div style="width:36px; height:36px; border-radius:var(--radius-sm); background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.3); display:flex; align-items:center; justify-content:center; color:var(--color-primary-light);">
               ⚙️
@@ -146,7 +146,7 @@ function renderRegulatoryMilestones() {
 
   timeline.innerHTML = PCED_DATA.regulatoryMilestones.map((milestone, idx) => `
     <div class="card-glass" style="margin-bottom:16px; position:relative;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:10px;">
           <div style="width:30px; height:30px; border-radius:var(--radius-full); background:var(--color-primary); color:#0a0e17; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem;">
             ${idx + 1}
