@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grupo de Pesquisa em Petróleo, Gás & Transição Energética — UFBA / SENAI CIMATEC</title>
-  <meta name="description" content="Grupo de pesquisa técnico-científico dedicado ao estudo de campos maduros terrestres, novas tecnologias de elevação e transição energética na Bacia do Recôncavo.">
+  <title>Campo Escola Digital — Pesquisa, formação e inovação na Bacia do Recôncavo</title>
+  <meta name="description" content="Campo Escola Digital: plataforma aberta de pesquisa e formação em campos maduros terrestres da Bacia do Recôncavo, com mapa interativo, simuladores em RV e screening de novos usos do subsolo.">
   <meta name="theme-color" content="#0a0e17">
 
   <!-- Google Fonts -->
@@ -17,28 +17,24 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 </head>
-<body data-page="index">
+<body class="landing" data-page="index">
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ==========================================================================
-       HEADER & NAVBAR INSTITUCIONAL DO GRUPO DE PESQUISA
+       CABEÇALHO: abas lado a lado; menu hambúrguer apenas no celular
        ========================================================================== -->
-  <header class="site-header">
+  <header class="site-header landing-header">
     <div class="container header-inner">
-      <!-- Identificação do Grupo de Pesquisa -->
-      <a href="index.html" class="brand-wrapper">
-        <div class="brand-logo-icon">
+      <a href="#inicio" class="brand-wrapper" aria-label="Campo Escola Digital — início">
+        <div class="brand-logo-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 10.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <h1>
-            Grupo de Pesquisa Petro-Energia
-            <span class="brand-badge">UFBA • 2026</span>
-          </h1>
-          <p>Petróleo, Gás & Transição Energética da Bacia do Recôncavo</p>
-        </div>
+        <span class="landing-brand-name">Campo Escola <strong>Digital</strong></span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="headerCollapse">
@@ -46,300 +42,365 @@
       </button>
 
       <div id="headerCollapse" class="header-collapse">
-      <!-- Menu de Navegação da Página do Grupo de Pesquisa -->
-      <nav class="nav-menu">
-        <a href="#quem-somos" class="nav-tab-btn active">
-          <span>🏛️</span> Quem Somos
-        </a>
-        <a href="#linhas-pesquisa" class="nav-tab-btn">
-          <span>🔬</span> Linhas de Pesquisa
-        </a>
-        <a href="#membros" class="nav-tab-btn">
-          <span>👥</span> Membros
-        </a>
-        <a href="#publicacoes" class="nav-tab-btn">
-          <span>📚</span> Acervo & Papers
-        </a>
-        <a href="#apoiadores" class="nav-tab-btn">
-          <span>🤝</span> Patrocinadores
-        </a>
-      </nav>
+        <nav class="landing-nav" aria-label="Seções da página">
+          <a href="#sobre" class="landing-nav-link">Sobre</a>
+          <a href="#pesquisa" class="landing-nav-link">Pesquisa</a>
+          <a href="#plataforma" class="landing-nav-link">Plataforma</a>
+          <a href="#equipe" class="landing-nav-link">Equipe</a>
+          <a href="#publicacoes" class="landing-nav-link">Publicações</a>
+          <a href="#parceiros" class="landing-nav-link">Parceiros</a>
+        </nav>
 
-      <!-- Botão de Destaque Máximo: Acesso à Página da Plataforma PCED -->
-      <div class="header-actions">
-        <a href="pced.html" class="btn btn-primary" style="padding: 9px 18px; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-glow-primary);">
-          <span>🚀</span> Acessar Plataforma PCED ➔
-        </a>
-      </div>
+        <div class="header-actions">
+          <a href="pced.html" class="btn btn-primary landing-header-cta">
+            Acessar Plataforma <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- ==========================================================================
-       CONTEÚDO PRINCIPAL: PÁGINA DO GRUPO DE PESQUISA
-       ========================================================================== -->
-  <main style="padding-top: 36px; padding-bottom: 72px;">
-    <div class="container">
+  <main id="conteudo">
 
-      <!-- ======================================================================
-           HERO: APRESENTAÇÃO INSTITUCIONAL DO GRUPO DE PESQUISA
-           ====================================================================== -->
-      <section id="quem-somos" class="card-glass" style="padding:0; margin-bottom:48px; overflow:hidden; border-color:rgba(245, 158, 11, 0.35);">
-        <div class="hero-grid">
-          <!-- Texto de Apresentação -->
-          <div class="hero-text">
-            <span class="section-tag tag-amber" style="margin-bottom:14px;">
-              <span>🏛️</span> Núcleo Acadêmico & Tecnológico Aberto • Salvador, Bahia
-            </span>
-            <h2 class="hero-title">
-              Pesquisa de Fronteira em Campos Maduros e Energia do Futuro
-            </h2>
-            <p style="font-size:1.05rem; color:#cbd5e1; line-height:1.7; margin-bottom:24px;">
-              O Grupo de Pesquisa integra docentes, pesquisadores de pós-doutorado, engenheiros e estudantes da <strong>Universidade Federal da Bahia (UFBA)</strong> e do <strong>SENAI CIMATEC</strong>. Desenvolvemos métodos computacionais, modelos digitais e projetos de P&D dedicados a maximizar a vida produtiva dos campos terrestres da Bacia do Recôncavo e acelerar a transição energética sustentável.
-            </p>
+    <!-- ======================================================================
+         HERO: CARROSSEL EM LOOPING
+         ====================================================================== -->
+    <section id="inicio" class="hero-carousel" aria-roledescription="carrossel" aria-label="Destaques do Campo Escola Digital">
+      <div class="carousel-viewport">
 
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <a href="pced.html" class="btn btn-primary btn-lg" style="text-decoration:none;">
-                <span>🌐</span> Ir para o Portal do Campo Escola (PCED)
-              </a>
-              <a href="#membros" class="btn btn-secondary btn-lg" style="text-decoration:none;">
-                <span>👥</span> Conhecer a Equipe
-              </a>
+        <article class="carousel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 5">
+          <img class="carousel-media" src="assets/images/hero_reconcavo.jpg" alt="" fetchpriority="high" decoding="async">
+          <div class="carousel-content container">
+            <span class="carousel-eyebrow">Bacia do Recôncavo • Salvador, Bahia</span>
+            <h1 class="carousel-title">Campo Escola Digital</h1>
+            <p class="carousel-text">Pesquisa, formação e inovação para prolongar a vida dos campos maduros terrestres e acelerar a transição energética.</p>
+            <div class="carousel-actions">
+              <a href="pced.html" class="btn btn-primary btn-lg">Explorar a plataforma</a>
+              <a href="#sobre" class="btn btn-ghost btn-lg">Conheça o projeto</a>
             </div>
           </div>
+        </article>
 
-          <!-- Imagem do Laboratório da Equipe -->
-          <div class="hero-media">
-            <img src="assets/images/team_research.jpg" alt="Laboratório de Pesquisa em Petróleo UFBA" style="width:100%; height:100%; object-fit:cover; filter:brightness(0.9);">
-            <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(18, 25, 41, 0.9) 0%, rgba(18, 25, 41, 0.1) 100%);"></div>
+        <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 5">
+          <img class="carousel-media" src="assets/images/pced_flow_mockup.jpg" alt="" decoding="async">
+          <div class="carousel-content container">
+            <span class="carousel-eyebrow">Mapa SIG interativo</span>
+            <h2 class="carousel-title">Todos os campos da bacia em um só mapa</h2>
+            <p class="carousel-text">Filtre por fluido e método de elevação e abra dados do BI da ANP, acervo científico e entrevistas de cada campo.</p>
+            <div class="carousel-actions">
+              <a href="pced.html#mapa-bacia" class="btn btn-primary btn-lg">Abrir o mapa</a>
+            </div>
           </div>
+        </article>
+
+        <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 5">
+          <img class="carousel-media" src="assets/images/quiambina_field.jpg" alt="" decoding="async">
+          <div class="carousel-content container">
+            <span class="carousel-eyebrow">Simulador RV • Quiambina</span>
+            <h2 class="carousel-title">Treine com bombeio mecânico em 3D</h2>
+            <p class="carousel-text">Ajuste SPM e curso, acompanhe a carta dinamométrica ao vivo e injete falhas operacionais sem nenhum risco.</p>
+            <div class="carousel-actions">
+              <a href="rv.html?campo=quiambina" class="btn btn-primary btn-lg">Abrir simulador</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 de 5">
+          <img class="carousel-media" src="assets/images/fazenda_mamoeiro.jpg" alt="" decoding="async">
+          <div class="carousel-content container">
+            <span class="carousel-eyebrow">Simulador RV • Fazenda Mamoeiro</span>
+            <h2 class="carousel-title">Uma estação de gás natural na palma da mão</h2>
+            <p class="carousel-text">Manifold, separadores e compressores modelados para formação técnica e análise de cenários.</p>
+            <div class="carousel-actions">
+              <a href="rv.html?campo=mamoeiro" class="btn btn-primary btn-lg">Visitar a estação</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 5">
+          <img class="carousel-media" src="assets/images/team_research.jpg" alt="" decoding="async">
+          <div class="carousel-content container">
+            <span class="carousel-eyebrow">UFBA • SENAI CIMATEC</span>
+            <h2 class="carousel-title">Ciência aberta feita por gente da Bahia</h2>
+            <p class="carousel-text">Docentes, pesquisadores e estudantes trabalhando juntos com operadores, reguladores e agências de fomento.</p>
+            <div class="carousel-actions">
+              <a href="#equipe" class="btn btn-primary btn-lg">Conhecer a equipe</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="carousel-controls container">
+        <div class="carousel-dots" role="group" aria-label="Escolher slide"></div>
+        <div class="carousel-buttons">
+          <button type="button" class="carousel-btn" data-carousel-pause aria-label="Pausar carrossel">
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Slide anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+          </button>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Próximo slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>
+          </button>
         </div>
-      </section>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
+    </section>
 
-      <!-- ======================================================================
-           PORTAL DE ENTRADA EM DESTAQUE PARA A PLATAFORMA PCED (Quadro Branco)
-           ====================================================================== -->
-      <section style="margin-bottom:64px;">
-        <div class="card-glass promo-card" style="background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.15) 0%, rgba(18, 25, 41, 0.85) 60%); border: 2px solid rgba(245, 158, 11, 0.4); box-shadow: var(--shadow-lg);">
-          <div class="promo-grid">
-            <div>
-              <span class="badge badge-oil" style="padding: 6px 14px; font-size: 0.8rem; margin-bottom: 14px;">
-                ATIVO PRINCIPAL DO GRUPO DE PESQUISA
-              </span>
-              <h3 class="promo-title">
-                Projeto Campo Escola Digital (PCED) & Novos Usos do Subsolo
-              </h3>
-              <p style="font-size:0.95rem; color:#cbd5e1; line-height:1.6; margin-bottom:20px;">
-                Conheça a plataforma pública do projeto com o <strong>Mapa Georreferenciado da Bacia do Recôncavo</strong>, dados atualizados do BI da ANP, acervo de produções científicas dos campos de Quiambina e Fazenda Mamoeiro, entrevistas com experts da indústria e portais para os <strong>ambientes de simulação em RV</strong>.
-              </p>
-
-              <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:26px;">
-                <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
-                  <span style="color:var(--color-primary-light); font-weight:bold;">✔</span> Mapa Interativo da Bacia do Recôncavo com sumário e categorias dinâmicas
-                </div>
-                <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
-                  <span style="color:var(--color-primary-light); font-weight:bold;">✔</span> Acesso aos Campos Simulados em RV (Bombeio Mecânico e Gás) com cadastro integrado
-                </div>
-                <div style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#e2e8f0;">
-                  <span style="color:var(--color-primary-light); font-weight:bold;">✔</span> Simulador Multicritério de Screening de Novos Usos (CO2, Hidrogênio, Gás, CAES)
-                </div>
-              </div>
-
-              <a href="pced.html" class="btn btn-primary btn-lg" style="text-decoration:none; display:inline-flex; align-items:center; gap:10px; font-size:1.05rem;">
-                <span>🗺️</span> Entrar na Página da Plataforma PCED ➔
-              </a>
-            </div>
-
-            <!-- Mockup Visual da Plataforma PCED -->
-            <div style="position:relative; border-radius:var(--radius-lg); overflow:hidden; border:1px solid rgba(255,255,255,0.15); box-shadow:var(--shadow-md);">
-              <img src="assets/images/pced_flow_mockup.jpg" alt="Mockup da Plataforma PCED" style="width:100%; height:auto; display:block;">
-              <div style="position:absolute; bottom:12px; left:12px; right:12px; background:rgba(10, 14, 23, 0.85); backdrop-filter:blur(8px); padding:8px 14px; border-radius:var(--radius-sm); font-size:0.75rem; color:#cbd5e1; display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:center;">
-                <span>Ambiente SIG & Simulador RV</span>
-                <span style="color:var(--color-primary-light); font-weight:700;">Clique no botão para abrir</span>
-              </div>
-            </div>
-          </div>
+    <!-- ======================================================================
+         NÚMEROS (calculados a partir dos dados da API)
+         ====================================================================== -->
+    <section class="stats-band" aria-label="O Campo Escola Digital em números">
+      <div class="container stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-stat="fields">—</span>
+          <span class="stat-label">campos mapeados</span>
         </div>
-      </section>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-stat="modules">—</span>
+          <span class="stat-label">módulos de formação</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-stat="papers">—</span>
+          <span class="stat-label">trabalhos no acervo</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-stat="partners">—</span>
+          <span class="stat-label">instituições parceiras</span>
+        </div>
+      </div>
+    </section>
 
-      <!-- ======================================================================
-           LINHAS DE PESQUISA DO GRUPO
-           ====================================================================== -->
-      <section id="linhas-pesquisa" style="margin-bottom:64px;">
-        <div class="section-header">
-          <span class="section-tag tag-cyan">Áreas de Atuação</span>
-          <h3 class="section-title">Linhas de Pesquisa Científica & Tecnológica</h3>
-          <p class="section-subtitle">
-            Estruturadas para atender tanto aos desafios imediatos dos operadores independentes quanto à estratégia de longo prazo da transição energética baiana.
+    <!-- ======================================================================
+         SOBRE
+         ====================================================================== -->
+    <section id="sobre" class="landing-section">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <span class="section-tag tag-amber">Quem somos</span>
+          <h2 class="landing-title">Um campo-escola sem cercas, aberto a quem quer aprender</h2>
+          <p class="landing-lead">
+            O Campo Escola Digital reúne a <strong>Universidade Federal da Bahia (UFBA)</strong> e o
+            <strong>SENAI CIMATEC</strong> para transformar dados, modelos e experiência de campo em
+            conhecimento acessível sobre os campos terrestres da Bacia do Recôncavo.
           </p>
+          <ul class="value-list">
+            <li>
+              <span class="value-icon" aria-hidden="true">🎓</span>
+              <div><strong>Formação prática</strong><p>Trilhas técnicas e simuladores que encurtam a curva de aprendizagem.</p></div>
+            </li>
+            <li>
+              <span class="value-icon" aria-hidden="true">🔬</span>
+              <div><strong>Pesquisa aplicada</strong><p>Projetos de P&amp;D voltados aos desafios reais dos operadores.</p></div>
+            </li>
+            <li>
+              <span class="value-icon" aria-hidden="true">🌱</span>
+              <div><strong>Transição energética</strong><p>Novos usos do subsolo: CCUS, hidrogênio e armazenamento de gás.</p></div>
+            </li>
+          </ul>
         </div>
+        <figure class="about-media reveal">
+          <img src="assets/images/team_research.jpg" alt="Equipe de pesquisa analisando modelos geológicos em painéis no laboratório" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:20px;">
-          <div class="card-glass">
-            <div style="font-size:2rem; margin-bottom:12px;">⚙️</div>
-            <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Elevação Artificial & Otimização</h4>
-            <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.6;">
-              Diagnóstico cinemático de falhas em bombeio mecânico (BM), bombas de cavidades progressivas (BCP) e gás lift. Análise computacional de cartas dinamométricas e mitigação de parafinas.
-            </p>
+    <!-- ======================================================================
+         LINHAS DE PESQUISA
+         ====================================================================== -->
+    <section id="pesquisa" class="landing-section landing-section-alt">
+      <div class="container">
+        <header class="landing-section-header reveal">
+          <span class="section-tag tag-cyan">Linhas de pesquisa</span>
+          <h2 class="landing-title">Do poço à transição energética</h2>
+          <p class="landing-lead">Quatro frentes que atendem desde os desafios imediatos dos operadores independentes até a estratégia de longo prazo da Bahia.</p>
+        </header>
+
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">⚙️</span>
+            <h3>Elevação artificial &amp; otimização</h3>
+            <p>Diagnóstico de falhas em bombeio mecânico, BCP e gas lift, com análise computacional de cartas dinamométricas.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">🌍</span>
+            <h3>Armazenamento geológico de CO₂</h3>
+            <p>Modelagem de reservatórios depletados e aquíferos profundos para confinar emissões do Polo de Camaçari.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">⚡</span>
+            <h3>Estocagem de hidrogênio &amp; gás</h3>
+            <p>Viabilidade de reservatórios areníticos para dar suporte sazonal à rede renovável do Nordeste.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">⚖️</span>
+            <h3>Regulação &amp; desenvolvimento</h3>
+            <p>Normas da ANP, Oferta Permanente, licenciamento INEMA e extensão da vida útil de ativos terrestres.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PLATAFORMA
+         ====================================================================== -->
+    <section id="plataforma" class="landing-section">
+      <div class="container">
+        <header class="landing-section-header reveal">
+          <span class="section-tag tag-amber">A plataforma</span>
+          <h2 class="landing-title">Tudo o que você encontra lá dentro</h2>
+          <p class="landing-lead">Ferramentas públicas para estudar, simular e decidir com base em dados.</p>
+        </header>
+
+        <div class="feature-grid">
+          <a class="feature-card reveal" href="pced.html#mapa-bacia">
+            <span class="feature-icon" aria-hidden="true">🗺️</span>
+            <h3>Mapa da Bacia</h3>
+            <p>Campos, dutos, falhas e áreas de proteção com dados oficiais do BI da ANP.</p>
+            <span class="feature-link">Abrir mapa <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="feature-card reveal" href="rv.html">
+            <span class="feature-icon" aria-hidden="true">🥽</span>
+            <h3>Simuladores em RV</h3>
+            <p>Gêmeos digitais de bombeio mecânico e estação de gás com telemetria em tempo real.</p>
+            <span class="feature-link">Abrir simulador <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="feature-card reveal" href="pced.html#modulos">
+            <span class="feature-icon" aria-hidden="true">📘</span>
+            <h3>Módulos de formação</h3>
+            <p>Onze eixos temáticos, da operação de poço ao inventário de gases de efeito estufa.</p>
+            <span class="feature-link">Ver módulos <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="feature-card reveal" href="pced.html#screening">
+            <span class="feature-icon" aria-hidden="true">🧪</span>
+            <h3>Screening de novos usos</h3>
+            <p>Compare CCUS, hidrogênio, gás e CAES com pesos que você mesmo define.</p>
+            <span class="feature-link">Simular <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EQUIPE (via API)
+         ====================================================================== -->
+    <section id="equipe" class="landing-section landing-section-alt">
+      <div class="container">
+        <header class="landing-section-header reveal">
+          <span class="section-tag tag-amber">Equipe</span>
+          <h2 class="landing-title">Quem faz o Campo Escola Digital</h2>
+          <p class="landing-lead">Docentes, pesquisadores e bolsistas responsáveis pelas investigações e pelos ativos da rede.</p>
+        </header>
+        <div id="researchTeamGrid" class="team-grid" aria-busy="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PUBLICAÇÕES (via API: trabalhos mais recentes do acervo)
+         ====================================================================== -->
+    <section id="publicacoes" class="landing-section">
+      <div class="container">
+        <header class="landing-section-header reveal">
+          <span class="section-tag tag-cyan">Produção acadêmica</span>
+          <h2 class="landing-title">Publicações recentes</h2>
+          <p class="landing-lead">Artigos, dissertações e TCCs produzidos a partir dos campos da bacia.</p>
+        </header>
+        <div id="publicationsList" class="publication-grid" aria-busy="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        <div class="section-cta reveal">
+          <a href="pced.html#mapa-bacia" class="btn btn-outline">Ver o acervo completo por campo <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PARCEIROS: FAIXA EM LOOPING (via API)
+         ====================================================================== -->
+    <section id="parceiros" class="landing-section landing-section-alt partners-section">
+      <div class="container">
+        <header class="landing-section-header reveal">
+          <span class="section-tag tag-emerald">Cooperação &amp; fomento</span>
+          <h2 class="landing-title">Parceiros que tornam isso possível</h2>
+        </header>
+      </div>
+      <div class="marquee" aria-label="Instituições parceiras">
+        <ul id="sponsorsRow" class="marquee-track"></ul>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAMADA FINAL
+         ====================================================================== -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Pronto para explorar o Campo Escola Digital?</h2>
+            <p>Acesse o mapa, os simuladores e os módulos de formação. É aberto e gratuito.</p>
           </div>
-
-          <div class="card-glass">
-            <div style="font-size:2rem; margin-bottom:12px;">🌱</div>
-            <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Armazenamento Geológico de CO2 (CCUS)</h4>
-            <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.6;">
-              Modelagem geomecânica e petrofísica de reservatórios depletados e aquíferos profundos do Recôncavo para confinamento permanente de emissões industriais do Polo de Camaçari.
-            </p>
-          </div>
-
-          <div class="card-glass">
-            <div style="font-size:2rem; margin-bottom:12px;">⚡</div>
-            <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Estocagem Subterrânea de H2 & Gás</h4>
-            <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.6;">
-              Avaliação de viabilidade de cavernas e reservatórios areníticos para suporte sazonal da rede elétrica renovável do Nordeste através de armazenamento de hidrogênio e gás natural.
-            </p>
-          </div>
-
-          <div class="card-glass">
-            <div style="font-size:2rem; margin-bottom:12px;">⚖️</div>
-            <h4 style="color:#fff; font-size:1.15rem; margin-bottom:8px;">Regulação do Setor & Planos de Desenvolvimento</h4>
-            <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.6;">
-              Acompanhamento normativo da ANP (Res. nº 17/2015, nº 817/2020), Oferta Permanente (OPC), licenciamento ambiental INEMA, Conteúdo Local e extensão da vida útil de ativos terrestres.
-            </p>
-          </div>
+          <a href="pced.html" class="btn btn-primary btn-lg">Acessar a plataforma <span aria-hidden="true">→</span></a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ======================================================================
-           MEMBROS DO GRUPO DE PESQUISA (Quadro Branco Frame 1)
-           ====================================================================== -->
-      <section id="membros" style="margin-bottom:64px;">
-        <div class="section-header">
-          <span class="section-tag tag-amber">Corpo Docente, Pesquisadores & Bolsistas</span>
-          <h3 class="section-title">Equipe do Grupo de Pesquisa</h3>
-          <p class="section-subtitle">
-            Conheça os profissionais, docentes e estudantes responsáveis pelas investigações e pelo desenvolvimento dos ativos da rede.
-          </p>
-        </div>
-
-        <div id="researchTeamGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:20px;">
-          <!-- Populado via API (/api/pced-data/) -->
-        </div>
-      </section>
-
-      <!-- ======================================================================
-           PATROCINADORES E PARCEIROS INSTITUCIONAIS (Quadro Branco)
-           ====================================================================== -->
-      <section id="apoiadores" style="margin-bottom:64px;">
-        <div class="section-header">
-          <span class="section-tag tag-emerald">Cooperação & Fomento</span>
-          <h3 class="section-title">Patrocinadores e Instituições Parceiras</h3>
-          <p class="section-subtitle">
-            O grupo atua em estreita colaboração com as agências de fomento, entidades reguladoras e produtoras de energia do estado da Bahia.
-          </p>
-        </div>
-
-        <div id="sponsorsRow" style="display:flex; flex-wrap:wrap; gap:16px;">
-          <!-- Populado via API (/api/pced-data/) -->
-        </div>
-      </section>
-
-      <!-- ======================================================================
-           ACERVO CIENTÍFICO E PUBLICAÇÕES GERAIS
-           ====================================================================== -->
-      <section id="publicacoes" style="margin-bottom:32px;">
-        <div class="section-header">
-          <span class="section-tag tag-cyan">Produção Acadêmica Aberta</span>
-          <h3 class="section-title">Publicações Recentes do Grupo</h3>
-          <p class="section-subtitle">
-            Artigos em periódicos, teses e dissertações produzidas no âmbito dos projetos de pesquisa em campos maduros.
-          </p>
-        </div>
-
-        <div class="card-glass">
-          <div class="academic-paper-card" style="margin-bottom:12px;">
-            <h5>Modelagem Multicritério para Seleção de Reservatórios Maduros para Armazenamento de CO2 na Bacia do Recôncavo</h5>
-            <div class="paper-meta">
-              <strong>Artigo Técnico Especializado</strong> • Sampaio, M., Albuquerque, R. & Equipe (2025) • <em>Journal of Petroleum Science and Energy</em>
-            </div>
-            <p style="margin-top:6px; color:#cbd5e1; font-size:0.8rem; line-height:1.5;">
-              Metodologia de screening aplicando os critérios de integridade de folhelhos de selo e proximidade de fontes de emissão no Polo de Camaçari.
-            </p>
-          </div>
-
-          <div class="academic-paper-card" style="margin-bottom:12px;">
-            <h5>Análise de Cartas Dinamométricas Digitais para Diagnóstico Preditivo em Unidades de Bombeio Mecânico</h5>
-            <div class="paper-meta">
-              <strong>Dissertação de Mestrado</strong> • Lima, E. R. (2024) • <em>Programa de Pós-Graduação em Engenharia de Energia - UFBA</em>
-            </div>
-            <p style="margin-top:6px; color:#cbd5e1; font-size:0.8rem; line-height:1.5;">
-              Algoritmo de reconhecimento de padrões de choque de fluido e gás livre em poços de petróleo na Formação Sergi.
-            </p>
-          </div>
-
-          <div style="text-align:center; margin-top:20px;">
-            <a href="pced.html" class="btn btn-outline">
-              Ver Acervo Específico por Campo no Mapa da Bacia ➔
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </div>
   </main>
 
   <!-- ==========================================================================
-       FOOTER INSTITUCIONAL
+       RODAPÉ
        ========================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>Grupo de Pesquisa Petro-Energia</h4>
+          <h4>Campo Escola Digital</h4>
           <p style="font-size:0.8rem; line-height:1.6; margin-bottom:12px;">
-            Universidade Federal da Bahia (UFBA) & SENAI CIMATEC. Iniciativa de pesquisa e capacitação tecnológica na Bacia do Recôncavo.
+            Iniciativa de pesquisa e capacitação tecnológica da UFBA e do SENAI CIMATEC na Bacia do Recôncavo.
           </p>
-          <a href="pced.html" class="btn btn-primary btn-sm" style="text-decoration:none;">
-            Acessar Plataforma PCED ➔
-          </a>
+          <a href="pced.html" class="btn btn-primary btn-sm">Acessar Plataforma →</a>
         </div>
 
         <div class="footer-col">
           <h4>Navegação</h4>
           <ul>
-            <li><a href="#quem-somos">Quem Somos</a></li>
-            <li><a href="#linhas-pesquisa">Linhas de Pesquisa</a></li>
-            <li><a href="#membros">Corpo de Pesquisadores</a></li>
-            <li><a href="#apoiadores">Patrocinadores</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#pesquisa">Linhas de Pesquisa</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#parceiros">Parceiros</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Projetos do Grupo</h4>
+          <h4>Plataforma</h4>
           <ul>
-            <li><a href="pced.html">Portal Campo Escola Digital (PCED)</a></li>
-            <li><a href="pced.html#map">Mapa Interativo da Bacia</a></li>
+            <li><a href="pced.html#mapa-bacia">Mapa Interativo da Bacia</a></li>
             <li><a href="rv.html">Simulador de Bombeio Mecânico RV</a></li>
+            <li><a href="pced.html#modulos">Módulos de Formação</a></li>
             <li><a href="pced.html#screening">Screening de Novos Usos</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contato & Localização</h4>
+          <h4>Contato</h4>
           <p style="font-size:0.8rem; line-height:1.6;">
-            Departamento de Engenharia de Petróleo & Geologia<br>
+            Departamento de Engenharia de Petróleo &amp; Geologia<br>
             Salvador, Bahia — Brasil<br>
-            Email: contato.pesquisa@ufba.br
+            contato.pesquisa@ufba.br
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>
-          © 2026 Grupo de Pesquisa Petro-Energia (UFBA / SENAI CIMATEC). Conteúdo aberto para fins educacionais e científicos.
-        </div>
-        <div>
-          <a href="pced.html" style="color:var(--color-primary-light); text-decoration:none;">Ir para Plataforma PCED</a>
-        </div>
+        <div>© 2026 Campo Escola Digital (UFBA / SENAI CIMATEC). Conteúdo aberto para fins educacionais e científicos.</div>
+        <a href="#inicio" style="color:var(--color-primary-light); text-decoration:none;">Voltar ao topo ↑</a>
       </div>
     </div>
   </footer>

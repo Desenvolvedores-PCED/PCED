@@ -25,55 +25,6 @@ export function setupSmoothScrollNav() {
 }
 
 /**
- * Renderiza Membros do Grupo de Pesquisa
- */
-export function renderResearchTeam(data) {
-  const teamGrid = document.getElementById("researchTeamGrid");
-  if (!teamGrid) return;
-
-  teamGrid.innerHTML = data.researchTeam.map(member => `
-    <div class="card-glass" style="display:flex; flex-direction:column; justify-content:space-between;">
-      <div>
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <div style="width:48px; height:48px; border-radius:var(--radius-full); background:linear-gradient(135deg, var(--color-primary), var(--color-cyan)); display:flex; align-items:center; justify-content:center; font-weight:700; color:#0a0e17; font-size:1.1rem; box-shadow:0 0 12px var(--color-primary-glow);">
-            ${member.nome.split(" ").map(n => n[0]).slice(0, 2).join("")}
-          </div>
-          <div>
-            <h4 style="color:#ffffff; font-size:1rem; font-family:var(--font-display);">${member.nome}</h4>
-            <div style="font-size:0.75rem; color:var(--color-primary-light); font-weight:600;">${member.cargo}</div>
-          </div>
-        </div>
-        <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.5; margin-bottom:10px;">
-          ${member.bio}
-        </p>
-      </div>
-      <div style="border-top:1px solid var(--border-subtle); padding-top:10px; margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
-        <span style="font-size:0.72rem; color:var(--text-dim);">${member.instituicao}</span>
-        <span class="badge badge-method">${member.area}</span>
-      </div>
-    </div>
-  `).join("");
-}
-
-/**
- * Renderiza Patrocinadores e Apoiadores
- */
-export function renderSponsors(data) {
-  const sponsorsRow = document.getElementById("sponsorsRow");
-  if (!sponsorsRow) return;
-
-  sponsorsRow.innerHTML = data.sponsors.map(sp => `
-    <div style="background:rgba(255, 255, 255, 0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 20px; display:flex; align-items:center; gap:12px; min-width:180px; flex:1 1 180px;">
-      <div style="width:10px; height:10px; border-radius:50%; background:var(--color-primary);"></div>
-      <div>
-        <div style="font-weight:700; color:#ffffff; font-size:0.95rem;">${sp.nome}</div>
-        <div style="font-size:0.72rem; color:var(--text-muted);">${sp.desc}</div>
-      </div>
-    </div>
-  `).join("");
-}
-
-/**
  * Renderiza os 11 Eixos Temáticos Transversais
  */
 export function renderThematicModules(data) {

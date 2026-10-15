@@ -1,8 +1,11 @@
 /**
  * Cabeçalho responsivo: escolhe o modo que cabe na largura atual
  * (completo, sem ícones ou recolhido em menu) e controla o menu recolhido.
+ *
+ * Com `mobileQuery`, o menu só recolhe quando a media query casa
+ * (ex.: celulares) e as abas ficam sempre lado a lado nas demais larguras.
  */
-export function initHeaderNav() {
+export function initHeaderNav({ mobileQuery } = {}) {
   const header = document.querySelector(".site-header");
   const inner = header && header.querySelector(".header-inner");
   const toggle = header && header.querySelector(".nav-toggle");
@@ -25,13 +28,23 @@ export function initHeaderNav() {
     header.classList.replace("nav-tight", "nav-compact");
   };
 
-  let frame = 0;
-  window.addEventListener("resize", () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(fitHeader);
-  });
-  fitHeader();
-  if (document.fonts) document.fonts.ready.then(fitHeader);
+  if (mobileQuery) {
+    const mq = window.matchMedia(mobileQuery);
+    const applyQuery = () => {
+      header.classList.toggle("nav-compact", mq.matches);
+      if (!mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", applyQuery);
+    applyQuery();
+  } else {
+    let frame = 0;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fitHeader);
+    });
+    fitHeader();
+    if (document.fonts) document.fonts.ready.then(fitHeader);
+  }
 
   toggle.addEventListener("click", () => setOpen(!header.classList.contains("nav-open")));
 
