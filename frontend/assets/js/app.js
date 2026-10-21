@@ -12,13 +12,13 @@ export function renderThematicModules(data) {
   const container = document.getElementById("thematicModulesAccordion");
   if (!container) return;
 
-  container.innerHTML = data.thematicModules.map(mod => `
+  container.innerHTML = data.thematicModules.map((mod, index) => `
     <div class="card-glass" style="margin-bottom:12px; padding:18px;">
       <details style="cursor:pointer;">
         <summary style="display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:space-between; align-items:center; outline:none;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:36px; height:36px; border-radius:var(--radius-sm); background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.3); display:flex; align-items:center; justify-content:center; color:var(--color-primary-light);">
-              ⚙️
+            <div style="width:36px; height:36px; border-radius:var(--radius-sm); background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.3); display:flex; align-items:center; justify-content:center; color:var(--color-primary-light); font-family:var(--font-display); font-weight:800;">
+              ${index + 1}
             </div>
             <div>
               <h4 style="color:var(--text-strong); font-size:1rem; font-family:var(--font-display);">${mod.titulo}</h4>
@@ -71,7 +71,7 @@ export function renderRegulatoryMilestones(data) {
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         ${milestone.entregaveis.map(ent => `
-          <span class="badge badge-method">📋 ${ent}</span>
+          <span class="badge badge-method">${ent}</span>
         `).join("")}
       </div>
     </div>
@@ -100,7 +100,7 @@ export function renderCollaborationDemands(data) {
       </p>
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px;">
         <span style="font-size:0.75rem; color:var(--text-muted);">
-          💬 <span data-interest-count>${dem.interessados}</span> grupos interessados
+          <span data-interest-count>${dem.interessados}</span> grupos interessados
         </span>
         <button class="btn btn-outline btn-sm" data-demand-id="${dem.id}">
           Manifestar Interesse
@@ -119,7 +119,7 @@ export function renderCollaborationDemands(data) {
       const card = btn.closest(".card-glass");
       const counter = card && card.querySelector("[data-interest-count]");
       if (counter) counter.textContent = result.interessados;
-      btn.textContent = "Interesse Registrado ✔";
+      btn.textContent = "Interesse registrado";
     } catch (err) {
       console.error(err);
       btn.disabled = false;

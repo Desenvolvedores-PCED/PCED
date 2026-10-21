@@ -12,3 +12,6 @@ backend/staticfiles/
 # Node / Vite
 frontend/node_modules/
 frontend/dist/
+
+# Documentos enviados pelo admin (base de conhecimento da IA)
+backend/media/

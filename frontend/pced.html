@@ -72,10 +72,10 @@
 
         <div class="header-actions">
           <button class="btn-legal-pill btn-open-legal header-legal" title="Termo de Autorização e Isenção de Responsabilidade Técnica">
-            <span aria-hidden="true">📜</span> Termo
+            Termo
           </button>
           <button class="btn-auth-header btn-open-auth" title="Cadastrar ou entrar para acessar os ambientes em RV">
-            <span aria-hidden="true">👤</span> <span class="auth-label">Entrar</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.4 0-8 2.2-8 5V21h16v-1.8c0-2.8-3.6-5-8-5z"/></svg> <span class="auth-label">Entrar</span>
           </button>
         </div>
       </div>
@@ -104,7 +104,7 @@
             </div>
             <div style="display:flex; gap:10px;">
               <button class="btn btn-outline btn-sm btn-open-legal">
-                <span>⚖️</span> Isenção Técnica de Dados
+                Isenção Técnica de Dados
               </button>
             </div>
           </div>
@@ -116,7 +116,7 @@
           <aside class="map-sidebar">
             <div class="map-sidebar-title">
               <h3>
-                <span>📂</span> Sumário por Categorias
+                Sumário por Categorias
               </h3>
               <span id="visibleFieldsCounter" class="counter-badge">9 ativos</span>
             </div>
@@ -126,10 +126,10 @@
               <span class="filter-group-label">Tipo de Fluido / Uso</span>
               <div class="category-pills">
                 <button class="category-pill active" data-filter="all">Todos</button>
-                <button class="category-pill" data-filter="oleo">🛢️ Óleo</button>
-                <button class="category-pill" data-filter="gas">🔥 Gás Natural</button>
-                <button class="category-pill" data-filter="transicao">🌱 CCUS / Transição</button>
-                <button class="category-pill" data-filter="opc">🏛️ Oferta Permanente</button>
+                <button class="category-pill" data-filter="oleo"><span class="legend-dot dot-oil" aria-hidden="true"></span> Óleo</button>
+                <button class="category-pill" data-filter="gas"><span class="legend-dot dot-gas" aria-hidden="true"></span> Gás Natural</button>
+                <button class="category-pill" data-filter="transicao"><span class="legend-dot dot-ccus" aria-hidden="true"></span> CCUS / Transição</button>
+                <button class="category-pill" data-filter="opc"><span class="legend-dot dot-opc" aria-hidden="true"></span> Oferta Permanente</button>
               </div>
             </div>
 
@@ -161,16 +161,16 @@
             <div class="map-toolbar">
               <span style="font-size:0.75rem; color:var(--text-dim); margin-right:4px;">CAMADAS:</span>
               <button class="map-layer-btn active" data-layer="faults">
-                <span>⚡</span> Falhas Geológicas
+                Falhas Geológicas
               </button>
               <button class="map-layer-btn active" data-layer="pipelines">
-                <span>〰️</span> Dutos & Malha
+                Dutos & Malha
               </button>
               <button class="map-layer-btn active" data-layer="environment">
-                <span>🌿</span> Manguezal / APA
+                Manguezal / APA
               </button>
               <button class="map-layer-btn active" data-layer="opc">
-                <span>🔲</span> Blocos OPC
+                Blocos OPC
               </button>
             </div>
 
@@ -219,7 +219,7 @@
 
             <!-- Botão de Cadastro Direto nesta Página -->
             <button class="btn btn-cyan btn-lg btn-open-auth">
-              <span>🔐</span> Cadastrar-se para Acesso RV
+              Cadastrar-se para Acesso RV
             </button>
           </div>
 
@@ -238,7 +238,7 @@
               <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
                 <span style="font-size:0.75rem; color:var(--color-primary-light); font-family:var(--font-mono);">TRL 5 • WebGL Interativo</span>
                 <a href="rv.html?campo=quiambina" class="btn btn-primary btn-sm" style="text-decoration:none;">
-                  Abrir Simulador 3D ➔
+                  Abrir Simulador 3D →
                 </a>
               </div>
             </div>
@@ -256,7 +256,7 @@
               <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
                 <span style="font-size:0.75rem; color:var(--color-azure-light); font-family:var(--font-mono);">TRL 5 • WebGL Interativo</span>
                 <a href="rv.html?campo=mamoeiro" class="btn btn-primary btn-sm" style="text-decoration:none;">
-                  Abrir Simulador 3D ➔
+                  Abrir Simulador 3D →
                 </a>
               </div>
             </div>
@@ -328,7 +328,7 @@
           <!-- Ponderador de Pesos -->
           <div class="card-glass">
             <h4 style="color:var(--text-strong); font-size:1.1rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-              <span>⚖️</span> Seleção do Campo & Pesos
+              Seleção do Campo & Pesos
             </h4>
 
             <div class="form-group">
@@ -405,7 +405,7 @@
             </div>
 
             <button id="btnGenerateScreeningReport" class="btn btn-primary" style="width:100%; margin-top:16px;">
-              <span>📄</span> Emitir Relatório Técnico Preliminar
+              Emitir Relatório Técnico Preliminar
             </button>
           </div>
 
@@ -413,7 +413,7 @@
           <div style="display:flex; flex-direction:column; gap:20px;">
             <div class="card-glass" style="display:flex; flex-direction:column; align-items:center; padding:16px;">
               <h4 style="color:var(--text-strong); font-size:1rem; align-self:flex-start; margin-bottom:10px;">
-                <span>🕸️</span> Diagrama Radar Comparativo das Tecnologias
+                Diagrama Radar Comparativo das Tecnologias
               </h4>
               <div id="screeningRadarSvg" style="width:100%; max-width:440px; height:340px;">
                 <!-- Radar SVG dinâmico via screening.js -->
@@ -455,7 +455,7 @@
   <div id="legalModalOverlay" class="modal-overlay">
     <div class="modal-container">
       <div class="modal-header">
-        <h3><span>📜</span> Instrumento Jurídico & Termo de Isenção</h3>
+        <h3>Instrumento Jurídico & Termo de Isenção</h3>
         <button id="legalModalClose" class="modal-close-btn">&times;</button>
       </div>
       <div id="legalModalBody" class="modal-body">
@@ -475,7 +475,7 @@
   <div id="authModalOverlay" class="modal-overlay">
     <div class="modal-container" style="max-width:480px;">
       <div class="modal-header">
-        <h3><span>🔐</span> Cadastro de Acesso aos Ambientes RV</h3>
+        <h3>Cadastro de Acesso aos Ambientes RV</h3>
         <button id="authModalClose" class="modal-close-btn">&times;</button>
       </div>
       <div class="modal-body">
@@ -511,7 +511,7 @@
           </div>
 
           <button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">
-            <span>🔓</span> Entrar e Liberar Acesso RV
+            Entrar e Liberar Acesso RV
           </button>
         </form>
       </div>
@@ -519,43 +519,49 @@
   </div>
 
   <!-- ==========================================================================
-       ASSISTENTE IA FLUTUANTE ("Assistente IA" no Quadro do Professor)
+       ASSISTENTE DE IA (RAG): responde com base no conteúdo da plataforma
        ========================================================================== -->
-  <button id="aiAssistantToggle" class="ai-assistant-toggle">
-    <span class="ai-toggle-pulse"></span>
-    <span>🤖 Assistente IA PCED</span>
+  <button id="aiAssistantToggle" class="ai-assistant-toggle" aria-controls="aiChatDrawer" aria-expanded="false">
+    <span class="ai-toggle-pulse" aria-hidden="true"></span>
+    <span>Assistente IA</span>
   </button>
 
-  <div id="aiChatDrawer" class="ai-chat-drawer">
+  <section id="aiChatDrawer" class="ai-chat-drawer" aria-label="Assistente de IA do Campo Escola Digital">
     <div class="ai-chat-header">
       <div class="ai-chat-header-title">
-        <div class="ai-avatar">🤖</div>
+        <div class="ai-avatar" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2.5l1.9 5.6 5.6 1.9-5.6 1.9L11 17.5l-1.9-5.6L3.5 10l5.6-1.9z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></div>
         <div>
-          <h4>Especialista IA PCED</h4>
-          <p>Petróleo, Bacia do Recôncavo & ANP</p>
+          <h4>Assistente IA</h4>
+          <p>Respostas com base no conteúdo da plataforma</p>
         </div>
       </div>
-      <button id="aiChatCloseBtn" class="modal-close-btn">&times;</button>
+      <button id="aiChatCloseBtn" class="modal-close-btn" aria-label="Fechar assistente">&times;</button>
     </div>
 
-    <div id="aiChatMessages" class="ai-chat-messages">
+    <div id="aiChatMessages" class="ai-chat-messages" aria-live="polite">
       <div class="ai-msg ai-msg-bot">
-        Olá! Sou o <strong>Assistente de IA do PCED</strong>. Como posso ajudar com os campos da Bacia do Recôncavo, métodos de elevação ou regulação da ANP?
+        Olá! Sou o assistente de IA do <strong>Campo Escola Digital</strong>. Pergunte sobre os campos da
+        Bacia do Recôncavo, produção, elevação artificial, regulação da ANP ou novos usos do subsolo.
+        Eu respondo com base no conteúdo da plataforma e mostro as fontes.
       </div>
     </div>
 
-    <div class="ai-quick-prompts">
-      <button class="ai-quick-btn">Quiambina e Bombeio Mecânico</button>
-      <button class="ai-quick-btn">Plano de Desenvolvimento ANP</button>
-      <button class="ai-quick-btn">Potencial de CCUS no Recôncavo</button>
-      <button class="ai-quick-btn">Termo Jurídico e Isenção</button>
+    <div class="ai-quick-prompts" aria-label="Sugestões de perguntas">
+      <button class="ai-quick-btn" type="button">Qual o BSW médio de Quiambina?</button>
+      <button class="ai-quick-btn" type="button">Como o gás de Fazenda Mamoeiro é escoado?</button>
+      <button class="ai-quick-btn" type="button">O que exige o Plano de Desenvolvimento da ANP?</button>
+      <button class="ai-quick-btn" type="button">Onde armazenar CO2 no Recôncavo?</button>
     </div>
 
-    <div class="ai-chat-input-bar">
-      <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Pergunte sobre poços, BM, cartas, ANP...">
-      <button id="aiChatSend" class="ai-chat-send">➤</button>
-    </div>
-  </div>
+    <div id="aiCaptcha" class="ai-captcha" hidden></div>
+
+    <form id="aiChatForm" class="ai-chat-input-bar">
+      <input type="text" id="aiChatInput" class="ai-chat-input" maxlength="800" autocomplete="off"
+             placeholder="Pergunte sobre campos, produção, ANP..." aria-label="Sua pergunta">
+      <button id="aiChatSend" class="ai-chat-send" type="submit" aria-label="Enviar pergunta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21.5 12 3.4 3.6v6.5L15.5 12 3.4 13.9z"/></svg></button>
+    </form>
+    <p class="ai-disclaimer">Respostas geradas por IA podem conter erros. Confira as fontes indicadas.</p>
+  </section>
 
   <!-- ==========================================================================
        FOOTER DA PLATAFORMA PCED
@@ -573,7 +579,7 @@
             Plataforma digital integrada de campos terrestres da Bacia do Recôncavo, formação técnica e novos usos do subsolo. Salvador, Bahia • 2026.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a href="index.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">⬅ Grupo de Pesquisa</a>
+            <a href="index.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">← Página inicial</a>
             <button class="btn btn-outline btn-sm btn-open-legal">Termo Jurídico</button>
           </div>
         </div>

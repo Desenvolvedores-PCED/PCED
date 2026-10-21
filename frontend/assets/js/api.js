@@ -48,6 +48,47 @@ export function expressInterest(demandId) {
   return request(`/demands/${encodeURIComponent(demandId)}/interest/`, { method: "POST" });
 }
 
+/** Configuração do assistente de IA (se está ativo e a chave pública do CAPTCHA). */
+export function fetchAssistantConfig() {
+  return request("/assistente/config/");
+}
+
+/**
+ * Envia uma pergunta ao assistente e repassa a resposta em streaming.
+ * `onEvent` recebe cada evento: sources, delta, done, degraded, refusal ou error.
+ */
+export async function askAssistant({ pergunta, historico, captcha }, onEvent, signal) {
+  const response = await fetch(`${API_URL}/api/assistente/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+    body: JSON.stringify({ pergunta, historico, captcha }),
+    signal,
+  });
+
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const error = new Error((body && body.error) || `Erro ${response.status} ao falar com o assistente.`);
+    error.status = response.status;
+    throw error;
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let boundary;
+    while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+      const raw = buffer.slice(0, boundary);
+      buffer = buffer.slice(boundary + 2);
+      const data = raw.split("\n").filter(line => line.startsWith("data:")).map(line => line.slice(5).trim()).join("");
+      if (data) onEvent(JSON.parse(data));
+    }
+  }
+}
+
 /** Aviso fixo exibido quando o conteúdo não pôde ser carregado do servidor. */
 export function showLoadError(err) {
   console.error("Falha ao carregar dados da API:", err);

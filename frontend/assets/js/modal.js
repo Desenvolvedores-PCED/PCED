@@ -5,6 +5,8 @@
 
 import { registerRvAccess } from "./api.js";
 
+const USER_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.4 0-8 2.2-8 5V21h16v-1.8c0-2.8-3.6-5-8-5z"/></svg>';
+
 export class PCEDModalManager {
   constructor(legalInstrument = null) {
     this.legalInstrument = legalInstrument;
@@ -142,7 +144,7 @@ export class PCEDModalManager {
     authBtns.forEach(btn => {
       const icon = document.createElement("span");
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = "👤";
+      icon.innerHTML = USER_ICON;
       const label = document.createElement("span");
       label.className = "auth-label";
       label.textContent = firstName;

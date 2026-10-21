@@ -126,9 +126,9 @@ export class GeologicalScreeningSimulator {
     if (!listContainer) return;
 
     listContainer.innerHTML = this.results.map((tech, rank) => {
-      let rankBadge = rank === 0 ? "🥇 Recomendação Principal" :
-                      rank === 1 ? "🥈 2ª Alternativa" :
-                      rank === 2 ? "🥉 3ª Alternativa" : `${rank + 1}ª Posição`;
+      let rankBadge = rank === 0 ? "1º · Recomendação Principal" :
+                      rank === 1 ? "2º · Alternativa" :
+                      rank === 2 ? "3º · Alternativa" : `${rank + 1}ª Posição`;
 
       let scoreColor = tech.finalScore >= 80 ? "var(--color-emerald-light)" :
                        tech.finalScore >= 70 ? "var(--color-primary-light)" : "var(--color-danger)";
@@ -161,7 +161,7 @@ export class GeologicalScreeningSimulator {
           <!-- Lacunas de Dados e Riscos (Data Gaps) -->
           <details style="font-size:0.76rem; color:var(--text-muted); background:var(--surface-inset); border-radius:var(--radius-sm); padding:6px 10px;">
             <summary style="cursor:pointer; color:var(--color-cyan-light); font-weight:600;">
-              ⚠️ Lacunas de Dados & Próximos Estudos Identificados (${tech.dataGaps.length})
+              Lacunas de Dados & Próximos Estudos Identificados (${tech.dataGaps.length})
             </summary>
             <ul style="margin-top:6px; padding-left:18px; line-height:1.4;">
               ${tech.dataGaps.map(gap => `<li>${gap}</li>`).join("")}

@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "corsheaders",
     "portal",
 ]
@@ -114,6 +115,10 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Arquivos enviados pelo admin (documentos da base de conhecimento)
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
@@ -127,3 +132,38 @@ CORS_URLS_REGEX = r"^/api/.*$"
 # Endereço do site (front-end). A raiz do Django redireciona para ele.
 
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:5173")
+
+
+# Assistente de IA (RAG com Claude)
+# A chave fica só no servidor: ANTHROPIC_API_KEY no .env (lida pelo SDK da Anthropic).
+# Sem chave, o assistente responde em "modo degradado", mostrando os trechos da base.
+
+def env_int(name, default):
+    return int(os.environ.get(name, default))
+
+
+def env_float(name, default):
+    return float(os.environ.get(name, default))
+
+
+ASSISTANT = {
+    "MODEL": os.environ.get("ASSISTANT_MODEL", "claude-opus-5-5"),
+    # Esforço de raciocínio: low | medium | high | xhigh | max ("low" é bom para chat)
+    "EFFORT": os.environ.get("ASSISTANT_EFFORT", "low"),
+    "MAX_TOKENS": env_int("ASSISTANT_MAX_TOKENS", 2048),
+    # Trechos da base enviados junto com cada pergunta
+    "TOP_K": env_int("ASSISTANT_TOP_K", 6),
+    "MAX_QUESTION_CHARS": env_int("ASSISTANT_MAX_QUESTION_CHARS", 800),
+    "MAX_HISTORY_TURNS": env_int("ASSISTANT_MAX_HISTORY_TURNS", 6),
+    # Limites por usuário (identificado pelo hash do IP)
+    "RATE_PER_MINUTE": env_int("ASSISTANT_RATE_PER_MINUTE", 6),
+    "RATE_PER_DAY": env_int("ASSISTANT_RATE_PER_DAY", 40),
+    # Teto de gasto da aplicação, em dólares (0 = sem teto). Ao atingir, entra o modo degradado.
+    "DAILY_BUDGET_USD": env_float("ASSISTANT_DAILY_BUDGET_USD", 2),
+    "MONTHLY_BUDGET_USD": env_float("ASSISTANT_MONTHLY_BUDGET_USD", 30),
+    # Respostas reaproveitadas para perguntas repetidas (dias; 0 desliga)
+    "CACHE_DAYS": env_int("ASSISTANT_CACHE_DAYS", 7),
+    # CAPTCHA Cloudflare Turnstile (opcional; recomendado em produção)
+    "TURNSTILE_SITE_KEY": os.environ.get("TURNSTILE_SITE_KEY", ""),
+    "TURNSTILE_SECRET_KEY": os.environ.get("TURNSTILE_SECRET_KEY", ""),
+}

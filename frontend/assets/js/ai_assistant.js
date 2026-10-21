@@ -1,166 +1,309 @@
 /**
- * PORTAL CAMPO ESCOLA DIGITAL (PCED) - AI ASSISTANT ENGINE
- * Chatbot Especialista Técnico em Petróleo, Bacia do Recôncavo, Elevação e Regulação ANP
+ * Assistente de IA do Campo Escola Digital (chat da plataforma).
+ *
+ * As perguntas vão para o back-end (/api/assistente/), que busca os trechos
+ * relevantes da base de conhecimento e gera a resposta com o Claude. A resposta
+ * chega em streaming, com as fontes citadas como [n]. Se a IA não puder
+ * responder, o chat mostra os trechos da base (modo degradado).
  */
+
+import { askAssistant, fetchAssistantConfig } from "./api.js";
+
+const MAX_HISTORY_MESSAGES = 12;
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
+}
+
+/** Markdown simples (negrito, itálico, listas, parágrafos) + citações [n], sempre a partir de texto escapado. */
+function renderMarkdown(text, sources) {
+  const byNumber = new Map((sources || []).map(s => [String(s.n), s]));
+  const inline = (line) => escapeHtml(line)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
+    .replace(/\[(\d{1,2})\]/g, (match, n) => {
+      const source = byNumber.get(n);
+      if (!source) return match;
+      const title = escapeHtml(source.titulo);
+      return source.url
+        ? `<a class="ai-cite" href="${escapeHtml(source.url)}" title="${title}">${n}</a>`
+        : `<span class="ai-cite" title="${title}">${n}</span>`;
+    });
+
+  const html = [];
+  let list = null;
+  const closeList = () => {
+    if (list) html.push(`</${list}>`);
+    list = null;
+  };
+
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.trim();
+    const bullet = line.match(/^[-*•]\s+(.*)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    if (bullet || numbered) {
+      const type = bullet ? "ul" : "ol";
+      if (list !== type) {
+        closeList();
+        html.push(`<${type}>`);
+        list = type;
+      }
+      html.push(`<li>${inline((bullet || numbered)[1])}</li>`);
+    } else if (line) {
+      closeList();
+      html.push(`<p>${inline(line.replace(/^#{1,6}\s+/, ""))}</p>`);
+    } else {
+      closeList();
+    }
+  }
+  closeList();
+  return html.join("");
+}
+
+function renderSources(sources, { withExcerpt = false, citedOnly = null } = {}) {
+  const list = citedOnly ? sources.filter(s => citedOnly.has(String(s.n))) : sources;
+  if (!list.length) return null;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "ai-sources";
+  const title = document.createElement("div");
+  title.className = "ai-sources-title";
+  title.textContent = withExcerpt ? "Trechos da base:" : "Fontes:";
+  const ol = document.createElement("ol");
+
+  list.forEach(source => {
+    const li = document.createElement("li");
+    li.value = source.n;
+    if (source.url) {
+      const a = document.createElement("a");
+      a.href = source.url;
+      a.textContent = source.titulo;
+      li.appendChild(a);
+    } else {
+      li.appendChild(document.createTextNode(source.titulo));
+    }
+    if (withExcerpt && source.trecho) {
+      const excerpt = document.createElement("span");
+      excerpt.className = "ai-source-excerpt";
+      excerpt.textContent = source.trecho;
+      li.appendChild(excerpt);
+    }
+    ol.appendChild(li);
+  });
+
+  wrapper.append(title, ol);
+  return wrapper;
+}
 
 export class PCEDAIAssistant {
   constructor() {
     this.drawer = document.getElementById("aiChatDrawer");
     this.messagesContainer = document.getElementById("aiChatMessages");
+    this.form = document.getElementById("aiChatForm");
     this.inputField = document.getElementById("aiChatInput");
     this.sendBtn = document.getElementById("aiChatSend");
     this.toggleBtn = document.getElementById("aiAssistantToggle");
+    this.captchaBox = document.getElementById("aiCaptcha");
 
     this.isOpen = false;
+    this.busy = false;
+    this.history = [];
+    this.captchaToken = "";
+    this.captchaWidget = null;
+    this.configLoaded = false;
+
     this.init();
   }
 
   init() {
-    if (this.toggleBtn) {
-      this.toggleBtn.addEventListener("click", () => this.toggleChat());
-    }
+    if (this.toggleBtn) this.toggleBtn.addEventListener("click", () => this.toggleChat());
 
     const closeBtn = document.getElementById("aiChatCloseBtn");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => this.closeChat());
-    }
+    if (closeBtn) closeBtn.addEventListener("click", () => this.closeChat());
 
-    if (this.sendBtn && this.inputField) {
-      this.sendBtn.addEventListener("click", () => this.handleSendMessage());
-      this.inputField.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") this.handleSendMessage();
+    if (this.form) {
+      this.form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        this.handleSendMessage();
       });
     }
 
-    // Quick prompt buttons
     document.querySelectorAll(".ai-quick-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const text = btn.textContent.trim();
-        this.sendUserPrompt(text);
-      });
+      btn.addEventListener("click", () => this.sendUserPrompt(btn.textContent.trim()));
     });
   }
 
-  toggleChat() {
-    this.isOpen = !this.isOpen;
-    if (this.drawer) {
-      this.drawer.classList.toggle("open", this.isOpen);
-      if (this.isOpen && this.inputField) {
-        this.inputField.focus();
+  /** Na primeira abertura: avisa se a IA não está ativa e prepara o CAPTCHA, se houver. */
+  async loadConfig() {
+    if (this.configLoaded) return;
+    this.configLoaded = true;
+    try {
+      const config = await fetchAssistantConfig();
+      if (!config.iaAtiva) {
+        this.appendNotice(
+          "Modo de demonstração: a IA ainda não foi ativada neste servidor. " +
+          "Por enquanto, mostro os trechos da base mais relevantes para cada pergunta."
+        );
       }
+      if (config.turnstileSiteKey) this.setupCaptcha(config.turnstileSiteKey);
+    } catch (err) {
+      console.error(err);
     }
+  }
+
+  setupCaptcha(siteKey) {
+    if (!this.captchaBox) return;
+    this.captchaBox.hidden = false;
+    const render = () => {
+      this.captchaWidget = window.turnstile.render(this.captchaBox, {
+        sitekey: siteKey,
+        theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+        callback: (token) => { this.captchaToken = token; },
+        "expired-callback": () => { this.captchaToken = ""; },
+      });
+    };
+    if (window.turnstile) {
+      render();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = render;
+    document.head.appendChild(script);
+  }
+
+  resetCaptcha() {
+    this.captchaToken = "";
+    if (this.captchaWidget !== null && window.turnstile) window.turnstile.reset(this.captchaWidget);
+  }
+
+  toggleChat() {
+    if (this.isOpen) this.closeChat();
+    else this.openChat();
   }
 
   openChat() {
     this.isOpen = true;
-    if (this.drawer) {
-      this.drawer.classList.add("open");
-      if (this.inputField) this.inputField.focus();
-    }
+    if (this.drawer) this.drawer.classList.add("open");
+    if (this.toggleBtn) this.toggleBtn.setAttribute("aria-expanded", "true");
+    if (this.inputField) this.inputField.focus();
+    this.loadConfig();
   }
 
   closeChat() {
     this.isOpen = false;
-    if (this.drawer) {
-      this.drawer.classList.remove("open");
-    }
+    if (this.drawer) this.drawer.classList.remove("open");
+    if (this.toggleBtn) this.toggleBtn.setAttribute("aria-expanded", "false");
   }
 
   handleSendMessage() {
     if (!this.inputField) return;
     const text = this.inputField.value.trim();
-    if (!text) return;
-
-    this.sendUserPrompt(text);
+    if (!text || this.busy) return;
     this.inputField.value = "";
+    this.sendUserPrompt(text);
   }
 
-  sendUserPrompt(userText) {
-    this.appendMessage(userText, "user");
-
-    // Simula tempo de processamento com indicador de digitação
-    setTimeout(() => {
-      const response = this.generateTechnicalResponse(userText);
-      this.appendMessage(response, "bot");
-    }, 600);
+  setBusy(busy) {
+    this.busy = busy;
+    if (this.inputField) this.inputField.disabled = busy;
+    if (this.sendBtn) this.sendBtn.disabled = busy;
   }
 
-  appendMessage(text, sender) {
-    if (!this.messagesContainer) return;
+  appendUserMessage(text) {
+    const msg = document.createElement("div");
+    msg.className = "ai-msg ai-msg-user";
+    msg.textContent = text;
+    this.messagesContainer.appendChild(msg);
+    this.scrollToEnd();
+  }
 
-    const msgEl = document.createElement("div");
-    msgEl.className = `ai-msg ${sender === 'user' ? 'ai-msg-user' : 'ai-msg-bot'}`;
-    msgEl.innerHTML = text;
+  appendNotice(text) {
+    const msg = document.createElement("div");
+    msg.className = "ai-msg ai-msg-bot";
+    const notice = document.createElement("span");
+    notice.className = "ai-msg-notice";
+    notice.textContent = text;
+    msg.appendChild(notice);
+    this.messagesContainer.appendChild(msg);
+    this.scrollToEnd();
+  }
 
-    this.messagesContainer.appendChild(msgEl);
+  scrollToEnd() {
     this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
   }
 
-  generateTechnicalResponse(prompt) {
-    const p = prompt.toLowerCase();
+  async sendUserPrompt(userText) {
+    if (this.busy || !this.messagesContainer) return;
+    this.openChat();
+    this.appendUserMessage(userText);
+    this.setBusy(true);
 
-    // 1. Quiambina & Bombeio Mecânico
-    if (p.includes("quiambina") || p.includes("bombeio mecânico") || p.includes("bm") || p.includes("haste") || p.includes("cavalo")) {
-      return `
-        <strong>Campo de Quiambina (Bombeio Mecânico):</strong><br>
-        • <strong>Ativo & Elevação:</strong> Utiliza unidades convencionais (ex: C-456D) operando entre 6 e 10 SPM (Golpes por Minuto).<br>
-        • <strong>Reservatório:</strong> Formações Sergi e Candeias a ~1.420m de profundidade, com grau API médio de 32° e BSW de ~78%.<br>
-        • <strong>Logística de Escoamento:</strong> O óleo tratado é transportado por carretas isotérmicas terrestres até a Estação Coletora Central de Alagoinhas.<br>
-        • <strong>Diagnóstico:</strong> A Carta Dinamométrica de Superfície é a principal ferramenta para detectar batida de bomba, gás livre e desgaste nas válvulas de retenção.
-      `;
+    const bubble = document.createElement("div");
+    bubble.className = "ai-msg ai-msg-bot";
+    bubble.innerHTML = '<span class="ai-typing" aria-label="O assistente está escrevendo"><span></span><span></span><span></span></span>';
+    this.messagesContainer.appendChild(bubble);
+    this.scrollToEnd();
+
+    let answer = "";
+    let sources = [];
+    let outcome = "ok";
+
+    const showNotice = (text, { error = false } = {}) => {
+      bubble.textContent = "";
+      if (error) bubble.classList.add("ai-msg-error");
+      const notice = document.createElement("span");
+      notice.className = "ai-msg-notice";
+      notice.textContent = text;
+      bubble.appendChild(notice);
+    };
+
+    try {
+      await askAssistant(
+        { pergunta: userText, historico: this.history, captcha: this.captchaToken },
+        (event) => {
+          if (event.type === "sources") {
+            sources = event.sources || [];
+          } else if (event.type === "delta") {
+            answer += event.text;
+            bubble.innerHTML = renderMarkdown(answer, sources);
+          } else if (event.type === "done") {
+            const cited = new Set([...answer.matchAll(/\[(\d{1,2})\]/g)].map(m => m[1]));
+            const list = renderSources(sources, { citedOnly: cited.size ? cited : null });
+            if (list) bubble.appendChild(list);
+          } else if (event.type === "degraded") {
+            outcome = "degraded";
+            showNotice(event.message);
+            const list = renderSources(sources, { withExcerpt: true });
+            if (list) bubble.appendChild(list);
+          } else if (event.type === "refusal") {
+            outcome = "refusal";
+            showNotice(event.message);
+          } else if (event.type === "error") {
+            outcome = "error";
+            showNotice(event.message, { error: true });
+          }
+          this.scrollToEnd();
+        },
+      );
+    } catch (err) {
+      console.error(err);
+      outcome = "error";
+      showNotice(err.message || "Não foi possível falar com o assistente agora.", { error: true });
+    } finally {
+      this.resetCaptcha();
+      this.setBusy(false);
+      if (this.inputField) this.inputField.focus();
+      this.scrollToEnd();
     }
 
-    // 2. Fazenda Mamoeiro & Gás Natural
-    if (p.includes("mamoeiro") || p.includes("gás") || p.includes("gas") || p.includes("compressor") || p.includes("separador")) {
-      return `
-        <strong>Campo Fazenda Mamoeiro (Gás Natural & Condensado):</strong><br>
-        • <strong>Produção:</strong> Cerca de 185 mil m³/dia de gás natural com condensado leve (~54° API).<br>
-        • <strong>Instalações de Superfície:</strong> Manifold de produção interligado a vasos separadores verticais bifásicos de alta pressão (80 bar), skids de compressores alternativos e unidade de TEG para desidratação.<br>
-        • <strong>Escoamento:</strong> Gasoduto direto conectado à malha da distribuidora Bahiagás.<br>
-        • <strong>Descarbonização:</strong> O campo atua sob política de queima zero em flare (flare zero contínuo), recirculando o gás de processo.
-      `;
+    // Só respostas geradas pela IA entram no histórico da conversa
+    if (outcome === "ok" && answer) {
+      this.history.push({ role: "user", content: userText }, { role: "assistant", content: answer });
+      this.history = this.history.slice(-MAX_HISTORY_MESSAGES);
     }
-
-    // 3. Regulação ANP, Plano de Desenvolvimento (PD) e OPC
-    if (p.includes("regula") || p.includes("plano de desenvolvimento") || p.includes("pd") || p.includes("anp") || p.includes("opc") || p.includes("oferta permanente")) {
-      return `
-        <strong>Ritos Regulatórios da ANP para Campos Terrestres:</strong><br>
-        1. <strong>Oferta Permanente (OPC):</strong> Regime contínuo de oferta de blocos e campos marginais da ANP. Exige habilitação prévia (tipo A ou B) e garantia de oferta.<br>
-        2. <strong>Plano de Desenvolvimento (PD):</strong> Regido pela <em>Resolução ANP nº 17/2015</em>. Deve conter estudo de reservatório (1P/2P/3P), curvas de declínio, dimensionamento de instalações e cronograma de investimentos.<br>
-        3. <strong>Licenciamento Ambiental:</strong> Conduzido pelo INEMA na Bahia (LP, LI e LO) e outorga hídrica para injeção/descarte.<br>
-        4. <strong>Intervenção e Perfuração:</strong> Obrigatória a protocolização da Notificação de Início de Perfuração (NIP) antes da mobilização da sonda.
-      `;
-    }
-
-    // 4. Novos Usos dos Reservatórios (CCUS, Hidrogênio, UGS, CAES)
-    if (p.includes("ccus") || p.includes("carbono") || p.includes("co2") || p.includes("hidrogênio") || p.includes("h2") || p.includes("novos usos") || p.includes("screening")) {
-      return `
-        <strong>Screening de Novos Usos na Bacia do Recôncavo:</strong><br>
-        • <strong>CCUS (Armazenamento de CO2):</strong> Alto potencial nos campos maduros de Miranga e Água Grande (~18 a 25 milhões de t CO2 confináveis), com proximidade estratégica das indústrias emissoras do Polo de Camaçari.<br>
-        • <strong>Hidrogênio (H2):</strong> Em fase preliminar de P&D (TRL 4-5). Exige estudos de estanqueidade bacteriológica e compatibilidade metalúrgica com o aço das colunas.<br>
-        • <strong>UGS (Gás Natural):</strong> Tecnologia plenamente madura para modulação de pico de demanda termelétrica.<br>
-        • <strong>Dica:</strong> Você pode usar a aba <em>'Simulador de Screening'</em> para calibrar os 8 critérios e emitir o Relatório Técnico Preliminar!
-      `;
-    }
-
-    // 5. Termo Jurídico & Responsabilidade Técnica
-    if (p.includes("termo") || p.includes("jurídico") || p.includes("responsabilidade") || p.includes("art") || p.includes("direito")) {
-      return `
-        <strong>Instrumento Jurídico do PCED:</strong><br>
-        O Portal PCED opera como repositório educacional e científico aberto. Todo conteúdo veiculado tem autorização prévia ou é de fonte governamental aberta (ANP/BDEP).<br>
-        <span style="color:var(--color-primary-light);">Cláusula de Isenção:</span> O projeto não assume responsabilidade técnica por decisões de investimentos ou operacionais tomadas por terceiros. Cabe a cada operador e responsável técnico a emissão da respectiva ART/CREA.
-      `;
-    }
-
-    // Resposta padrão inteligente
-    return `
-      Olá! Sou o Assistente Técnico do <strong>PCED (Bacia do Recôncavo)</strong>.<br>
-      Posso ajudá-lo com:<br>
-      • Especificações operacionais de <strong>Quiambina (BM)</strong> e <strong>Fazenda Mamoeiro (Gás)</strong>;<br>
-      • Dados de produção pública do <strong>BI da ANP</strong> dos campos maduros;<br>
-      • Ritos regulatórios da ANP (OPC, Plano de Desenvolvimento, Licenciamento INEMA);<br>
-      • Triagem e screening de <strong>CCUS, Hidrogênio e Transição Energética</strong>.<br>
-      <br><em>O que você gostaria de explorar em detalhes?</em>
-    `;
   }
 }

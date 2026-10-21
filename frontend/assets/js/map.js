@@ -376,7 +376,7 @@ export class ReconcavoGISMap {
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h4 style="color:var(--text-strong); font-size:0.95rem; display:flex; align-items:center; gap:6px;">
-            <span>📊</span> Painel de Produção & BI ANP (Dados Atualizados)
+            Painel de Produção & BI ANP (Dados Atualizados)
           </h4>
           <span class="badge badge-opc">Fonte Oficial: ANP / BDEP</span>
         </div>
@@ -432,7 +432,7 @@ export class ReconcavoGISMap {
       <!-- Quem Opera & Equipe Local (Requisito do Quadro do Professor!) -->
       <div style="background:var(--bg-glass); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
         <h4 style="color:var(--text-strong); font-size:0.95rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
-          <span>👷</span> Quem Opera e Trabalha no Campo
+          Quem Opera e Trabalha no Campo
         </h4>
         <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
           <p><strong>Concessionário / Operador:</strong> ${field.operador}</p>
@@ -448,7 +448,7 @@ export class ReconcavoGISMap {
       <!-- Acervo Científico & Produção Acadêmica Pública (Papers, TCCs, Teses) -->
       <div>
         <h4 style="color:var(--text-strong); font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
-          <span>📚</span> Acervo Científico & Produção Acadêmica do Campo (${field.academicPapers.length})
+          Acervo Científico & Produção Acadêmica do Campo (${field.academicPapers.length})
         </h4>
         ${field.academicPapers.map(paper => `
           <div class="academic-paper-card">
@@ -464,13 +464,13 @@ export class ReconcavoGISMap {
       <!-- Entrevista com Expert e Depoimento de Campo (Áudio e Multimídia) -->
       <div>
         <h4 style="color:var(--text-strong); font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
-          <span>🎙️</span> Entrevistas de Experts & Depoimentos de Campo
+          Entrevistas de Experts & Depoimentos de Campo
         </h4>
         
         <!-- Player de Áudio Simulado Funcional -->
         <div class="audio-player-card">
-          <button class="audio-play-btn" onclick="toggleAudioSimulation(this)">
-            ▶
+          <button class="audio-play-btn" onclick="toggleAudioSimulation(this)" aria-label="Reproduzir entrevista" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
           <div class="audio-waveform-wrapper">
             <div class="audio-info">
@@ -506,15 +506,15 @@ export class ReconcavoGISMap {
       <div style="display:flex; gap:12px; margin-top:10px;">
         ${field.rvDisponivel ? `
           <button class="btn btn-primary" style="flex:1;" onclick="openSimulatorWithField('${field.id}')">
-            <span>👓</span> Abrir no Simulador 3D / RV
+            Abrir no Simulador 3D / RV
           </button>
         ` : `
           <button class="btn btn-secondary" style="flex:1;" disabled>
-            <span>⏳</span> RV em Desenvolvimento
+            RV em Desenvolvimento
           </button>
         `}
         <button class="btn btn-cyan" onclick="askAiAboutField('${field.nome}')">
-          <span>🤖</span> Consultar IA
+          Consultar IA
         </button>
       </div>
     `;
@@ -529,14 +529,15 @@ export class ReconcavoGISMap {
 }
 
 // Funções globais de apoio ao mapa
+const PLAY_ICON_PATH = "M8 5v14l11-7z";
+const PAUSE_ICON_PATH = "M7 5h4v14H7zM13 5h4v14h-4z";
+
 function toggleAudioSimulation(btn) {
-  if (btn.textContent.trim() === "▶") {
-    btn.textContent = "⏸";
-    btn.style.background = "var(--color-emerald)";
-  } else {
-    btn.textContent = "▶";
-    btn.style.background = "var(--color-primary)";
-  }
+  const playing = btn.getAttribute("aria-pressed") !== "true";
+  btn.setAttribute("aria-pressed", String(playing));
+  btn.setAttribute("aria-label", playing ? "Pausar entrevista" : "Reproduzir entrevista");
+  btn.querySelector("path").setAttribute("d", playing ? PAUSE_ICON_PATH : PLAY_ICON_PATH);
+  btn.style.background = playing ? "var(--color-emerald)" : "var(--color-primary)";
 }
 
 function openSimulatorWithField(fieldId) {

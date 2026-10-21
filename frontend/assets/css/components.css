@@ -3,6 +3,19 @@
    Glassmorphism, Badges, Buttons, Cards, Audio Player, AI Chatbot
    ========================================================================== */
 
+/* Ícones SVG em linha (herdam a cor do texto) */
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.btn-auth-header .icon {
+  width: 16px;
+  height: 16px;
+}
+
 /* Glass Cards */
 .card-glass {
   background: var(--bg-card);
@@ -338,7 +351,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   flex-shrink: 0;
   transition: var(--transition-fast);
   box-shadow: 0 0 12px var(--color-primary-glow);
@@ -475,10 +488,11 @@
   height: 34px;
   border-radius: var(--radius-full);
   background: linear-gradient(135deg, var(--color-violet), var(--color-cyan));
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .ai-chat-header-title h4 {
@@ -591,6 +605,147 @@
 
 .ai-chat-send:hover {
   background: #7c3aed;
+}
+
+.ai-chat-send .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ai-chat-send:disabled,
+.ai-chat-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Resposta formatada do assistente */
+.ai-msg-bot p + p,
+.ai-msg-bot p + ul,
+.ai-msg-bot ul + p {
+  margin-top: 8px;
+}
+
+.ai-msg-bot ul,
+.ai-msg-bot ol {
+  padding-left: 18px;
+  margin-top: 6px;
+}
+
+.ai-msg-bot li + li {
+  margin-top: 3px;
+}
+
+.ai-msg-bot strong {
+  color: var(--text-strong);
+}
+
+.ai-cite {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: var(--radius-full);
+  background: rgba(139, 92, 246, 0.18);
+  color: var(--color-violet-light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: super;
+}
+
+a.ai-cite:hover {
+  background: rgba(139, 92, 246, 0.32);
+}
+
+/* Fontes usadas na resposta */
+.ai-sources {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+}
+
+.ai-sources-title {
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.ai-sources ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.ai-sources a {
+  color: var(--color-violet-light);
+}
+
+.ai-source-excerpt {
+  display: block;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* Avisos (modo degradado, recusa, erro) */
+.ai-msg-notice {
+  display: block;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--text-soft);
+}
+
+.ai-msg-error .ai-msg-notice {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Indicador de digitação */
+.ai-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.ai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-violet-light);
+  animation: ai-typing 1.2s infinite ease-in-out;
+}
+
+.ai-typing span:nth-child(2) { animation-delay: 0.15s; }
+.ai-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ai-typing {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-typing span {
+    animation: none;
+  }
+}
+
+.ai-captcha {
+  padding: 8px 16px 0;
+  background: var(--surface-sunken);
+  display: flex;
+  justify-content: center;
+}
+
+.ai-disclaimer {
+  padding: 0 16px 10px;
+  background: var(--surface-sunken);
+  color: var(--text-dim);
+  font-size: 0.68rem;
+  text-align: center;
 }
 
 /* Forms & Inputs */

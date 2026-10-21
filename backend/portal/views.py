@@ -1,12 +1,12 @@
 import json
 
 from django.db.models import F
-from django.http import JsonResponse
+from django.http import JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
-from . import serializers
+from . import assistant, serializers
 from .forms import RVAccessRegistrationForm
 from .models import (
     CollaborationDemand,
@@ -91,3 +91,37 @@ def demand_interest(request, slug):
     CollaborationDemand.objects.filter(pk=demand.pk).update(interessados=F("interessados") + 1)
     demand.refresh_from_db(fields=["interessados"])
     return JsonResponse({"id": demand.slug, "interessados": demand.interessados})
+
+
+@require_GET
+def assistant_config(request):
+    """Informações para o chat: se a IA está ativa e se há CAPTCHA."""
+    return JsonResponse({
+        "iaAtiva": assistant.ai_configured(),
+        "turnstileSiteKey": assistant.config()["TURNSTILE_SITE_KEY"],
+    })
+
+
+@csrf_exempt
+@require_POST
+def assistant_ask(request):
+    """Pergunta ao assistente; a resposta chega em streaming (text/event-stream)."""
+    payload = _json_body(request)
+    if payload is None:
+        return JsonResponse({"error": "JSON inválido."}, status=400)
+
+    try:
+        question, history, captcha = assistant.parse_request(payload)
+        assistant.verify_captcha(captcha, request)
+        cliente = assistant.client_id(request)
+        assistant.check_rate_limits(cliente)
+    except assistant.AssistantError as err:
+        return JsonResponse({"error": err.message}, status=err.status)
+
+    response = StreamingHttpResponse(
+        assistant.stream_answer(question, history, cliente),
+        content_type="text/event-stream; charset=utf-8",
+    )
+    response["Cache-Control"] = "no-cache"
+    response["X-Accel-Buffering"] = "no"  # evita buffer em proxies como o nginx
+    return response

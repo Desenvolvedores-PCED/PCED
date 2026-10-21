@@ -11,6 +11,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from portal.knowledge import rebuild_knowledge_base, suspend_indexing
 from portal.models import (
     AcademicPaper,
     CollaborationDemand,
@@ -44,7 +45,7 @@ class Command(BaseCommand):
             return
 
         data = json.loads(SEED_FILE.read_text(encoding="utf-8"))
-        with transaction.atomic():
+        with transaction.atomic(), suspend_indexing():
             self.seed_members(data["researchTeam"])
             self.seed_sponsors(data["sponsors"])
             self.seed_fields(data["fields"])
@@ -53,8 +54,12 @@ class Command(BaseCommand):
             self.seed_milestones(data["regulatoryMilestones"])
             self.seed_demands(data["collaborationDemands"])
             self.seed_legal(data["legalInstrument"])
+            # Base da IA indexada uma única vez, no fim da carga
+            total = rebuild_knowledge_base()
 
-        self.stdout.write(self.style.SUCCESS("Conteúdo do PCED carregado no banco."))
+        self.stdout.write(self.style.SUCCESS(
+            f"Conteúdo do PCED carregado no banco ({total} trechos na base da IA)."
+        ))
 
     def seed_members(self, items):
         for ordem, m in enumerate(items):
