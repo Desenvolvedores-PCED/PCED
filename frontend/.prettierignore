@@ -1,0 +1,9 @@
+# Gerados ou de terceiros
+dist/
+node_modules/
+coverage/
+package-lock.json
+
+# HTML e CSS seguem a formatação manual atual (reformatar tudo só geraria ruído no histórico)
+*.html
+assets/

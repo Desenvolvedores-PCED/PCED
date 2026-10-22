@@ -6,17 +6,8 @@
   <title>Plataforma PCED — Campo Escola Digital & Bacia do Recôncavo</title>
   <meta name="description" content="Plataforma integrada de campos terrestres da Bacia do Recôncavo, mapa SIG interativo, acervo público de dados da ANP e acesso aos ambientes simulados em RV.">
   <meta name="theme-color" content="#0a0e17">
-  <script>
-    // Aplica o tema salvo (ou o do sistema) antes de pintar a página
-    (function () {
-      var theme;
-      try { theme = localStorage.getItem("ced-theme"); } catch (e) {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <!-- Aplica o tema salvo (ou o do sistema) antes de pintar a página; externo para permitir CSP sem 'unsafe-inline' -->
+  <script src="/theme-init.js"></script>
   <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 
@@ -71,10 +62,10 @@
         </nav>
 
         <div class="header-actions">
-          <button class="btn-legal-pill btn-open-legal header-legal" title="Termo de Autorização e Isenção de Responsabilidade Técnica">
+          <button class="btn-legal-pill btn-open-legal header-legal" title="Termo de Autorização e Isenção de Responsabilidade Técnica" data-action="open-legal">
             Termo
           </button>
-          <button class="btn-auth-header btn-open-auth" title="Cadastrar ou entrar para acessar os ambientes em RV">
+          <button class="btn-auth-header btn-open-auth" title="Cadastrar ou entrar para acessar os ambientes em RV" data-action="open-auth">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.4 0-8 2.2-8 5V21h16v-1.8c0-2.8-3.6-5-8-5z"/></svg> <span class="auth-label">Entrar</span>
           </button>
         </div>
@@ -103,7 +94,7 @@
               </p>
             </div>
             <div style="display:flex; gap:10px;">
-              <button class="btn btn-outline btn-sm btn-open-legal">
+              <button class="btn btn-outline btn-sm btn-open-legal" data-action="open-legal">
                 Isenção Técnica de Dados
               </button>
             </div>
@@ -218,7 +209,7 @@
             </div>
 
             <!-- Botão de Cadastro Direto nesta Página -->
-            <button class="btn btn-cyan btn-lg btn-open-auth">
+            <button class="btn btn-cyan btn-lg btn-open-auth" data-action="open-auth">
               Cadastrar-se para Acesso RV
             </button>
           </div>
@@ -270,7 +261,7 @@
                   Modelos em desenvolvimento para derivação a partir do Ambiente Base: Bomba de Cavidades Progressivas (BCP), Gas Lift, Bombeio Centrífugo Submerso (BCS) e Plunger Lift.
                 </p>
               </div>
-              <button class="btn btn-secondary btn-sm" style="margin-top:14px;" onclick="alert('Novos módulos de elevação serão adicionados nos próximos ciclos do PCED.')">
+              <button class="btn btn-secondary btn-sm" style="margin-top:14px;" type="button" data-action="roadmap-info">
                 Consultar Roteiro de Expansão
               </button>
             </div>
@@ -580,7 +571,7 @@
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <a href="index.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">← Página inicial</a>
-            <button class="btn btn-outline btn-sm btn-open-legal">Termo Jurídico</button>
+            <button class="btn btn-outline btn-sm btn-open-legal" data-action="open-legal">Termo Jurídico</button>
           </div>
         </div>
 
@@ -600,7 +591,7 @@
           <ul>
             <li><a href="rv.html?campo=quiambina">Quiambina (Bombeio Mecânico)</a></li>
             <li><a href="rv.html?campo=mamoeiro">Fazenda Mamoeiro (Gás Natural)</a></li>
-            <li><a href="#" class="btn-open-auth">Cadastrar Perfil RV</a></li>
+            <li><a href="#" class="btn-open-auth" data-action="open-auth">Cadastrar Perfil RV</a></li>
             <li><a href="index.html#membros">Equipe de Pesquisa</a></li>
           </ul>
         </div>
@@ -628,6 +619,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script type="module" src="assets/js/pages/pced.js"></script>
+  <script type="module" src="src/pages/pced.js"></script>
 </body>
 </html>
