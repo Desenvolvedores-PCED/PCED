@@ -1,0 +1,42 @@
+# Configuração das ferramentas de qualidade do back-end.
+#
+#   ruff check .          -> análise estática (erros, estilo, segurança)
+#   ruff format .         -> formatação automática
+#
+# As regras "S" (flake8-bandit) apontam padrões inseguros comuns, como SQL montado
+# com strings, uso de eval/pickle, segredos no código e requisições sem timeout.
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = [".venv", "media", "staticfiles"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # erros de estilo (pycodestyle)
+    "W",    # avisos de estilo
+    "F",    # erros lógicos (pyflakes): imports e variáveis não usados etc.
+    "I",    # ordem dos imports
+    "B",    # armadilhas comuns (flake8-bugbear)
+    "UP",   # sintaxe moderna do Python
+    "S",    # segurança (flake8-bandit)
+    "DJ",   # boas práticas do Django
+    "SIM",  # simplificações
+    "C4",   # comprehensions mais claras
+]
+ignore = [
+    "DJ001",  # null=True em campos de texto é usado de propósito em poucos lugares
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Testes usam assert e valores fixos de propósito
+"**/tests/**" = ["S101", "S105", "S106"]
+# Migrações são geradas pelo Django
+"**/migrations/**" = ["E501", "I001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config", "portal"]
+
+[tool.ruff.format]
+# Migrações já aplicadas ficam como foram geradas (histórico do banco)
+exclude = ["portal/migrations/0001_initial.py", "portal/migrations/0002_assistente_ia.py"]

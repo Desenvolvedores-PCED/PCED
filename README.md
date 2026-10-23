@@ -6,7 +6,7 @@ Site do Grupo de Pesquisa Petro-Energia (UFBA / SENAI CIMATEC) e da Plataforma P
 | -------------- | ---------------------------- | ----------- | ----------------------- |
 | Front-end      | Node.js + Vite (HTML/CSS/JS) | `frontend/` | http://localhost:5173   |
 | Back-end / API | Django                       | `backend/`  | http://127.0.0.1:8000   |
-| Banco de dados | PostgreSQL                   | —           | `localhost:5433` (Docker) |
+| Banco de dados | PostgreSQL                   | —           | `127.0.0.1:5433` (Docker) |
 
 O conteúdo do site (equipe, patrocinadores, campos, módulos, regulação, screening e
 termo jurídico) fica no PostgreSQL e é editado pelo **admin do Django**. Os cadastros
@@ -98,6 +98,7 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_pced
 python manage.py createsuperuser
+python manage.py configurar_2fa SEU_USUARIO
 cd ..
 ```
 
@@ -108,7 +109,14 @@ O que cada comando faz:
 
 - `migrate` cria as tabelas no PostgreSQL;
 - `seed_pced` carrega o conteúdo inicial do site (equipe, campos, módulos…);
-- `createsuperuser` cria seu login do painel de administração (pede usuário, e-mail e senha).
+- `createsuperuser` cria seu login do painel de administração (pede usuário, e-mail e uma
+  senha de pelo menos 12 caracteres);
+- `configurar_2fa` cadastra a **autenticação em dois fatores** desse usuário: mostra um QR code
+  para ler com um app autenticador no celular (Google Authenticator, Microsoft Authenticator,
+  Authy…) e 8 **códigos de recuperação** de uso único. Guarde os códigos em local seguro.
+
+> Para quem desenvolve: `pip install -r requirements-dev.txt` instala também o Ruff (lint e
+> formatação) e o pip-audit (vulnerabilidades nas dependências).
 
 > Se o PowerShell disser que a execução de scripts está desabilitada, rode uma vez
 > `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e tente de novo.
@@ -165,7 +173,17 @@ desliga o banco sem apagar os dados.
 
 ## 4. Editando o conteúdo
 
-Entre em http://127.0.0.1:8000/admin/ com o usuário criado no `createsuperuser`.
+Entre em http://127.0.0.1:8000/admin/ com o usuário criado no `createsuperuser`. O login
+tem duas etapas: informe usuário e senha e clique em entrar; na tela seguinte, escolha o
+dispositivo (**App autenticador** ou **Códigos de recuperação**) e digite o código.
+
+- Trocou de celular ou perdeu o acesso? Quem tem acesso ao servidor roda
+  `python manage.py configurar_2fa SEU_USUARIO --recriar`.
+- Errou a senha 5 vezes? O login daquele usuário fica bloqueado naquele IP por 1 hora
+  (proteção contra força bruta). Para liberar antes: `python manage.py axes_reset`.
+- No seu computador, dá para desligar o 2FA com `ADMIN_REQUIRE_2FA=false` no `.env`.
+  Em produção ele é sempre obrigatório.
+
 Ali você edita membros, patrocinadores, campos (com os trabalhos acadêmicos),
 módulos, ritos regulatórios, tecnologias de screening e o termo jurídico, e vê os
 **cadastros de acesso RV** feitos pelo site. Basta recarregar a página do site para
@@ -273,7 +291,10 @@ python manage.py index_knowledge
 | Aviso vermelho no site: "Não foi possível carregar os dados do servidor" | Django parado | Inicie o Terminal 1 (`python manage.py runserver`) e recarregue a página |
 | `connection refused` / `Connection to server at "localhost", port 5433 failed` | Banco parado | Abra o Docker Desktop e rode `docker compose up -d` (ou inicie o serviço do PostgreSQL) |
 | `password authentication failed for user "pced"` | Senha do `.env` diferente da do banco | Corrija `POSTGRES_PASSWORD` no `.env` |
-| `RuntimeError: Defina DJANGO_SECRET_KEY…` | `.env` não existe ou está sem `DJANGO_DEBUG=true` | Refaça o passo 2.1 |
+| `ImproperlyConfigured: A variável de ambiente DJANGO_SECRET_KEY é obrigatória…` | Configurações de produção sem as variáveis obrigatórias | Defina-as (seção 8) ou, no seu computador, use `manage.py` (que já usa `config.settings.dev`) |
+| Login do admin pede "Please select a device" | 2FA obrigatório | Escolha o dispositivo e digite o código do app (seção 4); sem dispositivo, rode `configurar_2fa` |
+| Login do admin responde "Account locked" / erro 429 | Bloqueio após 5 senhas erradas | Espere 1 hora ou rode `python manage.py axes_reset` |
+| Site mostra "Você atingiu o limite…" | Limites de uso das rotas públicas (proteção contra spam) | Espere o período indicado; os valores ficam no `.env` |
 | `relation "portal_field" does not exist` | Tabelas não criadas | `python manage.py migrate` e depois `python manage.py seed_pced` |
 | Site abre, mas sem membros, campos ou módulos | Banco vazio | `python manage.py seed_pced` |
 | `No module named 'django'` | Ambiente virtual não ativado | `.venv\Scripts\Activate.ps1` dentro de `backend` |
@@ -292,8 +313,13 @@ Com o banco no ar:
 ```powershell
 cd backend
 .venv\Scripts\Activate.ps1
-python manage.py test portal
+python manage.py test
+ruff check .
+ruff format --check .
 ```
+
+`ruff` vem do `requirements-dev.txt`. Os mesmos comandos (mais `check --deploy` e
+`pip-audit`) rodam no GitHub a cada push, em `.github/workflows/ci.yml`.
 
 Os testes do assistente usam uma IA simulada: **não gastam créditos** nem precisam de chave.
 Os testes criam um banco temporário no mesmo PostgreSQL. Por isso o usuário precisa da
@@ -311,8 +337,27 @@ npm run build
 Os arquivos ficam em `frontend/dist` (para conferir localmente: `npm run preview`,
 com o Django rodando). O `firebase.json` publica essa pasta no Firebase Hosting.
 
-O Django precisa de um servidor próprio (ex.: Cloud Run, Render, Railway ou VPS)
-com `DJANGO_DEBUG=false`, `DJANGO_SECRET_KEY` e `DJANGO_ALLOWED_HOSTS` definidos.
+O Django precisa de um servidor próprio (ex.: Cloud Run, Render, Railway ou VPS). Em
+produção ele usa `config.settings.prod` (já é o padrão do `wsgi.py`/`asgi.py`), que liga
+HTTPS obrigatório, HSTS, cookies seguros e 2FA no admin. Antes de publicar:
+
+1. Defina no servidor: `DJANGO_SECRET_KEY` (nova, gerada com o comando do `.env.example`),
+   `DJANGO_ALLOWED_HOSTS`, `POSTGRES_PASSWORD` (forte), `ADMIN_URL` (caminho difícil de
+   adivinhar), `CSRF_TRUSTED_ORIGINS`, `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` e, se houver
+   proxy reverso na frente, `TRUSTED_PROXY_COUNT` e `SECURE_BEHIND_PROXY=true`.
+2. Rode, com essas variáveis:
+
+   ```bash
+   python manage.py migrate
+   python manage.py createcachetable
+   python manage.py check --deploy
+   ```
+
+   `createcachetable` cria a tabela usada pelos limites de uso; `check --deploy` deve
+   terminar sem avisos.
+
+O `firebase.json` já envia os cabeçalhos de segurança do site (CSP, HSTS, `X-Frame-Options`…).
+Se a API ficar em outro domínio, inclua-o em `connect-src` na CSP do `firebase.json`.
 Para o site encontrar a API, escolha uma das opções:
 
 - servir `/api` na mesma origem do site (rewrite do Firebase para o Cloud Run, ou reverse proxy); ou
@@ -327,22 +372,34 @@ Para o site encontrar a API, escolha uma das opções:
 
 ```
 backend/
-  config/                   configurações do projeto Django
-  portal/                   modelos, API, admin e testes
-    assistant.py            assistente de IA (Claude, limites, modo de demonstração)
-    knowledge.py            base de conhecimento e busca (RAG)
-    management/commands/    comandos seed_pced e index_knowledge
-    seed/pced_data.json     conteúdo inicial do site
-  requirements.txt
+  config/
+    settings/               base, dev, test e prod (configuração por ambiente)
+    env.py                  leitura das variáveis do .env
+  apps/
+    core/                   segurança compartilhada: limites de uso, IP via proxy,
+                            cabeçalhos, CAPTCHA, uploads, 2FA (configurar_2fa)
+    conteudo/               conteúdo do site, seed (seed_pced) e GET /api/pced-data/
+    cadastros/              cadastro RV e interesse em demandas (rotas POST públicas)
+    assistente/             assistente de IA: knowledge/ (RAG), llm/ (Claude),
+                            services/ (fluxo, limites, custos, cache), index_knowledge
+  portal/migrations/        histórico de migrações (tabelas portal_*)
+  requirements.txt          dependências de produção
+  requirements-dev.txt      + ferramentas (Ruff, pip-audit)
+  pyproject.toml            regras do Ruff
 frontend/
   index.html, pced.html, rv.html
   assets/css, assets/images
   assets/js/                módulos ES (api.js faz as chamadas ao back-end)
   assets/js/pages/          ponto de entrada de cada página
   vite.config.js            proxy de /api para o Django
-docker-compose.yml          PostgreSQL de desenvolvimento
+docker-compose.yml          PostgreSQL de desenvolvimento (só em 127.0.0.1)
 .env.example                variáveis do Django e do banco
+.github/                    CI (testes, lint, auditoria) e Dependabot
+docs/                       arquitetura e decisões (ADRs)
+SECURITY.md                 medidas de segurança e como reportar vulnerabilidades
 ```
+
+A arquitetura (camadas, padrões e por quê) está em [docs/arquitetura.md](docs/arquitetura.md).
 
 ### API
 
@@ -350,7 +407,11 @@ docker-compose.yml          PostgreSQL de desenvolvimento
 | ------ | ----------------------------- | ------------------------------------------- |
 | GET    | `/api/health/`                | Verificação de saúde                        |
 | GET    | `/api/pced-data/`             | Todo o conteúdo exibido no site             |
-| POST   | `/api/rv-access/`             | Cadastro de acesso RV (`nome`, `email`, `instituicao`, `perfil`, `origem`) |
-| POST   | `/api/demands/<id>/interest/` | Registra interesse em uma demanda           |
+| POST   | `/api/rv-access/`             | Cadastro de acesso RV (`nome`, `email`, `instituicao`, `perfil`, `origem`); 5 por hora por visitante |
+| POST   | `/api/demands/<id>/interest/` | Registra interesse em uma demanda; 1 por visitante, por demanda, por dia |
 | GET    | `/api/assistente/config/`     | Se a IA está ativa e a chave pública do CAPTCHA |
 | POST   | `/api/assistente/`            | Pergunta ao assistente (`pergunta`, `historico`, `captcha`); resposta em streaming (SSE) |
+
+Rotas POST com corpo exigem `Content-Type: application/json`. Erros vêm como
+`{"error": "mensagem", "errors": {...}}`; limites atingidos respondem **429** com o
+cabeçalho `Retry-After` (segundos até poder tentar de novo).

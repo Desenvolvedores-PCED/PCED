@@ -1,0 +1,19 @@
+"""
+Configurações de desenvolvimento local.
+
+DEBUG ligado (páginas de erro detalhadas) e chave secreta de desenvolvimento quando
+nenhuma for definida. NUNCA use este arquivo em um servidor acessível pela internet.
+"""
+
+from config.env import env_bool
+
+from .base import *  # noqa: F403 - herda tudo do base e só ajusta o necessário
+from .base import SECRET_KEY
+
+DEBUG = True
+
+# Chave só para o computador do desenvolvedor; produção exige DJANGO_SECRET_KEY
+SECRET_KEY = SECRET_KEY or "dev-only-insecure-key-nao-use-em-producao"  # noqa: S105
+
+# Em desenvolvimento dá para entrar no admin sem o código do celular, se preferir.
+ADMIN_REQUIRE_2FA = env_bool("ADMIN_REQUIRE_2FA", True)

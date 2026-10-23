@@ -1,4 +1,5 @@
 # Banco PostgreSQL para desenvolvimento. Uso: docker compose up -d
+# A senha padrão serve só para o seu computador; fora dele defina POSTGRES_PASSWORD forte no .env.
 services:
   db:
     image: postgres:18-alpine
@@ -8,7 +9,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-pced}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pced_dev_password}
     ports:
-      - "${POSTGRES_PORT:-5433}:5432"
+      # Só aceita conexões do próprio computador (127.0.0.1): o banco não fica exposto na rede
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pced_pgdata:/var/lib/postgresql
     healthcheck:

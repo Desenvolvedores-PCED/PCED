@@ -1,0 +1,4 @@
+# Ferramentas de desenvolvimento (não vão para produção)
+-r requirements.txt
+pip_audit==2.10.1
+ruff==0.17.1
