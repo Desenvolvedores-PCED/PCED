@@ -8,6 +8,7 @@
  * escapa todo texto vindo da API.
  */
 
+import { firstErrorMessage } from "../../core/ApiClient.js";
 import { Component } from "../../core/Component.js";
 import { setHtml } from "../../core/dom.js";
 import { html } from "../../core/html.js";
@@ -144,7 +145,8 @@ export class CollaborationDemands extends Component {
     } catch (err) {
       console.error(err);
       btn.disabled = false;
-      alert("Não foi possível registrar o interesse agora. Tente novamente.");
+      // Mensagem do servidor quando houver (ex.: 429, limite de um interesse por dia nesta demanda)
+      alert(firstErrorMessage(err.body) || "Não foi possível registrar o interesse agora. Tente novamente.");
     }
   }
 }
