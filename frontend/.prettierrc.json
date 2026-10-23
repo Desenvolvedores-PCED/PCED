@@ -4,5 +4,6 @@
   "semi": true,
   "trailingComma": "all",
   "arrowParens": "always",
-  "embeddedLanguageFormatting": "off"
+  "embeddedLanguageFormatting": "off",
+  "endOfLine": "auto"
 }
