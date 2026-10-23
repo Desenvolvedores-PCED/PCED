@@ -6,10 +6,13 @@ A extração tem limites (páginas e caracteres) para que um PDF enorme ou malic
 """
 
 import io
+import logging
 import re
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+
+logger = logging.getLogger(__name__)
 
 DOCUMENT_CHUNK_CHARS = 1500
 DOCUMENT_CHUNK_OVERLAP = 200
@@ -73,14 +76,19 @@ def extract_document_text(uploaded_file, extension: str) -> str:
 def _extract_pdf(data: bytes) -> str:
     """Texto de todas as páginas de um PDF, respeitando o limite de páginas."""
     from pypdf import PdfReader
-    from pypdf.errors import PdfReadError
 
     try:
         reader = PdfReader(io.BytesIO(data))
         if len(reader.pages) > settings.DOCUMENT_MAX_PAGES:
             raise ValidationError(f"O PDF passa do limite de {settings.DOCUMENT_MAX_PAGES} páginas.")
         pages = [(page.extract_text() or "").strip() for page in reader.pages]
-    except (PdfReadError, ValueError, KeyError) as exc:
+    except ValidationError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        # O arquivo vem de fora: um PDF malformado pode quebrar o leitor de muitas formas
+        # (referência circular, fluxo truncado, tabela inválida...). Qualquer falha vira
+        # mensagem para quem enviou, nunca um erro 500 no admin.
+        logger.warning("PDF ilegível recusado no upload: %s: %s", type(exc).__name__, exc)
         raise ValidationError("Não foi possível ler o PDF (arquivo corrompido ou protegido).") from exc
     return "\n\n".join(pages).strip()
 

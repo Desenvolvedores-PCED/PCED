@@ -7,6 +7,7 @@ from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from django_otp.oath import totp as totp_token
 from django_otp.plugins.otp_static.models import StaticDevice, StaticToken
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
@@ -144,6 +145,32 @@ class AdminLoginTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(self.client.get(self.index_url).status_code, 200)
 
+    def test_recovery_code_without_choosing_device(self):
+        # Login em uma etapa: o dispositivo é deduzido pelo formato do código
+        self.add_recovery_device()  # também tem um app autenticador, para haver escolha
+        TOTPDevice.objects.create(user=self.user, name="App", confirmed=True)
+
+        response = self.login(otp_token="codigo123")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.client.get(self.index_url).status_code, 200)
+
+    def test_authenticator_code_without_choosing_device(self):
+        self.add_recovery_device()
+        totp = TOTPDevice.objects.create(user=self.user, name="App", confirmed=True)
+        token = f"{totp_token(totp.bin_key, totp.step, totp.t0, totp.digits, totp.drift):0{totp.digits}d}"
+
+        response = self.login(otp_token=token)
+
+        self.assertEqual(response.status_code, 302)
+
+    def test_wrong_code_shows_portuguese_message(self):
+        self.add_recovery_device()
+
+        response = self.login(otp_token="errado99")
+
+        self.assertContains(response, "Código inválido")
+
     def test_recovery_code_works_only_once(self):
         device, code = self.add_recovery_device()
         self.login(otp_token=code, device=device)
@@ -162,7 +189,7 @@ class AdminLoginTests(TestCase):
             otp_token=code, device=device
         )  # mesmo a senha certa é recusada durante o bloqueio
 
-        self.assertEqual(response.status_code, 429)
+        self.assertContains(response, "Acesso temporariamente bloqueado", status_code=429)
         self.assertNotEqual(self.client.get(self.index_url).status_code, 200)
 
 

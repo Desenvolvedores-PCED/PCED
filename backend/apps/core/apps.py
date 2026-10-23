@@ -27,4 +27,7 @@ class CoreConfig(AppConfig):
             from django.contrib import admin
             from django_otp.admin import OTPAdminSite
 
+            from .security.otp import OTPLoginForm
+
             admin.site.__class__ = OTPAdminSite
+            admin.site.login_form = OTPLoginForm  # código no mesmo envio da senha, mensagens em português

@@ -1,5 +1,7 @@
 """Testes da base de conhecimento: indexação, busca e documentos enviados pelo admin."""
 
+from unittest import mock
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import transaction
 from django.test import override_settings
@@ -115,6 +117,16 @@ class DocumentUploadTests(SeededTestCase):
 
         self.assertFalse(form.is_valid())
 
+    def test_any_pdf_parser_failure_becomes_form_error(self):
+        # Ex.: PDF com referência circular faz o pypdf levantar LimitReachedError
+        from pypdf.errors import LimitReachedError
+
+        with mock.patch("pypdf.PdfReader", side_effect=LimitReachedError("loop")):
+            form = self.form(SimpleUploadedFile("loop.pdf", b"%PDF-1.4 conteudo"))
+            self.assertFalse(form.is_valid())
+
+        self.assertIn("Não foi possível ler o PDF", str(form.errors["arquivo"]))
+
     @override_settings(DOCUMENT_MAX_MB=1)
     def test_rejects_large_file(self):
         form = self.form(SimpleUploadedFile("grande.txt", b"a" * (1024 * 1024 + 1)))
@@ -127,6 +139,37 @@ class DocumentUploadTests(SeededTestCase):
         form = self.form(SimpleUploadedFile("nota.txt", b"texto bem maior que dez caracteres"))
 
         self.assertFalse(form.is_valid())
+
+    def test_file_is_removed_from_disk_when_document_is_deleted(self):
+        form = self.form(SimpleUploadedFile("nota.txt", "conteúdo".encode()))
+        self.assertTrue(form.is_valid(), form.errors)
+        with self.captureOnCommitCallbacks(execute=True):
+            doc = form.save()
+        storage, name = doc.arquivo.storage, doc.arquivo.name
+        self.assertTrue(storage.exists(name))
+
+        with self.captureOnCommitCallbacks(execute=True):
+            doc.delete()
+
+        self.assertFalse(storage.exists(name))
+
+    def test_old_file_is_removed_when_replaced(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            doc = self.form(SimpleUploadedFile("v1.txt", b"versao um")).save()
+        old_name = doc.arquivo.name
+
+        form = KnowledgeDocumentForm(
+            data={"titulo": "Doc", "ativo": True},
+            files={"arquivo": SimpleUploadedFile("v2.txt", b"versao dois")},
+            instance=doc,
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+        with self.captureOnCommitCallbacks(execute=True):
+            doc = form.save()
+
+        self.assertFalse(doc.arquivo.storage.exists(old_name))
+        self.assertTrue(doc.arquivo.storage.exists(doc.arquivo.name))
+        doc.arquivo.delete(save=False)
 
     def test_uploaded_file_gets_random_name(self):
         form = self.form(SimpleUploadedFile("../../etc/nome perigoso.txt", "conteúdo".encode()))

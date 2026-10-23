@@ -32,6 +32,34 @@ describe("ScreeningModel.weightedScore", () => {
   it("com notas iguais, a aderência é a própria nota (qualquer peso)", () => {
     expect(ScreeningModel.weightedScore(flat(77), DEFAULT_WEIGHTS)).toBe(77);
   });
+
+  it("peso 0 tira o critério da conta (não passa de 100%)", () => {
+    expect(
+      ScreeningModel.weightedScore(
+        { geologiaSelo: 90, viabilidadeTecnica: 40 },
+        { geologiaSelo: 100, viabilidadeTecnica: 0 },
+      ),
+    ).toBe(90);
+  });
+
+  it("com todos os pesos em 0, a aderência é 0", () => {
+    expect(ScreeningModel.weightedScore(flat(80), { geologiaSelo: 0, viabilidadeTecnica: 0 })).toBe(0);
+  });
+
+  it("nota 0 continua 0 (não vira o padrão de critério sem nota)", () => {
+    expect(ScreeningModel.weightedScore({ geologiaSelo: 0 }, { geologiaSelo: 10 })).toBe(0);
+  });
+
+  it("nunca sai do intervalo 0-100", () => {
+    for (const weights of [
+      { geologiaSelo: 0, viabilidadeTecnica: 100 },
+      { geologiaSelo: 5, viabilidadeTecnica: 0 },
+    ]) {
+      const score = ScreeningModel.weightedScore({ geologiaSelo: 100, viabilidadeTecnica: 100 }, weights);
+      expect(score).toBeGreaterThanOrEqual(0);
+      expect(score).toBeLessThanOrEqual(100);
+    }
+  });
 });
 
 describe("ScreeningModel.adjustCriteria", () => {

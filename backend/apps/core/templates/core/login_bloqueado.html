@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+{# Página mostrada pelo django-axes quando o login é bloqueado por excesso de tentativas. #}
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Acesso bloqueado | PCED</title>
+  <link rel="stylesheet" href="{% static 'admin/css/base.css' %}">
+  <style>
+    .lockout { max-width: 480px; margin: 12vh auto; padding: 32px; border-radius: 8px;
+               background: var(--body-bg); border: 1px solid var(--hairline-color); }
+    .lockout h1 { margin: 0 0 12px; font-size: 1.4rem; color: var(--error-fg); }
+    .lockout p { font-size: 0.95rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="lockout">
+    <h1>Acesso temporariamente bloqueado</h1>
+    <p>
+      Houve {{ failure_limit }} tentativas de login sem sucesso
+      {% if username %}para o usuário <strong>{{ username }}</strong>{% endif %} a partir deste endereço.
+      Por segurança, novas tentativas estão bloqueadas
+      {% if cooloff_timedelta %}por {% widthratio cooloff_timedelta.total_seconds 60 1 %} minutos{% else %}por um tempo{% endif %}.
+    </p>
+    <p>
+      Se foi você e esqueceu a senha, peça a quem administra o servidor para liberar o acesso
+      com <code>python manage.py axes_reset</code>. Se não foi você, avise a equipe: alguém
+      pode estar tentando adivinhar a senha.
+    </p>
+  </main>
+</body>
+</html>

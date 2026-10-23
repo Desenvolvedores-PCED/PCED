@@ -40,7 +40,7 @@ const DEFAULT_DEPTH_M = 1500;
 const CCUS_MIN_DEPTH_M = 800;
 /** Nota usada quando a tecnologia não tem valor para um critério. */
 const MISSING_CRITERION_SCORE = 70;
-/** Peso usado quando um critério está com peso zero/ausente. */
+/** Peso usado quando um critério não tem peso definido. */
 const MISSING_WEIGHT = 50;
 
 /**
@@ -105,18 +105,24 @@ export class ScreeningModel {
   }
 
   /**
-   * Média ponderada das notas, arredondada.
+   * Média ponderada das notas, arredondada (sempre entre 0 e 100).
+   *
+   * Só valores ausentes recebem o padrão: peso 0 tira o critério da conta e nota 0
+   * continua 0. O mesmo peso entra no numerador e no total, senão a "média"
+   * passaria de 100%.
    * @param {Record<string, number>} criteria
    * @param {Record<string, number>} weights
    * @returns {number}
    */
   static weightedScore(criteria, weights) {
-    const totalWeight = Object.values(weights).reduce((sum, w) => sum + w, 0) || 1;
-    const weightedSum = Object.keys(weights).reduce(
-      (sum, key) => sum + (criteria[key] || MISSING_CRITERION_SCORE) * (weights[key] || MISSING_WEIGHT),
-      0,
-    );
-    return Math.round(weightedSum / totalWeight);
+    let weightedSum = 0;
+    let totalWeight = 0;
+    for (const key of Object.keys(weights)) {
+      const weight = weights[key] ?? MISSING_WEIGHT;
+      weightedSum += (criteria[key] ?? MISSING_CRITERION_SCORE) * weight;
+      totalWeight += weight;
+    }
+    return totalWeight > 0 ? Math.round(weightedSum / totalWeight) : 0;
   }
 
   /**

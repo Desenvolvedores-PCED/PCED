@@ -85,10 +85,28 @@
   font-size: 0.88rem;
 }
 
-/* Tablet: o CTA do cabeçalho sai para as abas caberem (ele está no carrossel) */
-@media (min-width: 769px) and (max-width: 1023px) {
+/* Tablet e notebooks pequenos: o CTA do cabeçalho sai para as seis abas caberem
+   (o mesmo link continua no carrossel). Abaixo de 1100px ele não cabe ao lado das abas. */
+@media (min-width: 769px) and (max-width: 1099px) {
   .landing .header-collapse .header-actions {
     display: none;
+  }
+}
+
+/* Tablets estreitos: abas mais justas para as seis caberem sem cortar "Parceiros" */
+@media (min-width: 769px) and (max-width: 899px) {
+  .landing .header-collapse {
+    margin-left: 8px;
+  }
+
+  .landing .primary-nav-link {
+    padding: 8px 7px;
+    font-size: 0.82rem;
+  }
+
+  .landing .primary-nav-link::after {
+    left: 7px;
+    right: 7px;
   }
 }
 

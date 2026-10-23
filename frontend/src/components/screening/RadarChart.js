@@ -75,7 +75,7 @@ export class RadarChart {
 
     const polygons = top2.map((tech, idx) => {
       const points = CRITERIA.map((dim, i) =>
-        RadarChart.point(i, ((tech.adjustedCriteria[dim.key] || 50) / 100) * MAX_RADIUS).join(","),
+        RadarChart.point(i, ((tech.adjustedCriteria[dim.key] ?? 50) / 100) * MAX_RADIUS).join(","),
       ).join(" ");
       return html`<polygon
         points="${points}"

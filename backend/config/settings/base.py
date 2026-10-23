@@ -134,6 +134,7 @@ AXES_COOLOFF_TIME = env_float("AXES_COOLOFF_HOURS", 1)  # horas
 AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
 AXES_RESET_ON_SUCCESS = True
 AXES_CLIENT_IP_CALLABLE = "apps.core.security.client.get_client_ip"
+AXES_LOCKOUT_TEMPLATE = "core/login_bloqueado.html"  # explicação em português no lugar do texto padrão
 
 # Endereço do painel administrativo. Trocar o padrão "admin/" dificulta ataques
 # automatizados que procuram painéis em endereços conhecidos.
