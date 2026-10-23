@@ -221,9 +221,37 @@ class ScreeningSource(ChunkSource):
                     tech.descricao,
                     f"Categoria: {tech.tag}. Potencial na Bacia do Recôncavo: {tech.potencial_bacia}.",
                     f"Notas de referência do screening (0 a 100): {criteria}." if criteria else "",
+                    self._maturity(tech),
+                    self._rules(tech),
                     "Lacunas de dados: " + "; ".join(tech.data_gaps) if tech.data_gaps else "",
                 ),
             )
+
+    @staticmethod
+    def _maturity(tech: ScreeningTechnology) -> str:
+        maturity = tech.maturidade or {}
+        if not maturity.get("nivel"):
+            return ""
+        return (
+            f"Maturidade tecnológica (ESTMAP): {maturity['nivel']}. {maturity.get('descricao', '')}".strip()
+        )
+
+    @staticmethod
+    def _rules(tech: ScreeningTechnology) -> str:
+        """Critérios Go/No-Go em texto, para a IA explicar por que uma tecnologia foi eliminada."""
+        parts = []
+        for rule in tech.regras or []:
+            approve = rule.get("aprova")
+            if isinstance(approve, dict):
+                limits = []
+                if "min" in approve:
+                    limits.append(f"mínimo {approve['min']}")
+                if "max" in approve:
+                    limits.append(f"máximo {approve['max']}")
+                parts.append(f"{rule['parametro']} ({', '.join(limits)})")
+            elif isinstance(approve, list):
+                parts.append(f"{rule['parametro']} ({', '.join(approve)})")
+        return "Critérios eliminatórios (Go/No-Go): " + "; ".join(parts) + "." if parts else ""
 
 
 class DemandSource(ChunkSource):

@@ -42,7 +42,7 @@ export class RadarChart {
    */
   render(results) {
     if (!this.container) return;
-    const top2 = results.slice(0, 2);
+    const top2 = results.filter((r) => !r.eliminada).slice(0, 2); // eliminadas não entram no radar
 
     const grid = LEVELS.map(
       (level) =>

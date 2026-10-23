@@ -189,6 +189,20 @@ módulos, ritos regulatórios, tecnologias de screening e o termo jurídico, e v
 **cadastros de acesso RV** feitos pelo site. Basta recarregar a página do site para
 ver as mudanças.
 
+### Screening de novos usos do subsolo
+
+O simulador de screening segue a fase 1 do método de Câmara & Gálvez-Martos (2022). No
+admin, em **Conteúdo do site**:
+
+- **Parâmetros do screening**: o catálogo (Go/No-Go ou Desempenho), com o tema e de onde vem
+  o valor no campo (ex.: `anpData.profundidadeMediaM`);
+- **Referências do screening**: a bibliografia citada nas regras;
+- **Tecnologias de screening**: em cada uma, `regras` (faixas Go/No-Go com a referência) e
+  `maturidade` (classe ESTMAP);
+- **Campos**: em `reservatorio`, porosidade, permeabilidade, espessuras e viscosidade, com a
+  `fonte` dos valores. Os valores do seed são **ilustrativos**; substitua-os por dados de
+  poço/ANP de cada campo.
+
 Para voltar ao conteúdo original do seed (isso **sobrescreve** as edições nesses itens):
 
 ```powershell

@@ -15,6 +15,8 @@ from .models import (
     LegalInstrument,
     RegulatoryMilestone,
     ResearchMember,
+    ScreeningParameter,
+    ScreeningReference,
     ScreeningTechnology,
     Sponsor,
     ThematicModule,
@@ -40,6 +42,8 @@ class SiteContentPresenter:
             "fields": [self.field(f) for f in content.fields],
             "thematicModules": [self.module(m) for m in content.modules],
             "screeningTechnologies": [self.technology(t) for t in content.technologies],
+            "screeningParameters": [self.parameter(p) for p in content.screening_parameters],
+            "screeningReferences": [self.reference(r) for r in content.screening_references],
             "regulatoryMilestones": [self.milestone(m) for m in content.milestones],
             "collaborationDemands": [self.demand(d) for d in content.demands],
             "legalInstrument": self.legal(content.legal),
@@ -86,6 +90,7 @@ class SiteContentPresenter:
             "mapX": _number(field.map_x),
             "mapY": _number(field.map_y),
             "anpData": field.anp_data,
+            "reservatorio": field.reservatorio,
             "logistica": field.logistica,
             "academicPapers": [self.paper(p) for p in field.academic_papers.all()],
             "midia": field.midia,
@@ -114,7 +119,26 @@ class SiteContentPresenter:
             "cor": tech.cor,
             "criteriosBase": tech.criterios_base,
             "dataGaps": tech.data_gaps,
+            "maturidade": tech.maturidade,
+            "regras": tech.regras,
         }
+
+    @staticmethod
+    def parameter(param: ScreeningParameter) -> Json:
+        return {
+            "id": param.slug,
+            "nome": param.nome,
+            "tema": param.tema,
+            "tipo": param.tipo,
+            "unidade": param.unidade,
+            "origem": param.origem,
+            "sentido": param.sentido,
+            "descricao": param.descricao,
+        }
+
+    @staticmethod
+    def reference(ref: ScreeningReference) -> Json:
+        return {"id": ref.slug, "citacao": ref.citacao, "url": ref.url}
 
     @staticmethod
     def milestone(milestone: RegulatoryMilestone) -> Json:

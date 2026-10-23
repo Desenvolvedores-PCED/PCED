@@ -18,6 +18,8 @@ from .models import (
     LegalInstrument,
     RegulatoryMilestone,
     ResearchMember,
+    ScreeningParameter,
+    ScreeningReference,
     ScreeningTechnology,
     Sponsor,
     ThematicModule,
@@ -65,8 +67,29 @@ class ThematicModuleAdmin(admin.ModelAdmin):
 
 @admin.register(ScreeningTechnology)
 class ScreeningTechnologyAdmin(admin.ModelAdmin):
-    list_display = ["nome", "tag", "potencial_bacia", "ordem"]
+    list_display = ["nome", "tag", "maturidade_nivel", "potencial_bacia", "ordem"]
     list_editable = ["ordem"]
+
+    @admin.display(description="Maturidade (ESTMAP)")
+    def maturidade_nivel(self, obj: ScreeningTechnology) -> str:
+        return obj.maturidade.get("nivel", "-")
+
+
+@admin.register(ScreeningParameter)
+class ScreeningParameterAdmin(admin.ModelAdmin):
+    """Catálogo de parâmetros do método (os limiares ficam nas regras de cada tecnologia)."""
+
+    list_display = ["nome", "tema", "tipo", "unidade", "origem", "ordem"]
+    list_filter = ["tema", "tipo"]
+    list_editable = ["ordem"]
+    search_fields = ["nome", "slug"]
+
+
+@admin.register(ScreeningReference)
+class ScreeningReferenceAdmin(admin.ModelAdmin):
+    list_display = ["slug", "citacao", "ordem"]
+    list_editable = ["ordem"]
+    search_fields = ["slug", "citacao"]
 
 
 @admin.register(RegulatoryMilestone)

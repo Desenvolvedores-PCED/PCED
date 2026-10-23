@@ -187,7 +187,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Unidade de Bombeio Mecânico (BM) Convencional C-456D e Estação de Carregamento"
+      "rvTipo": "Unidade de Bombeio Mecânico (BM) Convencional C-456D e Estação de Carregamento",
+      "reservatorio": {
+        "porosidadePct": 19,
+        "permeabilidadeMd": 250,
+        "espessuraReservatorioM": 25,
+        "espessuraSeloM": 40,
+        "viscosidadeCp": 3.5,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "mamoeiro",
@@ -279,7 +287,14 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Estação de Gás Natural: Manifold, Vasos Separadores e Skid de Compressão"
+      "rvTipo": "Estação de Gás Natural: Manifold, Vasos Separadores e Skid de Compressão",
+      "reservatorio": {
+        "porosidadePct": 14,
+        "permeabilidadeMd": 60,
+        "espessuraReservatorioM": 18,
+        "espessuraSeloM": 60,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "candeias",
@@ -363,7 +378,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Ambiente Base Histórico & Poços com BCS de Alta Vazão"
+      "rvTipo": "Ambiente Base Histórico & Poços com BCS de Alta Vazão",
+      "reservatorio": {
+        "porosidadePct": 11,
+        "permeabilidadeMd": 35,
+        "espessuraReservatorioM": 15,
+        "espessuraSeloM": 30,
+        "viscosidadeCp": 6,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "miranga",
@@ -447,7 +470,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Simulador de Injeção de Gas Lift e Piloto de Poço Injetor de CO2"
+      "rvTipo": "Simulador de Injeção de Gas Lift e Piloto de Poço Injetor de CO2",
+      "reservatorio": {
+        "porosidadePct": 21,
+        "permeabilidadeMd": 400,
+        "espessuraReservatorioM": 30,
+        "espessuraSeloM": 45,
+        "viscosidadeCp": 4,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "taquipe",
@@ -529,7 +560,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Ambiente BCP: Cabeçote de Acionamento de Superfície e Bomba Submersa"
+      "rvTipo": "Ambiente BCP: Cabeçote de Acionamento de Superfície e Bomba Submersa",
+      "reservatorio": {
+        "porosidadePct": 17,
+        "permeabilidadeMd": 120,
+        "espessuraReservatorioM": 20,
+        "espessuraSeloM": 25,
+        "viscosidadeCp": 12,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "aguagrande",
@@ -612,7 +651,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Simulador de BCS: Transformadores, VSD e Sensor de Fundo de Poço"
+      "rvTipo": "Simulador de BCS: Transformadores, VSD e Sensor de Fundo de Poço",
+      "reservatorio": {
+        "porosidadePct": 24,
+        "permeabilidadeMd": 1200,
+        "espessuraReservatorioM": 35,
+        "espessuraSeloM": 50,
+        "viscosidadeCp": 2,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "buracica",
@@ -694,7 +741,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Unidade de Bombeio Mecânico e Tanque Aquecedor"
+      "rvTipo": "Unidade de Bombeio Mecânico e Tanque Aquecedor",
+      "reservatorio": {
+        "porosidadePct": 20,
+        "permeabilidadeMd": 300,
+        "espessuraReservatorioM": 22,
+        "espessuraSeloM": 35,
+        "viscosidadeCp": 4.5,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "domjoao",
@@ -777,7 +832,15 @@
         ]
       },
       "rvDisponivel": true,
-      "rvTipo": "Mini-Unidade de Bombeio Raso sobre Plataforma Elevada"
+      "rvTipo": "Mini-Unidade de Bombeio Raso sobre Plataforma Elevada",
+      "reservatorio": {
+        "porosidadePct": 23,
+        "permeabilidadeMd": 600,
+        "espessuraReservatorioM": 15,
+        "espessuraSeloM": 12,
+        "viscosidadeCp": 3,
+        "fonte": "Valores ilustrativos para demonstrar o método — substituir por dados de poço/ANP do campo."
+      }
     },
     {
       "id": "opc_blocos",
@@ -860,7 +923,10 @@
         ]
       },
       "rvDisponivel": false,
-      "rvTipo": "Mapeamento Sísmico 3D Subterrâneo"
+      "rvTipo": "Mapeamento Sísmico 3D Subterrâneo",
+      "reservatorio": {
+        "fonte": "Sem dados de reservatório (bloco exploratório)."
+      }
     }
   ],
   "thematicModules": [
@@ -1019,6 +1085,154 @@
         "Necessidade de reinterpretação sísmica 3D focada em integridade de falhas e escape vertical",
         "Testes laboratoriais de reatividade geoquímica da rocha-selo (Folhelho Candeias) sob CO2 supercrítico",
         "Definição do marco legal de responsabilidade de longo prazo pós-fechamento do poço"
+      ],
+      "maturidade": {
+        "nivel": "comprovada",
+        "fonte": "vangessel2017",
+        "descricao": "Comprovada, pouco implantada em campos depletados e aquíferos. A Bacia do Recôncavo já teve pilotos de injeção de CO2 (Buracica, Rio Pojuca e Miranga)."
+      },
+      "regras": [
+        {
+          "parametro": "profundidade",
+          "aprova": {
+            "min": 800,
+            "max": 2500
+          },
+          "incerto": {
+            "min": 800,
+            "max": 4000
+          },
+          "fonte": "ramirez2010",
+          "nota": "Abaixo de ~800 m o CO2 não fica supercrítico; acima de 2.500 m cresce o custo de injeção."
+        },
+        {
+          "parametro": "porosidade",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "vangkilde2009"
+        },
+        {
+          "parametro": "permeabilidade",
+          "aprova": {
+            "min": 200
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "vangkilde2009"
+        },
+        {
+          "parametro": "espessura-reservatorio",
+          "aprova": {
+            "min": 20
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "vangkilde2009"
+        },
+        {
+          "parametro": "espessura-selo",
+          "aprova": {
+            "min": 20
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "ramirez2010"
+        },
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "oleo",
+            "gas",
+            "transicao"
+          ],
+          "incerto": [
+            "opc"
+          ],
+          "fonte": "camara2022",
+          "nota": "Campos depletados e aquíferos servem; blocos exploratórios exigem caracterização."
+        }
+      ]
+    },
+    {
+      "id": "eor_co2",
+      "nome": "Recuperação Avançada com CO2 (EOR-CO2)",
+      "descricao": "Injeção de CO2, miscível ou imiscível, para aumentar a recuperação de óleo, armazenando parte do CO2 no reservatório. A Bacia do Recôncavo tem histórico de projetos em Buracica e Miranga.",
+      "tag": "CCUS / Produção",
+      "potencialBacia": "Alto (histórico de projetos na bacia)",
+      "cor": "var(--color-emerald-light)",
+      "criteriosBase": {
+        "geologiaSelo": 90,
+        "viabilidadeTecnica": 90,
+        "superficieDutos": 80,
+        "meioAmbiente": 82,
+        "segurancaRiscos": 84,
+        "aspectosSociais": 84,
+        "economiaCapex": 80,
+        "regulacaoMarco": 78
+      },
+      "dataGaps": [
+        "Pressão mínima de miscibilidade (PMM) medida em laboratório para o óleo do campo",
+        "Disponibilidade e custo de CO2 de fontes industriais próximas (Polo de Camaçari)",
+        "Integridade dos poços antigos frente ao CO2 (corrosão do cimento e do aço)"
+      ],
+      "maturidade": {
+        "nivel": "madura",
+        "fonte": "taber1997",
+        "descricao": "Aplicação comercial desde 1972, com critérios de seleção consolidados. Na bacia, Buracica recebe CO2 desde 1987 e Miranga desde 2009."
+      },
+      "regras": [
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "oleo",
+            "transicao"
+          ],
+          "incerto": [
+            "opc"
+          ],
+          "fonte": "taber1997",
+          "nota": "Recuperação avançada exige óleo no reservatório."
+        },
+        {
+          "parametro": "grau-api",
+          "aprova": {
+            "min": 22
+          },
+          "incerto": {
+            "min": 13
+          },
+          "fonte": "taber1997",
+          "nota": "Acima de 22° API o deslocamento pode ser miscível; entre 13° e 22° só imiscível."
+        },
+        {
+          "parametro": "viscosidade",
+          "aprova": {
+            "max": 10
+          },
+          "incerto": {
+            "max": 600
+          },
+          "fonte": "taber1997",
+          "nota": "Até 10 cP para o processo miscível; até 600 cP no imiscível."
+        },
+        {
+          "parametro": "profundidade",
+          "aprova": {
+            "min": 760
+          },
+          "incerto": {
+            "min": 550
+          },
+          "fonte": "taber1997",
+          "nota": "Profundidade mínima para atingir a pressão mínima de miscibilidade (~2.500 ft)."
+        }
       ]
     },
     {
@@ -1042,6 +1256,156 @@
         "Verificação de consumo microbiano do H2 por bactérias metanogênicas e sulfatorredutoras no reservatório",
         "Ensaios de fragilização por hidrogênio nos aços das colunas de revestimento existentes",
         "Regulação técnica e metrológica nacional específica para injeção de H2 no subsolo"
+      ],
+      "maturidade": {
+        "nivel": "piloto",
+        "fonte": "vangessel2017",
+        "descricao": "Prospectiva em meio poroso: pilotos pré-comerciais e projetos conceituais. Os projetos em operação no mundo usam cavernas de sal."
+      },
+      "regras": [
+        {
+          "parametro": "profundidade",
+          "aprova": {
+            "min": 500,
+            "max": 2000
+          },
+          "incerto": {
+            "min": 300,
+            "max": 2700
+          },
+          "fonte": "bouteldja2021",
+          "nota": "Limiar indicativo: a literatura ainda é escassa para esta tecnologia (Câmara & Gálvez-Martos, 2022)."
+        },
+        {
+          "parametro": "porosidade",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "matos2019"
+        },
+        {
+          "parametro": "permeabilidade",
+          "aprova": {
+            "min": 100
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "matos2019"
+        },
+        {
+          "parametro": "espessura-selo",
+          "aprova": {
+            "min": 20
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "tarkowski2021",
+          "nota": "A molécula de H2 é pequena e difusiva: exige selo mais espesso."
+        },
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "gas"
+          ],
+          "incerto": [
+            "oleo",
+            "transicao",
+            "opc"
+          ],
+          "fonte": "bouteldja2021",
+          "nota": "Em campos de óleo há risco de reações e perda de H2; campos de gás são preferíveis."
+        }
+      ]
+    },
+    {
+      "id": "p2g",
+      "nome": "Power-to-Gas com Armazenamento Subterrâneo (P2G)",
+      "descricao": "Conversão de eletricidade renovável excedente em hidrogênio e, com CO2, em metano sintético (metanação), armazenados em reservatório depletado e devolvidos à rede quando necessário.",
+      "tag": "Vetor Energético",
+      "potencialBacia": "Moderado (fontes de CO2 e H2 no Polo de Camaçari)",
+      "cor": "var(--color-violet-light)",
+      "criteriosBase": {
+        "geologiaSelo": 76,
+        "viabilidadeTecnica": 64,
+        "superficieDutos": 72,
+        "meioAmbiente": 90,
+        "segurancaRiscos": 74,
+        "aspectosSociais": 82,
+        "economiaCapex": 52,
+        "regulacaoMarco": 45
+      },
+      "dataGaps": [
+        "Ensaios de metanação microbiana in situ e de consumo de H2 no reservatório",
+        "Mapeamento de fontes de CO2 e de eletricidade renovável excedente próximas ao campo",
+        "Marco regulatório para injeção de H2 e gás sintético no subsolo e na malha de gás"
+      ],
+      "maturidade": {
+        "nivel": "piloto",
+        "fonte": "rag2020",
+        "descricao": "Prospectiva: piloto Underground Sun Storage (Áustria) em campo de gás depletado."
+      },
+      "regras": [
+        {
+          "parametro": "profundidade",
+          "aprova": {
+            "min": 500,
+            "max": 2000
+          },
+          "incerto": {
+            "min": 300,
+            "max": 2700
+          },
+          "fonte": "rag2020",
+          "nota": "Limiar indicativo: a literatura ainda é escassa para esta tecnologia (Câmara & Gálvez-Martos, 2022)."
+        },
+        {
+          "parametro": "porosidade",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "matos2019"
+        },
+        {
+          "parametro": "permeabilidade",
+          "aprova": {
+            "min": 100
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "matos2019"
+        },
+        {
+          "parametro": "espessura-selo",
+          "aprova": {
+            "min": 20
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "tarkowski2021"
+        },
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "gas"
+          ],
+          "incerto": [
+            "oleo",
+            "transicao",
+            "opc"
+          ],
+          "fonte": "rag2020",
+          "nota": "O piloto Underground Sun Storage usou campo de gás depletado."
+        }
       ]
     },
     {
@@ -1064,6 +1428,68 @@
       "dataGaps": [
         "Cálculo preciso do volume de gás de almofada (cushion gas) necessário para manter a pressão mínima de entrega",
         "Avaliação de integridade dos poços antigos tamponados na área de drenagem"
+      ],
+      "maturidade": {
+        "nivel": "madura",
+        "fonte": "vangessel2017",
+        "descricao": "Madura, amplamente implantada: 486 projetos em campos depletados e 77 em aquíferos no mundo (CEDIGAZ, 2019)."
+      },
+      "regras": [
+        {
+          "parametro": "profundidade",
+          "aprova": {
+            "min": 400,
+            "max": 2500
+          },
+          "incerto": {
+            "min": 300,
+            "max": 3000
+          },
+          "fonte": "epe2018"
+        },
+        {
+          "parametro": "porosidade",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "tarkowski2021"
+        },
+        {
+          "parametro": "permeabilidade",
+          "aprova": {
+            "min": 100
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "epe2018"
+        },
+        {
+          "parametro": "espessura-selo",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "tarkowski2021"
+        },
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "gas"
+          ],
+          "incerto": [
+            "oleo",
+            "transicao",
+            "opc"
+          ],
+          "fonte": "epe2018",
+          "nota": "Campos de gás depletados são os preferidos; campos de óleo exigem mais gás de colchão."
+        }
       ]
     },
     {
@@ -1086,6 +1512,80 @@
       "dataGaps": [
         "Comportamento termomecânico cíclico das rochas areníticas sob variações bruscas de temperatura",
         "Mapeamento de aquíferos com alta transmissividade e confinamento estanque"
+      ],
+      "maturidade": {
+        "nivel": "piloto",
+        "fonte": "vangessel2017",
+        "descricao": "Prospectiva em meio poroso: em campo depletado, só o piloto da PG&E (Califórnia). As usinas comerciais (Huntorf e McIntosh) usam cavernas de sal."
+      },
+      "regras": [
+        {
+          "parametro": "profundidade",
+          "aprova": {
+            "min": 300,
+            "max": 1500
+          },
+          "incerto": {
+            "min": 200,
+            "max": 2000
+          },
+          "fonte": "succar2008",
+          "nota": "Limiar indicativo: a literatura ainda é escassa para esta tecnologia (Câmara & Gálvez-Martos, 2022)."
+        },
+        {
+          "parametro": "porosidade",
+          "aprova": {
+            "min": 13
+          },
+          "incerto": {
+            "min": 10
+          },
+          "fonte": "succar2008"
+        },
+        {
+          "parametro": "permeabilidade",
+          "aprova": {
+            "min": 300
+          },
+          "incerto": {
+            "min": 200
+          },
+          "fonte": "succar2008",
+          "nota": "Alta permeabilidade é necessária para os ciclos diários de injeção e retirada de ar."
+        },
+        {
+          "parametro": "espessura-reservatorio",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "medeiros2018"
+        },
+        {
+          "parametro": "espessura-selo",
+          "aprova": {
+            "min": 10
+          },
+          "incerto": {
+            "min": 5
+          },
+          "fonte": "medeiros2018"
+        },
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "gas"
+          ],
+          "incerto": [
+            "oleo",
+            "transicao",
+            "opc"
+          ],
+          "fonte": "medeiros2018",
+          "nota": "Óleo residual em contato com o oxigênio do ar traz risco de oxidação; prefira gás ou aquífero."
+        }
       ]
     },
     {
@@ -1108,7 +1608,195 @@
       "dataGaps": [
         "Mapeamento de saturação residual de óleo (Sor) por testes de poço de pulso",
         "Disponibilidade de água compatível para projetos de polímeros em larga escala"
+      ],
+      "maturidade": {
+        "nivel": "madura",
+        "fonte": "taber1997",
+        "descricao": "Métodos de recuperação avançada (injeção de água, polímeros, vapor) aplicados há décadas."
+      },
+      "regras": [
+        {
+          "parametro": "tipo-fluido",
+          "aprova": [
+            "oleo",
+            "transicao"
+          ],
+          "incerto": [
+            "opc"
+          ],
+          "fonte": "taber1997",
+          "nota": "Recuperação avançada exige óleo no reservatório."
+        }
       ]
+    }
+  ],
+  "screeningParameters": [
+    {
+      "id": "profundidade",
+      "nome": "Profundidade do reservatório",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "m",
+      "origem": "anpData.profundidadeMediaM",
+      "sentido": "",
+      "descricao": "Define pressão e temperatura: o CO2 só fica supercrítico abaixo de ~800 m."
+    },
+    {
+      "id": "porosidade",
+      "nome": "Porosidade",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "%",
+      "origem": "reservatorio.porosidadePct",
+      "sentido": "",
+      "descricao": "Espaço disponível para armazenar fluidos."
+    },
+    {
+      "id": "permeabilidade",
+      "nome": "Permeabilidade",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "mD",
+      "origem": "reservatorio.permeabilidadeMd",
+      "sentido": "",
+      "descricao": "Facilidade de injetar e retirar fluidos (injetividade)."
+    },
+    {
+      "id": "espessura-reservatorio",
+      "nome": "Espessura do reservatório",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "m",
+      "origem": "reservatorio.espessuraReservatorioM",
+      "sentido": "",
+      "descricao": ""
+    },
+    {
+      "id": "espessura-selo",
+      "nome": "Espessura da rocha selante",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "m",
+      "origem": "reservatorio.espessuraSeloM",
+      "sentido": "",
+      "descricao": "Camada impermeável que impede o fluido armazenado de escapar."
+    },
+    {
+      "id": "grau-api",
+      "nome": "Densidade do óleo (grau API)",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "°API",
+      "origem": "anpData.grauApi",
+      "sentido": "",
+      "descricao": ""
+    },
+    {
+      "id": "viscosidade",
+      "nome": "Viscosidade do óleo",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "cP",
+      "origem": "reservatorio.viscosidadeCp",
+      "sentido": "",
+      "descricao": ""
+    },
+    {
+      "id": "tipo-fluido",
+      "nome": "Tipo de fluido do campo",
+      "tema": "geologiaSelo",
+      "tipo": "gng",
+      "unidade": "",
+      "origem": "tipo",
+      "sentido": "",
+      "descricao": "Óleo, gás, transição ou bloco exploratório."
+    },
+    {
+      "id": "volume-acumulado",
+      "nome": "Volume produzido acumulado",
+      "tema": "viabilidadeTecnica",
+      "tipo": "desempenho",
+      "unidade": "MMbbl",
+      "origem": "anpData.volumeAcumuladoMmbo",
+      "sentido": "maior",
+      "descricao": "Indicador da capacidade do reservatório: o volume já produzido libera espaço poroso."
+    },
+    {
+      "id": "numero-pocos",
+      "nome": "Número de poços no campo",
+      "tema": "segurancaRiscos",
+      "tipo": "desempenho",
+      "unidade": "poços",
+      "origem": "anpData.pocosAtivos+anpData.pocosInjetores",
+      "sentido": "menor",
+      "descricao": "Cada poço é um caminho potencial de vazamento a ser monitorado."
+    }
+  ],
+  "screeningReferences": [
+    {
+      "id": "camara2022",
+      "citacao": "Câmara, G. A. B.; Gálvez-Martos, J. L. (2022). Decision-Making Method for Application of Underground Technologies in Porous Geological Reservoirs. In: Giannetti, B. F.; Almeida, C. M. V. B.; Agostinho, F. (eds.). Advances in Cleaner Production — Proceedings of the 11th International Workshop, Florença, Itália, p. 112–121.",
+      "url": ""
+    },
+    {
+      "id": "vangessel2017",
+      "citacao": "Van Gessel, S.; Leynet, A.; Mulder, A.; Koornneef, J.; Harcouet-Menou, V. (2017). ESTMAP — Energy Storage Data Collection Report. EC Project ENER/C2/2014-640/S12.698827.",
+      "url": ""
+    },
+    {
+      "id": "cedigaz2019",
+      "citacao": "CEDIGAZ (2019). Underground Gas Storage in the World — 2019 Status. Cedigaz Insights nº 35.",
+      "url": ""
+    },
+    {
+      "id": "taber1997",
+      "citacao": "Taber, J. J.; Martin, F. D.; Seright, R. S. (1997). EOR screening criteria revisited — Part 1: Introduction to screening criteria and enhanced recovery field projects. SPE Reservoir Engineering, 12(03), 189–198.",
+      "url": ""
+    },
+    {
+      "id": "ramirez2010",
+      "citacao": "Ramírez, A.; Hagedoorn, S.; Kramers, L.; Wildenborg, T.; Hendriks, C. (2010). Screening CO2 storage options in the Netherlands. International Journal of Greenhouse Gas Control, 4(2), 367–380.",
+      "url": ""
+    },
+    {
+      "id": "vangkilde2009",
+      "citacao": "Vangkilde-Pedersen, T. et al. (2009). EU GeoCapacity — Assessing European Capacity for Geological Storage of Carbon Dioxide. Project no. SES6-518318.",
+      "url": ""
+    },
+    {
+      "id": "succar2008",
+      "citacao": "Succar, S.; Williams, R. H. (2008). Compressed air energy storage: theory, resources, and applications for wind power. Princeton Environmental Institute Report, 8, 81.",
+      "url": ""
+    },
+    {
+      "id": "medeiros2018",
+      "citacao": "Medeiros, M. et al. (2018). Technical Feasibility of Compressed Air Energy Storage (CAES) Utilizing a Porous Rock Reservoir (DOE-PGE-00198-1). Pacific Gas and Electric Company.",
+      "url": ""
+    },
+    {
+      "id": "epe2018",
+      "citacao": "Brasil. Empresa de Pesquisa Energética — EPE (2018). Nota Técnica — Estocagem Subterrânea de Gás Natural. Rio de Janeiro.",
+      "url": ""
+    },
+    {
+      "id": "tarkowski2021",
+      "citacao": "Tarkowski, R.; Uliasz-Misiak, B.; Tarkowski, P. (2021). Storage of hydrogen, natural gas, and carbon dioxide — Geological and legal conditions. International Journal of Hydrogen Energy, 46(38), 20010–20022.",
+      "url": ""
+    },
+    {
+      "id": "matos2019",
+      "citacao": "Matos, C. R.; Carneiro, J. F.; Silva, P. P. (2019). Overview of large-scale underground energy storage technologies for integration of renewable energies and criteria for reservoir identification. Journal of Energy Storage, 21, 241–258.",
+      "url": ""
+    },
+    {
+      "id": "bouteldja2021",
+      "citacao": "Bouteldja, M. et al. (2021). Hystories (Hydrogen Storage in European Subsurface) — Definition of Selection Criteria for a Hydrogen Storage Site in Depleted Fields or Aquifers. Deliverable D1.1-0.",
+      "url": ""
+    },
+    {
+      "id": "rag2020",
+      "citacao": "RAG Austria AG et al. (2020). Underground Sun Storage: Final Report Public. Project number 840705.",
+      "url": ""
     }
   ],
   "regulatoryMilestones": [

@@ -33,6 +33,29 @@ class PcedDataApiTests(SeededTestCase):
 
         self.assertEqual(CollaborationDemand.objects.count(), 3)
 
+    def test_screening_rules_point_to_catalog(self):
+        # Cada regra Go/No-Go precisa citar um parâmetro e uma referência que existam no catálogo
+        data = self.client.get(reverse("conteudo:pced-data")).json()
+        params = {p["id"]: p for p in data["screeningParameters"]}
+        refs = {r["id"] for r in data["screeningReferences"]}
+        levels = {"madura", "comprovada", "piloto", "pesquisa"}
+
+        for tech in data["screeningTechnologies"]:
+            self.assertIn(tech["maturidade"]["nivel"], levels, tech["id"])
+            self.assertIn(tech["maturidade"]["fonte"], refs, tech["id"])
+            for rule in tech["regras"]:
+                with self.subTest(tech=tech["id"], parametro=rule["parametro"]):
+                    self.assertIn(rule["parametro"], params)
+                    self.assertEqual(params[rule["parametro"]]["tipo"], "gng")
+                    self.assertIn(rule["fonte"], refs)
+
+    def test_screening_includes_the_six_technologies_of_the_method(self):
+        ids = {
+            t["id"] for t in self.client.get(reverse("conteudo:pced-data")).json()["screeningTechnologies"]
+        }
+
+        self.assertTrue({"ccus", "eor_co2", "h2", "p2g", "ugs", "caes"} <= ids)
+
     def test_seed_force_updates_without_duplicating(self):
         call_command("seed_pced", "--force", stdout=StringIO())
 

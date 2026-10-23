@@ -22,6 +22,8 @@ from .models import (
     LegalInstrument,
     RegulatoryMilestone,
     ResearchMember,
+    ScreeningParameter,
+    ScreeningReference,
     ScreeningTechnology,
     Sponsor,
     ThematicModule,
@@ -55,6 +57,8 @@ class ContentSeeder:
         self._sponsors(self.data["sponsors"])
         self._fields(self.data["fields"])
         self._modules(self.data["thematicModules"])
+        self._references(self.data.get("screeningReferences", []))
+        self._parameters(self.data.get("screeningParameters", []))
         self._technologies(self.data["screeningTechnologies"])
         self._milestones(self.data["regulatoryMilestones"])
         self._demands(self.data["collaborationDemands"])
@@ -102,6 +106,7 @@ class ContentSeeder:
                     "map_x": f["mapX"],
                     "map_y": f["mapY"],
                     "anp_data": f.get("anpData", {}),
+                    "reservatorio": f.get("reservatorio", {}),
                     "logistica": f.get("logistica", {}),
                     "midia": f.get("midia", {}),
                     "rv_disponivel": f.get("rvDisponivel", False),
@@ -153,6 +158,32 @@ class ContentSeeder:
                     "cor": t["cor"],
                     "criterios_base": t["criteriosBase"],
                     "data_gaps": t.get("dataGaps", []),
+                    "maturidade": t.get("maturidade", {}),
+                    "regras": t.get("regras", []),
+                    "ordem": ordem,
+                },
+            )
+
+    @staticmethod
+    def _references(items: list[Json]) -> None:
+        for ordem, r in enumerate(items):
+            ScreeningReference.objects.update_or_create(
+                slug=r["id"], defaults={"citacao": r["citacao"], "url": r.get("url", ""), "ordem": ordem}
+            )
+
+    @staticmethod
+    def _parameters(items: list[Json]) -> None:
+        for ordem, p in enumerate(items):
+            ScreeningParameter.objects.update_or_create(
+                slug=p["id"],
+                defaults={
+                    "nome": p["nome"],
+                    "tema": p["tema"],
+                    "tipo": p["tipo"],
+                    "unidade": p.get("unidade", ""),
+                    "origem": p["origem"],
+                    "sentido": p.get("sentido", ""),
+                    "descricao": p.get("descricao", ""),
                     "ordem": ordem,
                 },
             )

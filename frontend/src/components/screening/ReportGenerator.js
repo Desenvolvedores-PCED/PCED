@@ -9,6 +9,7 @@
  */
 
 import { html } from "../../core/html.js";
+import { ScreeningModel } from "./ScreeningModel.js";
 
 export class ReportGenerator {
   /**
@@ -24,11 +25,13 @@ export class ReportGenerator {
 
   /**
    * Monta o HTML completo do relatório.
-   * @param {{ field?: any, results: import("./ScreeningModel.js").ScoredTechnology[], stylesheetUrl: string }} input
+   * @param {{ field?: any, results: import("./ScreeningModel.js").ScoredTechnology[], stylesheetUrl: string, references?: any[] }} input
    * @returns {import("../../core/html.js").SafeHtml}
    */
-  static build({ field, results, stylesheetUrl }) {
-    const top = results[0];
+  static build({ field, results, stylesheetUrl, references = [] }) {
+    const viable = results.filter((r) => !r.eliminada);
+    const eliminated = results.filter((r) => r.eliminada);
+    const top = viable[0];
     return html`<!DOCTYPE html>
       <html lang="pt-BR">
         <head>
@@ -47,11 +50,16 @@ export class ReportGenerator {
           </div>
 
           <h2>1. Resumo Executivo e Recomendação Preliminar</h2>
-          <p>
-            Com base na ponderação de critérios técnicos, geológicos, regulatórios e econômicos para a Bacia
-            do Recôncavo, a alternativa tecnológica prioritária identificada foi
-            <strong>${top.nome}</strong> com índice de aderência de <strong>${top.finalScore}%</strong>.
-          </p>
+          ${
+            top
+              ? html`<p>
+                Com base na ponderação de critérios técnicos, geológicos, regulatórios e econômicos para a Bacia
+                do Recôncavo, a alternativa tecnológica prioritária identificada foi
+                <strong>${top.nome}</strong> com índice de aderência de <strong>${top.finalScore}%</strong>.
+              </p>`
+              : html`<p>Nenhuma tecnologia atende aos critérios eliminatórios (Go/No-Go) neste campo.</p>`
+          }
+          ${field?.reservatorio?.fonte ? html`<p><em>Dados de reservatório: ${field.reservatorio.fonte}</em></p>` : ""}
 
           <h2>2. Ranking das Alternativas Tecnológicas Analisadas</h2>
           <table>
@@ -60,6 +68,7 @@ export class ReportGenerator {
                 <th>Posição</th>
                 <th>Tecnologia de Uso do Subsolo</th>
                 <th>Categoria</th>
+                <th>Maturidade (ESTMAP)</th>
                 <th>Aderência</th>
               </tr>
             </thead>
@@ -67,19 +76,43 @@ export class ReportGenerator {
               ${results.map(
                 (r, i) =>
                   html` <tr>
-                    <td>${i + 1}º</td>
+                    <td>${r.eliminada ? "—" : `${i + 1}º`}</td>
                     <td><strong>${r.nome}</strong></td>
                     <td>${r.tag}</td>
-                    <td><span class="badge">${r.finalScore}%</span></td>
+                    <td>${ScreeningModel.maturityLabel(r.maturidade?.nivel) || "—"}</td>
+                    <td><span class="badge">${r.eliminada ? "Eliminada" : `${r.finalScore}%`}</span></td>
                   </tr>`,
               )}
             </tbody>
           </table>
 
-          <h2>3. Lacunas de Informação & Recomendações de Próxima Fase</h2>
+          <h2>3. Tecnologias Eliminadas pelos Critérios Go/No-Go</h2>
+          ${
+            eliminated.length
+              ? html`<ul>
+                ${eliminated.map(
+                  (r) => html`<li>
+                    <strong>${r.nome}</strong>:
+                    ${r.motivosEliminacao.map((e) => `${e.nome} ${e.valor} (exige ${e.criterio})`).join("; ")}
+                  </li>`,
+                )}
+              </ul>`
+              : html`<p>Nenhuma tecnologia foi eliminada neste campo.</p>`
+          }
+
+          <h2>4. Lacunas de Informação & Recomendações de Próxima Fase</h2>
           <ul>
-            ${top.dataGaps.map((gap) => html`<li>${gap}</li>`)}
+            ${(top ?? results[0])?.dataGaps.map((gap) => html`<li>${gap}</li>`)}
           </ul>
+
+          ${
+            references.length
+              ? html`<h2>5. Referências do Método</h2>
+                <ol>
+                  ${references.map((ref) => html`<li>${ref.citacao}</li>`)}
+                </ol>`
+              : ""
+          }
 
           <div class="disclaimer">
             <strong>AVISO LEGAL E ISENÇÃO TÉCNICA:</strong> Este relatório é emitido em caráter preliminar e
@@ -93,16 +126,18 @@ export class ReportGenerator {
 
   /**
    * Abre o relatório numa nova aba. Não faz nada se o navegador bloquear a janela.
-   * @param {{ field?: any, results: import("./ScreeningModel.js").ScoredTechnology[] }} input
+   * @param {{ field?: any, results: import("./ScreeningModel.js").ScoredTechnology[], references?: any[] }} input
    */
-  open({ field, results }) {
+  open({ field, results, references = [] }) {
     if (!results.length) return;
     const reportWindow = this.openWindow("", "_blank");
     if (!reportWindow) return;
     const doc = reportWindow.document;
     doc.open();
     // Conteúdo já escapado pelo template html``
-    doc.write(ReportGenerator.build({ field, results, stylesheetUrl: this.stylesheetUrl }).toString());
+    doc.write(
+      ReportGenerator.build({ field, results, references, stylesheetUrl: this.stylesheetUrl }).toString(),
+    );
     doc.close();
     reportWindow.focus();
   }

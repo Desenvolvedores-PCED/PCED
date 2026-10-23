@@ -1225,6 +1225,165 @@ a.ai-cite:hover {
   line-height: 1.4;
 }
 
+/* --- Método Go/No-Go do screening (Câmara & Gálvez-Martos, 2022) --- */
+.screening-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.screening-filter input {
+  accent-color: var(--color-primary);
+}
+
+.screening-data-source {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.maturity-badge {
+  display: inline-block;
+  margin: 0 0 4px 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  cursor: help;
+}
+
+.maturity-madura {
+  border-color: var(--color-success);
+  color: var(--color-emerald-light);
+}
+
+.maturity-comprovada {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan-light);
+}
+
+.maturity-piloto,
+.maturity-pesquisa {
+  border-color: var(--color-warning);
+  color: var(--color-primary-light);
+}
+
+.screening-card.is-eliminated {
+  border-left-color: var(--color-danger);
+  opacity: 0.82;
+}
+
+.screening-score-value.score-out {
+  color: var(--text-dim);
+}
+
+.screening-elimination {
+  margin: 0 0 10px;
+  padding: 8px 10px 8px 26px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 1px solid var(--color-danger);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.screening-criteria {
+  margin-bottom: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-inset);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.screening-criteria-scroll {
+  overflow-x: auto;
+  margin-top: 6px;
+}
+
+.screening-criteria-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+
+.screening-criteria-table th,
+.screening-criteria-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.screening-criteria-table thead th {
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+}
+
+.screening-criteria-table tbody th {
+  color: var(--text-soft);
+  font-weight: 600;
+  cursor: help;
+}
+
+.criteria-aprovado td:last-child {
+  color: var(--color-emerald-light);
+}
+
+.criteria-incerto td:last-child,
+.criteria-sem_dado td:last-child {
+  color: var(--color-primary-light);
+}
+
+.criteria-reprovado td:last-child {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.screening-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.screening-method {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.screening-method summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.screening-method p {
+  margin: 10px 0;
+}
+
+.screening-references {
+  padding-left: 18px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.screening-references li + li {
+  margin-top: 4px;
+}
+
 /* --- Radar do screening (src/components/screening/RadarChart.js) --- */
 .radar-grid {
   stroke: var(--border-subtle);

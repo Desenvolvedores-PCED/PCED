@@ -311,7 +311,7 @@
           <span class="section-tag tag-emerald">Transição Energética & Uso do Subsolo</span>
           <h2 class="section-title">Simulador de Screening Multicritério</h2>
           <p class="section-subtitle">
-            Pondere critérios geológicos, técnicos, de superfície, econômicos e regulatórios para ranquear o melhor destino dos reservatórios da Bacia do Recôncavo (CCUS, Hidrogênio, Gás Natural, CAES ou EOR).
+            Pondere critérios geológicos, técnicos, de superfície, econômicos e regulatórios para ranquear o melhor destino dos reservatórios da Bacia do Recôncavo (CCS, EOR-CO2, Hidrogênio, Power-to-Gas, Gás Natural, CAES ou EOR). Tecnologias que não atendem aos critérios eliminatórios (Go/No-Go) da literatura são descartadas, como no método de Câmara &amp; Gálvez-Martos (2022).
           </p>
         </div>
 
@@ -328,6 +328,12 @@
                 <!-- Populado via screening.js -->
               </select>
             </div>
+
+            <label class="screening-filter">
+              <input type="checkbox" id="screeningOnlyProven">
+              <span>Somente tecnologias comprovadas ou maduras (ESTMAP)</span>
+            </label>
+            <p id="screeningDataSource" class="screening-data-source" aria-live="polite"></p>
 
             <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
               <div class="slider-group">
@@ -414,6 +420,21 @@
             <div id="screeningRankingList">
               <!-- Populado via screening.js -->
             </div>
+
+            <details class="card-glass screening-method">
+              <summary>Método e referências do screening</summary>
+              <p>
+                Fase 1 (Screening) do método de Câmara &amp; Gálvez-Martos (2022). Parâmetros <strong>Go/No-Go</strong>
+                valem 1 dentro da faixa da literatura, 0,5 na faixa de incerteza ou sem dado e 0 fora dela; nota 0
+                elimina a tecnologia no campo. Parâmetros de <strong>Desempenho</strong> comparam os campos entre si
+                (o melhor recebe 1). Em cada tema, a nota é a média entre a nota de referência da tecnologia e os
+                parâmetros do campo; a aderência final pondera os temas pelos pesos ao lado. A maturidade segue o
+                ESTMAP (Van Gessel et al., 2017).
+              </p>
+              <ol id="screeningReferences" class="screening-references">
+                <!-- Populado via ScreeningSimulator.js -->
+              </ol>
+            </details>
           </div>
         </div>
       </section>

@@ -1,16 +1,20 @@
 /**
  * Modelo do Simulador de Screening Multicritério (cálculo puro, sem DOM).
  *
- * Cada tecnologia de uso do subsolo (CCUS, hidrogênio, armazenamento de gás,
- * CAES, EOR...) tem notas-base de 0 a 100 em oito critérios. O usuário dá um
- * peso a cada critério e escolhe o campo avaliado; a aderência final é a média
- * das notas ponderada pelos pesos. Alguns ajustes dependem do campo:
- *   - CCUS em reservatório raso (< 800 m) perde pontos: o CO2 não chega ao
- *     estado supercrítico;
- *   - armazenamento de gás (UGS) em campo de gás ganha pontos de infraestrutura.
+ * Segue a fase 1 (Screening) do método de Câmara & Gálvez-Martos (2022):
+ *   1. regras Go/No-Go eliminam as tecnologias cujo reservatório não atende às
+ *      faixas da literatura (ver MethodEngine);
+ *   2. em cada um dos oito temas, a nota da tecnologia no campo é a média entre a
+ *      nota de referência da tecnologia (criteriosBase) e as notas dos parâmetros
+ *      avaliados no campo (Go/No-Go e Desempenho);
+ *   3. a aderência final é a média dos temas ponderada pelos pesos do usuário.
+ * A maturidade tecnológica (ESTMAP) aparece em cada tecnologia e pode filtrar o
+ * ranking para só tecnologias comprovadas ou maduras.
  */
 
-/** Os oito critérios, na ordem usada pelos sliders e pelo radar. */
+import { MethodEngine } from "./MethodEngine.js";
+
+/** Os oito critérios (temas), na ordem usada pelos sliders e pelo radar. */
 export const CRITERIA = [
   { key: "geologiaSelo", label: "Geologia/Selo" },
   { key: "viabilidadeTecnica", label: "Engenharia" },
@@ -34,10 +38,14 @@ export const DEFAULT_WEIGHTS = Object.freeze({
   regulacaoMarco: 80,
 });
 
-/** Profundidade usada quando o campo avaliado não é encontrado. */
-const DEFAULT_DEPTH_M = 1500;
-/** Abaixo desta profundidade o CO2 não fica supercrítico. */
-const CCUS_MIN_DEPTH_M = 800;
+/** Classes de maturidade do ESTMAP (Van Gessel et al., 2017), da mais à menos madura. */
+export const MATURITY = Object.freeze({
+  madura: { label: "Madura", proven: true },
+  comprovada: { label: "Comprovada", proven: true },
+  piloto: { label: "Prospectiva (pilotos)", proven: false },
+  pesquisa: { label: "Prospectiva (pesquisa)", proven: false },
+});
+
 /** Nota usada quando a tecnologia não tem valor para um critério. */
 const MISSING_CRITERION_SCORE = 70;
 /** Peso usado quando um critério não tem peso definido. */
@@ -48,19 +56,41 @@ const MISSING_WEIGHT = 50;
  * @property {string} id
  * @property {string} nome
  * @property {Record<string, number>} criteriosBase
+ * @property {{ nivel?: string, descricao?: string, fonte?: string }} [maturidade]
+ * @property {any[]} [regras]
  *
- * @typedef {Technology & { finalScore: number, adjustedCriteria: Record<string, number> }} ScoredTechnology
+ * @typedef {Technology & {
+ *   finalScore: number,
+ *   adjustedCriteria: Record<string, number>,
+ *   eliminada: boolean,
+ *   avaliacoes: import("./MethodEngine.js").Evaluation[],
+ *   motivosEliminacao: import("./MethodEngine.js").Evaluation[],
+ * }} ScoredTechnology
  */
 
 export class ScreeningModel {
   /**
-   * @param {{ technologies: Technology[], fields: any[], selectedField?: string, weights?: Record<string, number> }} options
+   * @param {{
+   *   technologies: Technology[], fields: any[], parameters?: any[], references?: any[],
+   *   selectedField?: string, weights?: Record<string, number>, onlyProven?: boolean
+   * }} options
    */
-  constructor({ technologies, fields, selectedField = "miranga", weights = DEFAULT_WEIGHTS }) {
+  constructor({
+    technologies,
+    fields,
+    parameters = [],
+    references = [],
+    selectedField = "miranga",
+    weights = DEFAULT_WEIGHTS,
+    onlyProven = false,
+  }) {
     this.technologies = technologies;
     this.fields = fields;
     this.selectedField = selectedField; // padrão: campo com alto potencial para CCUS
     this.weights = { ...weights };
+    this.onlyProven = onlyProven;
+    this.references = references;
+    this.engine = new MethodEngine({ parameters, references, fields });
   }
 
   /**
@@ -77,31 +107,37 @@ export class ScreeningModel {
     this.selectedField = fieldId;
   }
 
+  /** @param {boolean} value Mostra só tecnologias comprovadas ou maduras. */
+  setOnlyProven(value) {
+    this.onlyProven = value;
+  }
+
   /** @returns {any | undefined} Campo avaliado. */
   get field() {
     return this.fields.find((f) => f.id === this.selectedField);
   }
 
+  /** Se a tecnologia passa no filtro de maturidade (sem classe = não filtra). */
+  static isProven(tech) {
+    const level = tech.maturidade?.nivel;
+    return !level || MATURITY[level]?.proven !== false;
+  }
+
   /**
-   * Notas de uma tecnologia ajustadas para o campo avaliado.
+   * Nota de cada tema (0–100): média entre a nota de referência da tecnologia e as
+   * notas dos parâmetros do campo naquele tema.
    * @param {Technology} tech
-   * @param {any | undefined} field
+   * @param {Record<string, number[]>} byTheme notas 0–1 dos parâmetros, por tema
    * @returns {Record<string, number>}
    */
-  static adjustCriteria(tech, field) {
-    const depth = field ? field.anpData.profundidadeMediaM : DEFAULT_DEPTH_M;
-    const isGas = Boolean(field) && field.tipo === "gas";
-    const adjusted = { ...tech.criteriosBase };
-
-    if (tech.id === "ccus" && depth < CCUS_MIN_DEPTH_M) {
-      adjusted.geologiaSelo -= 25;
-      adjusted.viabilidadeTecnica -= 20;
+  static themeScores(tech, byTheme = {}) {
+    const scores = {};
+    for (const { key } of CRITERIA) {
+      const base = (tech.criteriosBase?.[key] ?? MISSING_CRITERION_SCORE) / 100;
+      const values = [base, ...(byTheme[key] ?? [])];
+      scores[key] = Math.round((values.reduce((sum, v) => sum + v, 0) / values.length) * 100);
     }
-    if (tech.id === "ugs" && isGas) {
-      adjusted.superficieDutos = 98;
-      adjusted.viabilidadeTecnica = 96;
-    }
-    return adjusted;
+    return scores;
   }
 
   /**
@@ -126,21 +162,27 @@ export class ScreeningModel {
   }
 
   /**
-   * Calcula a aderência de todas as tecnologias, da maior para a menor.
+   * Avalia todas as tecnologias no campo escolhido. As viáveis vêm primeiro, da maior
+   * para a menor aderência; as eliminadas pelas regras Go/No-Go vêm por último.
    * @returns {ScoredTechnology[]}
    */
   compute() {
     const field = this.field;
-    return this.technologies
+    const scored = this.technologies
+      .filter((tech) => !this.onlyProven || ScreeningModel.isProven(tech))
       .map((tech) => {
-        const adjustedCriteria = ScreeningModel.adjustCriteria(tech, field);
+        const { evaluations, byTheme, eliminated, reasons } = this.engine.evaluate(tech, field);
+        const adjustedCriteria = ScreeningModel.themeScores(tech, byTheme);
         return {
           ...tech,
-          finalScore: ScreeningModel.weightedScore(adjustedCriteria, this.weights),
           adjustedCriteria,
+          finalScore: eliminated ? 0 : ScreeningModel.weightedScore(adjustedCriteria, this.weights),
+          eliminada: eliminated,
+          avaliacoes: evaluations,
+          motivosEliminacao: reasons,
         };
-      })
-      .sort((a, b) => b.finalScore - a.finalScore);
+      });
+    return scored.sort((a, b) => Number(a.eliminada) - Number(b.eliminada) || b.finalScore - a.finalScore);
   }
 
   /**
@@ -164,5 +206,10 @@ export class ScreeningModel {
     if (rank === 1) return "2º · Alternativa";
     if (rank === 2) return "3º · Alternativa";
     return `${rank + 1}ª Posição`;
+  }
+
+  /** Rótulo da classe de maturidade (ou vazio). */
+  static maturityLabel(level) {
+    return MATURITY[level]?.label ?? "";
   }
 }

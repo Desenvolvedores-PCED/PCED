@@ -64,7 +64,12 @@ try {
   }).mount();
 
   new ScreeningSimulator(document.getElementById("screening"), {
-    model: new ScreeningModel({ technologies: data.screeningTechnologies, fields: data.fields }),
+    model: new ScreeningModel({
+      technologies: data.screeningTechnologies,
+      fields: data.fields,
+      parameters: data.screeningParameters ?? [],
+      references: data.screeningReferences ?? [],
+    }),
   }).mount();
 } catch (err) {
   showLoadError(err);

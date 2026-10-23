@@ -76,6 +76,12 @@ class Field(OrderedModel):
     map_x = models.FloatField(help_text="Coordenada X no viewBox 800x700 do mapa SVG")
     map_y = models.FloatField(help_text="Coordenada Y no viewBox 800x700 do mapa SVG")
     anp_data = models.JSONField(default=dict, blank=True, help_text="Métricas do BI da ANP")
+    reservatorio = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text="Propriedades do reservatório usadas no screening (porosidadePct, permeabilidadeMd, "
+        "espessuraReservatorioM, espessuraSeloM, viscosidadeCp) e a `fonte` dos valores",
+    )
     logistica = models.JSONField(default=dict, blank=True)
     midia = models.JSONField(default=dict, blank=True, help_text="Entrevistas, depoimentos e notícias")
     rv_disponivel = models.BooleanField(default=False, help_text="Se há ambiente em RV para este campo")
@@ -130,7 +136,13 @@ class ThematicModule(OrderedModel):
 
 
 class ScreeningTechnology(OrderedModel):
-    """Tecnologia avaliada no screening de novos usos do subsolo (CCUS, H2, gás...)."""
+    """
+    Tecnologia avaliada no screening de novos usos do subsolo (CCUS, H2, gás...).
+
+    O método segue Câmara & Gálvez-Martos (2022): cada tecnologia tem regras "Go/No-Go"
+    (faixas da literatura que o reservatório precisa atender) e uma classe de maturidade
+    tecnológica (ESTMAP, Van Gessel et al., 2017).
+    """
 
     slug = models.SlugField(unique=True)
     nome = models.CharField(max_length=200)
@@ -138,13 +150,88 @@ class ScreeningTechnology(OrderedModel):
     tag = models.CharField(max_length=100)
     potencial_bacia = models.CharField(max_length=200)
     cor = models.CharField(max_length=100, help_text="Cor CSS usada no radar, ex.: var(--color-emerald)")
-    criterios_base = models.JSONField(default=dict, help_text="Notas 0–100 por critério do screening")
+    criterios_base = models.JSONField(
+        default=dict, help_text="Notas de referência 0–100 da tecnologia por tema do screening"
+    )
     data_gaps = models.JSONField(default=list, blank=True)
+    maturidade = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text='Classe ESTMAP: {"nivel": "madura|comprovada|piloto|pesquisa", "descricao": "...", '
+        '"fonte": "<slug da referência>"}',
+    )
+    regras = models.JSONField(
+        default=list,
+        blank=True,
+        help_text='Regras Go/No-Go: [{"parametro": "<slug>", "aprova": {"min": 800, "max": 2500}, '
+        '"incerto": {"min": 700}, "fonte": "<slug da referência>", "nota": "..."}]. '
+        'Parâmetros de categoria usam listas: "aprova": ["gas"].',
+    )
 
     class Meta(OrderedModel.Meta):
         db_table = "portal_screeningtechnology"
         verbose_name = "tecnologia de screening"
         verbose_name_plural = "tecnologias de screening"
+
+    def __str__(self) -> str:
+        return self.nome
+
+
+class ScreeningReference(OrderedModel):
+    """Referência bibliográfica que fundamenta um limiar ou uma classificação do screening."""
+
+    slug = models.SlugField(unique=True, help_text="Identificador usado nas regras (ex.: taber1997)")
+    citacao = models.TextField(help_text="Citação completa")
+    url = models.URLField(blank=True)
+
+    class Meta(OrderedModel.Meta):
+        verbose_name = "referência do screening"
+        verbose_name_plural = "referências do screening"
+
+    def __str__(self) -> str:
+        return self.slug
+
+
+class ScreeningParameter(OrderedModel):
+    """
+    Parâmetro avaliado no screening (catálogo do método).
+
+    - Go/No-Go: o valor do campo é comparado às faixas de cada tecnologia (regras).
+    - Desempenho: não elimina; o melhor campo recebe 1 e os demais, a proporção em relação a ele.
+    `origem` diz onde o valor está no JSON do campo (ex.: "anpData.profundidadeMediaM");
+    caminhos unidos por "+" são somados (ex.: "anpData.pocosAtivos+anpData.pocosInjetores").
+    """
+
+    class Tipo(models.TextChoices):
+        GO_NO_GO = "gng", "Go/No-Go (eliminatório)"
+        DESEMPENHO = "desempenho", "Desempenho (comparativo)"
+
+    class Sentido(models.TextChoices):
+        MAIOR = "maior", "Quanto maior, melhor"
+        MENOR = "menor", "Quanto menor, melhor"
+
+    class Tema(models.TextChoices):
+        GEOLOGIA = "geologiaSelo", "Geologia"
+        TECNICO = "viabilidadeTecnica", "Técnico (engenharia de reservatório)"
+        INFRAESTRUTURA = "superficieDutos", "Infraestrutura"
+        AMBIENTAL = "meioAmbiente", "Ambiental"
+        SEGURANCA = "segurancaRiscos", "Segurança"
+        SOCIAL = "aspectosSociais", "Aspectos sociais"
+        ECONOMIA = "economiaCapex", "Economia e finanças"
+        REGULACAO = "regulacaoMarco", "Regulação"
+
+    slug = models.SlugField(unique=True)
+    nome = models.CharField(max_length=200)
+    tema = models.CharField(max_length=30, choices=Tema.choices)
+    tipo = models.CharField(max_length=20, choices=Tipo.choices)
+    unidade = models.CharField(max_length=30, blank=True)
+    origem = models.CharField(max_length=200, help_text="Caminho do valor no JSON do campo")
+    sentido = models.CharField(max_length=10, choices=Sentido.choices, blank=True)
+    descricao = models.TextField(blank=True)
+
+    class Meta(OrderedModel.Meta):
+        verbose_name = "parâmetro do screening"
+        verbose_name_plural = "parâmetros do screening"
 
     def __str__(self) -> str:
         return self.nome

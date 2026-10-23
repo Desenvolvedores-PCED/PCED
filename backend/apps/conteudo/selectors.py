@@ -16,6 +16,8 @@ from .models import (
     LegalInstrument,
     RegulatoryMilestone,
     ResearchMember,
+    ScreeningParameter,
+    ScreeningReference,
     ScreeningTechnology,
     Sponsor,
     ThematicModule,
@@ -46,6 +48,8 @@ class SiteContent:
     fields: QuerySet[Field]
     modules: QuerySet[ThematicModule]
     technologies: QuerySet[ScreeningTechnology]
+    screening_parameters: QuerySet[ScreeningParameter]
+    screening_references: QuerySet[ScreeningReference]
     milestones: QuerySet[RegulatoryMilestone]
     demands: QuerySet[CollaborationDemand]
     legal: LegalInstrument | None
@@ -59,6 +63,8 @@ def site_content() -> SiteContent:
         fields=fields_with_papers(),
         modules=ThematicModule.objects.all(),
         technologies=ScreeningTechnology.objects.all(),
+        screening_parameters=ScreeningParameter.objects.all(),
+        screening_references=ScreeningReference.objects.all(),
         milestones=RegulatoryMilestone.objects.all(),
         demands=demands_with_responses(),
         legal=active_legal_instrument(),
