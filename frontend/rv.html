@@ -6,17 +6,8 @@
   <title>Simulador RV 3D — PCED (Quiambina & Fazenda Mamoeiro)</title>
   <meta name="description" content="Ambientes Virtuais Imersivos do PCED: Bombeio Mecânico em Quiambina com Carta Dinamométrica e Estação de Gás de Fazenda Mamoeiro.">
   <meta name="theme-color" content="#0a0e17">
-  <script>
-    // Aplica o tema salvo (ou o do sistema) antes de pintar a página
-    (function () {
-      var theme;
-      try { theme = localStorage.getItem("ced-theme"); } catch (e) {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <!-- Aplica o tema salvo (ou o do sistema) antes de pintar a página; externo para permitir CSP sem 'unsafe-inline' -->
+  <script src="/theme-init.js"></script>
   <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 
@@ -77,7 +68,7 @@
         <a href="index.html" class="btn-legal-pill">
           <span>🏛️</span> Grupo de Pesquisa
         </a>
-        <button class="btn-auth-header btn-open-auth">
+        <button class="btn-auth-header btn-open-auth" data-action="open-auth">
           <span>👤</span> Sessão RV
         </button>
       </div>
@@ -151,7 +142,7 @@
               </div>
             </div>
 
-            <button class="btn btn-primary btn-sm btn-open-auth" style="pointer-events:auto; box-shadow:var(--shadow-md);">
+            <button class="btn btn-primary btn-sm btn-open-auth" style="pointer-events:auto; box-shadow:var(--shadow-md);" data-action="open-auth">
               <span>🥽</span> Conectar Oculus / VR
             </button>
           </div>
@@ -263,6 +254,6 @@
   </div>
 
   <!-- Scripts -->
-  <script type="module" src="assets/js/pages/rv.js"></script>
+  <script type="module" src="src/pages/rv.js"></script>
 </body>
 </html>

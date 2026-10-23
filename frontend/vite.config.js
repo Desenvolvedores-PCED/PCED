@@ -1,3 +1,10 @@
+/**
+ * Configuração do Vite (servidor de desenvolvimento, build) e do Vitest (testes).
+ *
+ * Em desenvolvimento, /api e /admin vão para o Django por proxy, então o
+ * navegador vê tudo na mesma origem. O build gera as três páginas do site.
+ */
+
 import { resolve } from "node:path";
 import { defineConfig, loadEnv } from "vite";
 
@@ -29,6 +36,10 @@ export default defineConfig(({ mode }) => {
           rv: resolve(import.meta.dirname, "rv.html"),
         },
       },
+    },
+    test: {
+      environment: "node",
+      include: ["tests/**/*.test.js"],
     },
   };
 });

@@ -894,3 +894,350 @@ a.ai-cite:hover {
   font-size: 0.85rem;
   box-shadow: var(--shadow-lg);
 }
+
+/* ==========================================================================
+   CONTEÚDO GERADO POR JAVASCRIPT
+   Classes usadas pelos templates de src/components (antes eram estilos
+   inline, que uma Content-Security-Policy sem "unsafe-inline" bloquearia).
+   ========================================================================== */
+
+/* --- Módulos temáticos (src/components/platform/ThematicModules.js) --- */
+.module-card {
+  margin-bottom: 12px;
+  padding: 18px;
+}
+
+.module-details {
+  cursor: pointer;
+}
+
+.module-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: space-between;
+  align-items: center;
+  outline: none;
+}
+
+.module-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.module-index {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-light);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.module-title {
+  color: var(--text-strong);
+  font-size: 1rem;
+  font-family: var(--font-display);
+}
+
+.module-summary-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.module-expand {
+  color: var(--color-primary-light);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+
+.module-body {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.module-topics-title {
+  color: var(--color-cyan-light);
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.module-topics {
+  padding-left: 20px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* --- Linha do tempo regulatória (src/components/platform/RegulatoryTimeline.js) --- */
+.milestone-card {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.milestone-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.milestone-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.milestone-index {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #0a0e17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.milestone-phase {
+  margin-bottom: 2px;
+}
+
+.milestone-title,
+.demand-title,
+.screening-card-title {
+  color: var(--text-strong);
+  font-size: 1.05rem;
+}
+
+.milestone-meta {
+  text-align: right;
+}
+
+.milestone-deadline {
+  font-size: 0.75rem;
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.milestone-agency {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.milestone-desc,
+.demand-desc {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.milestone-deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --- Demandas de colaboração (src/components/platform/CollaborationDemands.js) ---
+   O :hover repete a borda porque .card-glass:hover troca a cor das bordas. */
+.demand-card,
+.demand-card:hover {
+  margin-bottom: 16px;
+  border-left: 4px solid var(--color-cyan);
+}
+
+.demand-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.demand-category {
+  margin-bottom: 4px;
+}
+
+.demand-author {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.demand-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.demand-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* --- Termo jurídico (src/components/modals/LegalModal.js) --- */
+.legal-summary {
+  background: rgba(245, 158, 11, 0.08);
+  border-left: 3px solid var(--color-primary);
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+.legal-summary-title {
+  color: var(--text-strong);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.legal-summary-version {
+  font-size: 0.78rem;
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+}
+
+.legal-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.legal-article-num {
+  color: var(--text-strong);
+}
+
+.legal-article-text {
+  margin-top: 4px;
+}
+
+/* --- Ranking do screening (src/components/screening/ScreeningView.js) ---
+   --tech-color e --score são definidos pelo JavaScript via CSSOM. */
+.screening-card,
+.screening-card:hover {
+  margin-bottom: 14px;
+  border-left: 4px solid var(--tech-color, var(--color-primary));
+}
+
+.screening-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.screening-rank-badge {
+  margin-bottom: 4px;
+}
+
+.screening-card-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.screening-score {
+  text-align: right;
+}
+
+.screening-score-value {
+  font-size: 1.6rem;
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.screening-score-value.score-high {
+  color: var(--color-emerald-light);
+}
+
+.screening-score-value.score-mid {
+  color: var(--color-primary-light);
+}
+
+.screening-score-value.score-low {
+  color: var(--color-danger);
+}
+
+.screening-score-label {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.screening-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.screening-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--tint-2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.screening-progress-fill {
+  height: 100%;
+  width: var(--score, 0%);
+  background: linear-gradient(90deg, var(--tech-color, var(--color-primary)), var(--color-cyan));
+  border-radius: var(--radius-full);
+}
+
+.screening-gaps {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-inset);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.screening-gaps-summary {
+  cursor: pointer;
+  color: var(--color-cyan-light);
+  font-weight: 600;
+}
+
+.screening-gaps-list {
+  margin-top: 6px;
+  padding-left: 18px;
+  line-height: 1.4;
+}
+
+/* --- Radar do screening (src/components/screening/RadarChart.js) --- */
+.radar-grid {
+  stroke: var(--border-subtle);
+}
+
+.radar-axis {
+  stroke: var(--border-medium);
+}
+
+.radar-label {
+  fill: var(--text-muted);
+}
+
+.radar-legend-text {
+  fill: var(--text-strong);
+}
