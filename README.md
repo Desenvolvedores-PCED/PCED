@@ -14,6 +14,16 @@ de acesso RV e as manifestações de interesse também são gravados no banco.
 
 Para o site funcionar, os **três** precisam estar rodando: banco, Django e Next.js.
 
+### O que tem no site
+
+| Página | Endereço | Conteúdo |
+| ------ | -------- | -------- |
+| Grupo de Pesquisa | `/` | Apresentação, linhas de pesquisa, números da plataforma, equipe, publicações e parceiros |
+| Plataforma PCED | `/plataforma` | Mapa interativo da Bacia do Recôncavo (filtros, camadas e gaveta com dados da ANP, acervo e entrevistas), portais RV, 11 módulos de formação, linha do tempo regulatória, screening de novos usos do subsolo e assistente de IA |
+| Simulador RV | `/simulador` | Gêmeos digitais do bombeio mecânico de Quiambina (carta dinamométrica e falhas) e da estação de gás de Fazenda Mamoeiro; `?campo=mamoeiro` abre direto no gás |
+
+Detalhes técnicos do front-end em [frontend/README.md](frontend/README.md).
+
 ---
 
 ## 1. Instale os programas (uma vez só)
@@ -129,6 +139,9 @@ npm install
 cd ..
 ```
 
+O front-end já procura o Django em `http://127.0.0.1:8000`. Só se ele estiver em outro
+endereço, copie `frontend/.env.example` para `frontend/.env.local` e ajuste `BACKEND_URL`.
+
 ---
 
 ## 3. Rodando o site (todo dia)
@@ -189,13 +202,20 @@ dispositivo (**App autenticador** ou **Códigos de recuperação**) e digite o c
 
 Ali você edita membros, patrocinadores, campos (com os trabalhos acadêmicos),
 módulos, ritos regulatórios, tecnologias de screening e o termo jurídico, e vê os
-**cadastros de acesso RV** feitos pelo site. Basta recarregar a página do site para
-ver as mudanças.
+**cadastros de acesso RV** feitos pelo site. As mudanças aparecem no site em até
+**1 minuto** (o Next guarda o conteúdo em cache por 60 segundos para não consultar o
+Django a cada visita); depois disso, basta recarregar a página.
 
 ### Screening de novos usos do subsolo
 
-O simulador de screening segue a fase 1 do método de Câmara & Gálvez-Martos (2022). No
-admin, em **Conteúdo do site**:
+O simulador de screening (em `/plataforma#screening`) segue a fase 1 do método de Câmara &
+Gálvez-Martos (2022): escolha o campo, ajuste os pesos dos 8 temas e, se quiser, mostre só
+as tecnologias comprovadas ou maduras (ESTMAP). Tecnologias que não atendem a algum critério
+eliminatório (Go/No-Go) aparecem como eliminadas, com o motivo; cada cartão abre a tabela dos
+critérios avaliados no campo. O botão **Emitir Relatório Técnico Preliminar** abre o
+relatório numa nova janela (pronto para imprimir ou salvar em PDF).
+
+Os dados vêm do admin, em **Conteúdo do site**:
 
 - **Parâmetros do screening**: o catálogo (Go/No-Go ou Desempenho), com o tema e de onde vem
   o valor no campo (ex.: `anpData.profundidadeMediaM`);
@@ -314,6 +334,7 @@ python manage.py index_knowledge
 | Site mostra "Você atingiu o limite…" | Limites de uso das rotas públicas (proteção contra spam) | Espere o período indicado; os valores ficam no `.env` |
 | `relation "portal_field" does not exist` | Tabelas não criadas | `python manage.py migrate` e depois `python manage.py seed_pced` |
 | Site abre, mas sem membros, campos ou módulos | Banco vazio | `python manage.py seed_pced` |
+| Mudança feita no admin não aparece no site | Cache de conteúdo do Next (60 s) | Espere 1 minuto e recarregue a página |
 | `No module named 'django'` | Ambiente virtual não ativado | `.venv\Scripts\Activate.ps1` dentro de `backend` |
 | `'next' não é reconhecido…` | Dependências do front-end não instaladas | `npm install` dentro de `frontend` |
 | `Port 3000 is already in use` | Outro `npm run dev` aberto | Feche o outro terminal |
@@ -342,13 +363,18 @@ Front-end:
 
 ```powershell
 cd frontend
-npm run lint
-npm run typecheck
-npm test
-npm run e2e        # ponta a ponta (Playwright); precisa do Django no ar com o seed
+npm run lint           # ESLint (inclui as regras de segurança do projeto)
+npm run format:check   # Prettier
+npm run typecheck      # TypeScript
+npm test               # Vitest: domínio, segurança e componentes
+npm run e2e            # ponta a ponta (Playwright); precisa do Django no ar com o seed
 ```
 
-Na primeira vez, o Playwright pede o navegador: `npx playwright install chromium`.
+O `npm run e2e` gera um build de produção e sobe um servidor próprio na porta **3100**
+(pode rodar com o `npm run dev` aberto). Ele testa as três páginas no desktop e no celular:
+CSP sem violações, cabeçalhos de segurança, endereços antigos, filtros e gaveta do mapa,
+screening e relatório, termo, cadastro RV (com respostas simuladas, sem gravar no banco),
+assistente e simulador. Na primeira vez, baixe o navegador: `npx playwright install chromium`.
 Os mesmos comandos (mais `check --deploy`, `pip-audit` e `npm audit`) rodam no GitHub a cada
 push, em `.github/workflows/ci.yml`.
 
@@ -447,7 +473,7 @@ A arquitetura (camadas, padrões e por quê) está em [docs/arquitetura.md](docs
 | GET    | `/api/health/`                | Verificação de saúde                        |
 | GET    | `/api/pced-data/`             | Todo o conteúdo exibido no site             |
 | POST   | `/api/rv-access/`             | Cadastro de acesso RV (`nome`, `email`, `instituicao`, `perfil`, `origem`); 5 por hora por visitante |
-| POST   | `/api/demands/<id>/interest/` | Registra interesse em uma demanda; 1 por visitante, por demanda, por dia |
+| POST   | `/api/demands/<id>/interest/` | Registra interesse em uma demanda; 1 por visitante, por demanda, por dia (ainda sem tela no site) |
 | GET    | `/api/assistente/config/`     | Se a IA está ativa e a chave pública do CAPTCHA |
 | POST   | `/api/assistente/`            | Pergunta ao assistente (`pergunta`, `historico`, `captcha`); resposta em streaming (SSE) |
 
