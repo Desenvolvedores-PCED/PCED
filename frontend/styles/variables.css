@@ -1,0 +1,174 @@
+/* ==========================================================================
+   CAMPO ESCOLA DIGITAL - DESIGN SYSTEM & TOKENS
+   Tema escuro (padrão) e tema claro, trocados por data-theme no <html>.
+   ========================================================================== */
+
+:root {
+  /* Accents - iguais nos dois temas */
+  --color-primary: #f59e0b;
+  --color-primary-dark: #b45309;
+  --color-cyan: #06b6d4;
+  --color-emerald: #10b981;
+  --color-violet: #8b5cf6;
+  --color-azure: #3b82f6;
+
+  /* Danger / Warning / Info */
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+  --color-info: #06b6d4;
+
+  --border-focus: #f59e0b;
+  --border-glow: rgba(245, 158, 11, 0.35);
+  --text-inverse: #0a0e17;
+
+  /* Typography */
+  /* --font-inter, --font-jetbrains e --font-outfit vêm do next/font (fontes servidas pelo próprio site) */
+  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-display: var(--font-outfit), 'Outfit', var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout dimensions */
+  --header-height: 72px;
+  --sidebar-width: 380px;
+  --container-max: 1440px;
+}
+
+/* --------------------------------------------------------------------------
+   TEMA ESCURO (padrão)
+   Também é aplicado, no tema claro, às áreas que são sempre escuras: fotos
+   do carrossel, mapa SIG, viewport do simulador e o cabeçalho sobre o topo.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] .theme-dark-scope,
+[data-theme="light"] .hero-carousel,
+[data-theme="light"] .map-canvas-container,
+[data-theme="light"] .sim-viewport-wrapper,
+[data-theme="light"] .dynamometer-box,
+[data-theme="light"] .ai-assistant-toggle,
+[data-theme="light"] .ai-chat-header,
+[data-theme="light"] .api-error-notice,
+[data-theme="light"] .landing .landing-header:not(.is-scrolled):not(.nav-open) {
+  color-scheme: dark;
+
+  /* Fundos e superfícies */
+  --bg-dark: #0a0e17;
+  --bg-surface: #111726;
+  --bg-card: rgba(18, 25, 41, 0.75);
+  --bg-card-hover: rgba(26, 36, 60, 0.85);
+  --bg-glass: rgba(15, 23, 42, 0.65);
+  --bg-glass-elevated: rgba(22, 33, 56, 0.85);
+  --surface-1: #111726;
+  --surface-2: #111a2e;
+  --surface-raised: rgba(30, 41, 59, 0.7);
+  --surface-sunken: #0d121d;
+  --surface-overlay: rgba(10, 14, 23, 0.86);
+  --surface-inset: rgba(10, 14, 23, 0.45);
+  --surface-footer: #070a10;
+
+  /* Camadas translúcidas sobre o fundo */
+  --tint-1: rgba(255, 255, 255, 0.035);
+  --tint-2: rgba(255, 255, 255, 0.07);
+  --tint-3: rgba(255, 255, 255, 0.11);
+  --grid-line: rgba(255, 255, 255, 0.02);
+
+  /* Bordas */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Texto */
+  --text-strong: #ffffff;
+  --text-main: #f8fafc;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Variações claras dos acentos (texto e destaques) */
+  --color-primary-light: #fbbf24;
+  --color-primary-glow: rgba(245, 158, 11, 0.25);
+  --color-cyan-light: #22d3ee;
+  --color-cyan-glow: rgba(6, 182, 212, 0.25);
+  --color-emerald-light: #34d399;
+  --color-emerald-glow: rgba(16, 185, 129, 0.25);
+  --color-violet-light: #a78bfa;
+  --color-azure-light: #60a5fa;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow-primary: 0 0 25px rgba(245, 158, 11, 0.35);
+  --shadow-glow-cyan: 0 0 25px rgba(6, 182, 212, 0.35);
+
+  /* Qual versão do logo aparece */
+  --logo-on-dark-display: block;
+  --logo-on-light-display: none;
+}
+
+/* --------------------------------------------------------------------------
+   TEMA CLARO
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-dark: #f4f6fa;
+  --bg-surface: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-hover: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-glass-elevated: rgba(255, 255, 255, 0.95);
+  --surface-1: #ffffff;
+  --surface-2: #f1f4f9;
+  --surface-raised: #eef2f7;
+  --surface-sunken: #f7f9fc;
+  --surface-overlay: rgba(255, 255, 255, 0.9);
+  --surface-inset: rgba(15, 23, 42, 0.04);
+  --surface-footer: #eaeef4;
+
+  --tint-1: rgba(15, 23, 42, 0.035);
+  --tint-2: rgba(15, 23, 42, 0.06);
+  --tint-3: rgba(15, 23, 42, 0.09);
+  --grid-line: rgba(15, 23, 42, 0.045);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-medium: rgba(15, 23, 42, 0.18);
+  --border-strong: rgba(15, 23, 42, 0.3);
+
+  --text-strong: #0b1220;
+  --text-main: #0f172a;
+  --text-soft: #334155;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+
+  /* Tons mais escuros para manter contraste (AA) sobre fundo claro */
+  --color-primary-light: #b45309;
+  --color-primary-glow: rgba(245, 158, 11, 0.18);
+  --color-cyan-light: #0e7490;
+  --color-cyan-glow: rgba(6, 182, 212, 0.16);
+  --color-emerald-light: #047857;
+  --color-emerald-glow: rgba(16, 185, 129, 0.16);
+  --color-violet-light: #6d28d9;
+  --color-azure-light: #1d4ed8;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+  --shadow-glow-primary: 0 6px 20px rgba(245, 158, 11, 0.28);
+  --shadow-glow-cyan: 0 6px 20px rgba(6, 182, 212, 0.25);
+
+  --logo-on-dark-display: none;
+  --logo-on-light-display: block;
+}

@@ -9,9 +9,9 @@ __pycache__/
 *.pyc
 backend/staticfiles/
 
-# Node / Vite
+# Node / Next.js (o restante está em frontend/.gitignore)
 frontend/node_modules/
-frontend/dist/
+frontend/.next/
 
 # Documentos enviados pelo admin (base de conhecimento da IA)
 backend/media/

@@ -2,6 +2,11 @@
 ## Ecossistema Web: Grupo de Pesquisa, Plataforma PCED e Ambientes em RV
 **Salvador, Bahia • 2026**
 
+> **Documento histórico** (planejamento inicial, site estático no Firebase Hosting). O site
+> atual é Next.js + TypeScript com servidor Node, nas rotas `/`, `/plataforma` e `/simulador`.
+> Veja [docs/arquitetura.md](docs/arquitetura.md) e
+> [docs/adr/0005-nextjs-typescript.md](docs/adr/0005-nextjs-typescript.md).
+
 ---
 
 ## 1. Visão do Fluxo de Páginas

@@ -24,24 +24,48 @@ qualquer divulgação.
 | XSS, clickjacking, sniffing | CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP | `apps/core/security/middleware.py` |
 | Spam e manipulação de contadores | Limites de uso por visitante em todas as rotas POST públicas; interesse em demanda 1x por dia | `apps/core/security/rate_limit.py` |
 | Abuso da IA (custo) | Limites por minuto/dia, teto de gasto diário/mensal, CAPTCHA (Turnstile), cache | `apps/assistente/services/` |
-| IP falsificado no `X-Forwarded-For` | Só confia no cabeçalho escrito pelos proxies configurados (`TRUSTED_PROXY_COUNT`) | `apps/core/security/client.py` |
+| IP falsificado no `X-Forwarded-For` | Só confia no cabeçalho escrito pelos proxies configurados (`TRUSTED_PROXY_COUNT`; veja "IP do visitante atrás do Next" abaixo) | `apps/core/security/client.py` |
 | Dados pessoais (LGPD) | IP nunca é gravado (só HMAC com a chave secreta); cadastros só visíveis no admin | `apps/core/security/client.py` |
 | Entrada maliciosa | Só JSON com tamanho máximo; validação de tamanhos, listas fechadas, caracteres de controle e fórmulas de planilha | `apps/core/http.py`, `apps/cadastros/forms.py` |
 | Arquivo malicioso no upload | Extensão permitida, tamanho máximo, assinatura real do arquivo, limite de páginas/caracteres, nome aleatório no disco | `apps/core/security/uploads.py`, `apps/assistente/knowledge/text.py` |
 | Prompt injection pelos documentos | Fontes tratadas como dados no prompt e impedidas de fechar as tags `<fonte>` | `apps/assistente/services/prompts.py` |
 | Segredos no código | Chaves só em variáveis de ambiente (`.env` fora do Git); produção recusa subir sem `DJANGO_SECRET_KEY` | `config/env.py`, `settings/prod.py` |
 
-### Front-end e hospedagem
+### Front-end (Next.js) e hospedagem
 
-- Cabeçalhos de segurança no Firebase Hosting (`firebase.json`): CSP sem scripts inline,
-  HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`.
-- Dados vindos da API são escapados antes de entrar no HTML.
+| Ameaça | Proteção | Onde |
+| ------ | -------- | ---- |
+| XSS por script injetado | CSP com **nonce novo a cada requisição** e `strict-dynamic`: só rodam os scripts do próprio Next e os que eles carregarem; sem `unsafe-inline` nem `unsafe-eval` em produção | `frontend/proxy.ts`, `frontend/src/lib/security/csp.ts` |
+| XSS por dados da API ou da IA | O React escapa todo texto; `dangerouslySetInnerHTML`, a prop `style` e `innerHTML` são proibidos pelo ESLint; o markdown da IA vira elementos React; links só `http(s)` ou relativos (`safeUrl`); cores da API validadas (`safeCssColor`) | `frontend/eslint.config.mjs`, `frontend/src/lib/` |
+| Estilo injetado | `style-src` sem `unsafe-inline` em produção: nada de `style="..."`; valores dinâmicos por variáveis CSS via CSSOM | `frontend/src/hooks/useCssVars.ts` |
+| Clickjacking, sniffing, vazamento de referer | `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS (produção) | `frontend/next.config.ts` |
+| Exposição do endereço interno da API | `BACKEND_URL` só no servidor (módulo `server-only`); o navegador chama `/api` na mesma origem e o Next repassa; nenhuma variável `NEXT_PUBLIC_` | `frontend/src/lib/api/server.ts`, `frontend/next.config.ts` |
+| Dependência externa de fontes | Fontes servidas pelo próprio site (`next/font`); a CSP não libera o Google Fonts | `frontend/src/lib/fonts.ts` |
+| Relatório do screening | Montado com template que escapa todo valor (`html```), aberto em janela própria | `frontend/src/domain/screening/ReportGenerator.ts` |
+
+#### IP do visitante atrás do Next
+
+As chamadas a `/api` chegam ao Django **pelo servidor Next** (rewrites). O Next mantém o
+`X-Forwarded-For` que receber e só o cria (com o IP de quem conectou) quando o cabeçalho
+não existe; ele **não acrescenta** o próprio salto. Consequências para `TRUSTED_PROXY_COUNT`
+(o Django lê o N-ésimo endereço contando do fim):
+
+- **Next atrás de um balanceador que acrescenta o IP do visitante** (caso do App Hosting /
+  Cloud Run): conte só os proxies na frente do Next que acrescentam endereços. Confira o
+  formato do cabeçalho do provedor (há balanceadores que acrescentam também o próprio IP:
+  aí o valor é 2).
+- **Next exposto direto à internet**: use `0`. Qualquer valor maior deixaria o visitante
+  escolher o próprio "IP" e escapar dos limites de uso; com `0`, todos aparecem com o IP do
+  servidor Next (limites ficam globais, mas não burláveis).
+
+Os limites de uso (cadastro RV, interesse, assistente) e o bloqueio do admin dependem disso.
 
 ### Infraestrutura e processo
 
 - PostgreSQL do Docker só aceita conexões do próprio computador (`127.0.0.1`).
 - CI no GitHub (`.github/workflows/ci.yml`): testes, Ruff (inclui regras de segurança),
-  `check --deploy` com as configurações de produção, `pip-audit` e `npm audit`.
+  `check --deploy` com as configurações de produção, `pip-audit`; no front-end ESLint,
+  `tsc`, Vitest, build e `npm audit`; ponta a ponta com Playwright (sem violações de CSP).
 - Dependabot abre pull requests semanais com atualizações de dependências.
 
 ## Checklist antes de publicar
@@ -50,7 +74,8 @@ qualquer divulgação.
 - [ ] `ADMIN_URL` diferente de `admin/`
 - [ ] 2FA configurado para cada usuário do admin (`python manage.py configurar_2fa <usuario>`)
 - [ ] `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY` definidos
-- [ ] `TRUSTED_PROXY_COUNT` igual ao número de proxies na frente do Django
+- [ ] `TRUSTED_PROXY_COUNT` conferido com o formato real do `X-Forwarded-For` (seção "IP do visitante atrás do Next")
+- [ ] `BACKEND_URL` e `SITE_URL` definidos no `frontend/apphosting.yaml` (build e execução)
 - [ ] `python manage.py createcachetable` executado
 - [ ] `python manage.py check --deploy` sem avisos
 - [ ] Limite de gasto mensal e alertas configurados no Console da Anthropic

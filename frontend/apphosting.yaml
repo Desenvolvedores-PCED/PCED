@@ -1,0 +1,29 @@
+# Firebase App Hosting: roda o servidor Next.js (SSR) — necessário para a CSP com nonce
+# por requisição. No console do Firebase, crie o back-end do App Hosting ligado a este
+# repositório com o diretório raiz "frontend".
+#
+# Os cabeçalhos de segurança (CSP, HSTS, X-Frame-Options...) saem do próprio Next
+# (proxy.ts e next.config.ts); não há configuração de cabeçalhos aqui.
+
+runConfig:
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # Endereço do Django (API e admin). Também é lido no build: os rewrites de /api ficam
+  # gravados no build. Troque pelo endereço real da API.
+  - variable: BACKEND_URL
+    value: https://api.exemplo.br
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Endereço público do site (sitemap.xml e robots.txt)
+  - variable: SITE_URL
+    value: https://exemplo.br
+    availability:
+      - BUILD
+      - RUNTIME

@@ -1,0 +1,264 @@
+/**
+ * Contrato da API do Django (GET /api/pced-data/ e rotas de escrita), em TypeScript.
+ *
+ * Espelha `backend/apps/conteudo/presenters.py`. Mudou lá, muda aqui: o compilador aponta
+ * todos os lugares que dependem do formato. Campos que o admin pode deixar em branco são
+ * opcionais.
+ */
+
+/** Tipos de campo (valores do back-end). */
+export type FieldType = "oleo" | "gas" | "transicao" | "opc";
+
+/** Os oito temas do screening (chaves usadas em pesos, notas e parâmetros). */
+export type CriterionKey =
+  | "geologiaSelo"
+  | "viabilidadeTecnica"
+  | "superficieDutos"
+  | "meioAmbiente"
+  | "segurancaRiscos"
+  | "aspectosSociais"
+  | "economiaCapex"
+  | "regulacaoMarco";
+
+export interface ResearchMember {
+  id: string;
+  nome: string;
+  cargo: string;
+  instituicao: string;
+  bio: string;
+  area: string;
+}
+
+export interface Sponsor {
+  nome: string;
+  desc: string;
+  tag: string;
+}
+
+export interface AcademicPaper {
+  titulo: string;
+  tipo: string;
+  autor: string;
+  ano: number;
+  instituicao: string;
+  resumo: string;
+  link: string;
+}
+
+export interface AnpData {
+  producaoOleoBblDia?: number;
+  producaoGasMilM3Dia?: number;
+  pocosAtivos?: number;
+  pocosInjetores?: number;
+  bswMedio?: number;
+  grauApi?: number;
+  rgoMedio?: number;
+  profundidadeMediaM?: number;
+  volumeAcumuladoMmbo?: number;
+  historicoProducao12m?: number[];
+}
+
+export interface Logistics {
+  escoamento?: string;
+  instalacoes?: string;
+  equipeLocal?: string;
+  pesquisaInstituicoes?: string[];
+}
+
+export interface FieldMedia {
+  entrevistaExpert?: {
+    entrevistado: string;
+    cargo: string;
+    tema: string;
+    duracao: string;
+    trechoTranscricao: string;
+    audioUrl?: string;
+  };
+  depoimentoTrabalhador?: { autor: string; tempoAtuacao: string; depoimento: string };
+  noticias?: { fonte: string; manchete: string; data: string; link: string }[];
+}
+
+/** Propriedades do reservatório usadas no screening (valores e a fonte deles). */
+export interface Reservoir {
+  porosidadePct?: number;
+  permeabilidadeMd?: number;
+  espessuraReservatorioM?: number;
+  espessuraSeloM?: number;
+  viscosidadeCp?: number;
+  fonte?: string;
+}
+
+export interface Field {
+  id: string;
+  nome: string;
+  tipo: FieldType;
+  metodoElevacao: string;
+  metodoNome: string;
+  operador: string;
+  municipio: string;
+  status: string;
+  formacoes: string;
+  mapX: number;
+  mapY: number;
+  anpData: AnpData;
+  logistica: Logistics;
+  academicPapers: AcademicPaper[];
+  midia: FieldMedia;
+  rvDisponivel: boolean;
+  rvTipo: string;
+  reservatorio?: Reservoir;
+}
+
+export interface ThematicModule {
+  id: string;
+  titulo: string;
+  icone: string;
+  resumo: string;
+  topicos: string[];
+}
+
+/** Faixa numérica de uma regra Go/No-Go. */
+export interface Range {
+  min?: number;
+  max?: number;
+}
+
+/** Critério de uma regra: faixa numérica ou lista de categorias aceitas. */
+export type Criterion = Range | string[];
+
+export interface GoNoGoRule {
+  parametro: string;
+  aprova: Criterion;
+  incerto?: Criterion;
+  fonte?: string;
+  nota?: string;
+}
+
+export type MaturityLevel = "madura" | "comprovada" | "piloto" | "pesquisa";
+
+export interface Maturity {
+  nivel?: MaturityLevel;
+  descricao?: string;
+  fonte?: string;
+}
+
+export interface ScreeningTechnology {
+  id: string;
+  nome: string;
+  descricao: string;
+  tag: string;
+  potencialBacia: string;
+  cor: string;
+  criteriosBase: Partial<Record<CriterionKey, number>>;
+  dataGaps: string[];
+  maturidade?: Maturity;
+  regras?: GoNoGoRule[];
+}
+
+export interface ScreeningParameter {
+  id: string;
+  nome: string;
+  tema: CriterionKey;
+  tipo: "gng" | "desempenho";
+  unidade: string;
+  /** Caminho do valor no JSON do campo; caminhos unidos por "+" são somados. */
+  origem: string;
+  sentido: "" | "maior" | "menor";
+  descricao: string;
+}
+
+export interface ScreeningReference {
+  id: string;
+  citacao: string;
+  url: string;
+}
+
+export interface RegulatoryMilestone {
+  fase: string;
+  titulo: string;
+  prazoMedio: string;
+  orgao: string;
+  descricao: string;
+  entregaveis: string[];
+}
+
+export interface CollaborationDemand {
+  id: string;
+  titulo: string;
+  autor: string;
+  categoria: string;
+  status: string;
+  descricao: string;
+  interessados: number;
+  respostas: { de: string; proposta: string }[];
+}
+
+export interface LegalInstrument {
+  titulo: string;
+  versao: string;
+  artigos: { num: string; texto: string }[];
+}
+
+/** Resposta de GET /api/pced-data/: todo o conteúdo do site. */
+export interface PcedData {
+  researchTeam: ResearchMember[];
+  sponsors: Sponsor[];
+  fields: Field[];
+  thematicModules: ThematicModule[];
+  screeningTechnologies: ScreeningTechnology[];
+  screeningParameters?: ScreeningParameter[];
+  screeningReferences?: ScreeningReference[];
+  regulatoryMilestones: RegulatoryMilestone[];
+  collaborationDemands: CollaborationDemand[];
+  legalInstrument: LegalInstrument | null;
+}
+
+/** Perfis aceitos no cadastro de acesso RV (valores do back-end). */
+export type RvProfile =
+  "Estudante/Docente" | "Operador Independente" | "Pesquisador P&D" | "Fornecedor" | "Regulador";
+
+export interface RvAccessPayload {
+  nome: string;
+  email: string;
+  instituicao: string;
+  perfil?: RvProfile | "";
+  origem?: "pced" | "rv" | "index" | "";
+}
+
+export interface RvAccessResponse {
+  id: number;
+  nome: string;
+  perfil: RvProfile;
+}
+
+export interface DemandInterestResponse {
+  id: string;
+  interessados: number;
+}
+
+export interface AssistantConfig {
+  iaAtiva: boolean;
+  turnstileSiteKey: string;
+}
+
+/** Fonte citada pelo assistente. */
+export interface AssistantSource {
+  n: number;
+  titulo: string;
+  tipo: string;
+  url: string;
+  trecho: string;
+}
+
+/** Eventos do streaming do assistente (Server-Sent Events). */
+export type AssistantEvent =
+  | { type: "sources"; sources: AssistantSource[] }
+  | { type: "delta"; text: string }
+  | { type: "done"; cached?: boolean; stop_reason?: string }
+  | { type: "degraded" | "refusal" | "error"; message: string };
+
+/** Uma mensagem do histórico enviado ao assistente. */
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}

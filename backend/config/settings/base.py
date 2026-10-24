@@ -220,14 +220,15 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Integração com o front-end
 # ---------------------------------------------------------------------------
 
-# CORS: só necessário quando o site é servido em outra origem (em desenvolvimento o
-# Vite faz proxy de /api, então a origem é a mesma). Nunca use "liberar tudo".
-CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
+# CORS: só necessário quando o navegador chama a API em outra origem. O site Next.js
+# repassa /api ao Django (rewrites), então o navegador fala só com a origem do site e o
+# CORS normalmente fica vazio. Nunca use "liberar tudo".
+CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 CORS_URLS_REGEX = r"^/api/.*$"
 CORS_ALLOW_CREDENTIALS = False
 
 # Endereço do site; a raiz do Django redireciona para ele
-FRONTEND_URL = env_str("FRONTEND_URL", "http://localhost:5173")
+FRONTEND_URL = env_str("FRONTEND_URL", "http://localhost:3000")
 
 # ---------------------------------------------------------------------------
 # Assistente de IA (RAG com Claude)

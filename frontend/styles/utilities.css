@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Classes que substituem os estilos inline do site anterior.
+   A CSP do site bloqueia o atributo style="..."; tudo que era inline virou classe aqui
+   (e valores dinâmicos viram variáveis CSS aplicadas pelo CSSOM — ver useCssVars).
+   ========================================================================== */
+
+/* O atributo hidden sempre esconde, mesmo em elementos cuja classe define display */
+[hidden] {
+  display: none !important;
+}
+
+/* Rodapé */
+.footer-text {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.footer-text-spaced {
+  margin-bottom: 12px;
+}
+
+.footer-top-link {
+  color: var(--color-primary-light);
+  text-decoration: none;
+}
+
+/* Entrada escalonada das grades (.reveal): cada item espera um pouco mais que o anterior */
+.stagger-1 { transition-delay: 70ms; }
+.stagger-2 { transition-delay: 140ms; }
+.stagger-3 { transition-delay: 210ms; }
+.stagger-4 { transition-delay: 280ms; }
+.stagger-5 { transition-delay: 350ms; }
+.stagger-6 { transition-delay: 420ms; }
+
+/* Âncora #top no início da página (link "Voltar ao topo") */
+.page-top-anchor {
+  position: absolute;
+  top: 0;
+}

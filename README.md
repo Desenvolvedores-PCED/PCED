@@ -2,17 +2,17 @@
 
 Site do Grupo de Pesquisa Petro-Energia (UFBA / SENAI CIMATEC) e da Plataforma PCED.
 
-| Camada         | Tecnologia                   | Pasta       | Endereço local          |
-| -------------- | ---------------------------- | ----------- | ----------------------- |
-| Front-end      | Node.js + Vite (HTML/CSS/JS) | `frontend/` | http://localhost:5173   |
-| Back-end / API | Django                       | `backend/`  | http://127.0.0.1:8000   |
-| Banco de dados | PostgreSQL                   | —           | `127.0.0.1:5433` (Docker) |
+| Camada         | Tecnologia                       | Pasta       | Endereço local            |
+| -------------- | -------------------------------- | ----------- | ------------------------- |
+| Front-end      | Next.js + TypeScript (Node.js)   | `frontend/` | http://localhost:3000     |
+| Back-end / API | Django                           | `backend/`  | http://127.0.0.1:8000     |
+| Banco de dados | PostgreSQL                       | —           | `127.0.0.1:5433` (Docker) |
 
 O conteúdo do site (equipe, patrocinadores, campos, módulos, regulação, screening e
 termo jurídico) fica no PostgreSQL e é editado pelo **admin do Django**. Os cadastros
 de acesso RV e as manifestações de interesse também são gravados no banco.
 
-Para o site funcionar, os **três** precisam estar rodando: banco, Django e Vite.
+Para o site funcionar, os **três** precisam estar rodando: banco, Django e Next.js.
 
 ---
 
@@ -20,7 +20,7 @@ Para o site funcionar, os **três** precisam estar rodando: banco, Django e Vite
 
 | Programa | Versão | Para que serve | Como conferir |
 | -------- | ------ | -------------- | ------------- |
-| [Node.js](https://nodejs.org/) | 20 ou mais nova | front-end | `node -v` |
+| [Node.js](https://nodejs.org/) | 20.9 ou mais nova (recomendado 24) | front-end | `node -v` |
 | [Python](https://www.python.org/downloads/) | 3.12 ou mais nova | back-end | `python --version` |
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) **ou** [PostgreSQL](https://www.postgresql.org/download/) | PostgreSQL 15+ | banco de dados | `docker --version` ou `psql --version` |
 
@@ -148,9 +148,9 @@ python manage.py runserver
 
 Deixe aberto. Ele deve mostrar `Starting development server at http://127.0.0.1:8000/`.
 Esse endereço é só da API e do admin: abrindo `http://127.0.0.1:8000/` você é levado ao site
-(`FRONTEND_URL` no `.env`, por padrão http://localhost:5173).
+(`FRONTEND_URL` no `.env`, por padrão http://localhost:3000).
 
-**Terminal 2 — front-end (Vite)**
+**Terminal 2 — front-end (Next.js)**
 
 ```powershell
 cd frontend
@@ -161,10 +161,13 @@ Deixe aberto também. Agora acesse:
 
 | Página | Endereço |
 | ------ | -------- |
-| Grupo de Pesquisa | http://localhost:5173/ |
-| Plataforma PCED | http://localhost:5173/pced.html |
-| Simulador RV | http://localhost:5173/rv.html |
-| Painel de administração | http://127.0.0.1:8000/admin/ |
+| Grupo de Pesquisa | http://localhost:3000/ |
+| Plataforma PCED | http://localhost:3000/plataforma |
+| Simulador RV | http://localhost:3000/simulador |
+| Painel de administração | http://127.0.0.1:8000/admin/ (ou http://localhost:3000/admin/) |
+
+O Next repassa `/api` (e, no desenvolvimento, `/admin`) ao Django: o navegador fala só com
+o endereço do site. Os endereços antigos (`/pced.html`, `/rv.html`) redirecionam para os novos.
 
 Para parar, pressione `Ctrl + C` em cada terminal. Com Docker, `docker compose stop`
 desliga o banco sem apagar os dados.
@@ -312,8 +315,9 @@ python manage.py index_knowledge
 | `relation "portal_field" does not exist` | Tabelas não criadas | `python manage.py migrate` e depois `python manage.py seed_pced` |
 | Site abre, mas sem membros, campos ou módulos | Banco vazio | `python manage.py seed_pced` |
 | `No module named 'django'` | Ambiente virtual não ativado | `.venv\Scripts\Activate.ps1` dentro de `backend` |
-| `'vite' não é reconhecido…` | Dependências do front-end não instaladas | `npm install` dentro de `frontend` |
-| `Port 5173 is already in use` | Outro `npm run dev` aberto | Feche o outro terminal ou use o endereço que o Vite mostrar |
+| `'next' não é reconhecido…` | Dependências do front-end não instaladas | `npm install` dentro de `frontend` |
+| `Port 3000 is already in use` | Outro `npm run dev` aberto | Feche o outro terminal |
+| Site abre, mas o chat ou o cadastro dão erro de conexão | Django parado ou `BACKEND_URL` errado | Inicie o Terminal 1; confira `frontend/.env.local` (veja `frontend/.env.example`) |
 | Chat mostra "Modo de demonstração" | `ANTHROPIC_API_KEY` vazia no `.env` | Siga a seção 5.1 e reinicie o Django |
 | Chat responde só com trechos da base | Créditos esgotados, teto atingido ou API instável | Veja o motivo no admin em **Uso do assistente** |
 | `text search configuration "pt_unaccent" does not exist` | Migrações pendentes | `python manage.py migrate` e depois `python manage.py index_knowledge` |
@@ -332,8 +336,21 @@ ruff check .
 ruff format --check .
 ```
 
-`ruff` vem do `requirements-dev.txt`. Os mesmos comandos (mais `check --deploy` e
-`pip-audit`) rodam no GitHub a cada push, em `.github/workflows/ci.yml`.
+`ruff` vem do `requirements-dev.txt`.
+
+Front-end:
+
+```powershell
+cd frontend
+npm run lint
+npm run typecheck
+npm test
+npm run e2e        # ponta a ponta (Playwright); precisa do Django no ar com o seed
+```
+
+Na primeira vez, o Playwright pede o navegador: `npx playwright install chromium`.
+Os mesmos comandos (mais `check --deploy`, `pip-audit` e `npm audit`) rodam no GitHub a cada
+push, em `.github/workflows/ci.yml`.
 
 Os testes do assistente usam uma IA simulada: **não gastam créditos** nem precisam de chave.
 Os testes criam um banco temporário no mesmo PostgreSQL. Por isso o usuário precisa da
@@ -346,10 +363,14 @@ permissão `CREATEDB`: o usuário do Docker já tem, e na Opção B ela foi dada
 ```powershell
 cd frontend
 npm run build
+npm start          # confere o build localmente em http://localhost:3000 (Django no ar)
 ```
 
-Os arquivos ficam em `frontend/dist` (para conferir localmente: `npm run preview`,
-com o Django rodando). O `firebase.json` publica essa pasta no Firebase Hosting.
+O site roda num **servidor Node** (o Next renderiza as páginas e gera a CSP com um nonce novo
+a cada requisição). A publicação prevista é o **Firebase App Hosting**: crie o back-end no
+console do Firebase ligado a este repositório, com diretório raiz `frontend`; as variáveis
+ficam em `frontend/apphosting.yaml` (`BACKEND_URL` e `SITE_URL`, lidas também no build).
+Qualquer outro host de Node.js serve (Cloud Run, Render, VPS com `npm start`).
 
 O Django precisa de um servidor próprio (ex.: Cloud Run, Render, Railway ou VPS). Em
 produção ele usa `config.settings.prod` (já é o padrão do `wsgi.py`/`asgi.py`), que liga
@@ -370,13 +391,13 @@ HTTPS obrigatório, HSTS, cookies seguros e 2FA no admin. Antes de publicar:
    `createcachetable` cria a tabela usada pelos limites de uso; `check --deploy` deve
    terminar sem avisos.
 
-O `firebase.json` já envia os cabeçalhos de segurança do site (CSP, HSTS, `X-Frame-Options`…).
-Se a API ficar em outro domínio, inclua-o em `connect-src` na CSP do `firebase.json`.
-Para o site encontrar a API, escolha uma das opções:
+Os cabeçalhos de segurança do site (CSP com nonce, HSTS, `X-Frame-Options`…) saem do próprio
+Next (`frontend/proxy.ts` e `frontend/next.config.ts`). O navegador chama `/api` na mesma
+origem e o Next repassa ao Django em `BACKEND_URL`, então o CORS do Django fica vazio.
 
-- servir `/api` na mesma origem do site (rewrite do Firebase para o Cloud Run, ou reverse proxy); ou
-- definir `VITE_API_URL` antes do `npm run build` (veja `frontend/.env.example`) e
-  incluir o domínio do site em `CORS_ALLOWED_ORIGINS` no `.env` do servidor.
+**Atenção ao `TRUSTED_PROXY_COUNT`**: o Django recebe as chamadas da API pelo servidor Next.
+O Next mantém o `X-Forwarded-For` que receber (só o cria quando falta), então conte apenas os
+proxies na frente do Next que acrescentam o IP do visitante. Veja `SECURITY.md`.
 
 ---
 
@@ -400,14 +421,18 @@ backend/
   requirements.txt          dependências de produção
   requirements-dev.txt      + ferramentas (Ruff, pip-audit)
   pyproject.toml            regras do Ruff
-frontend/
-  index.html, pced.html, rv.html
-  assets/css, assets/images
-  assets/js/                módulos ES (api.js faz as chamadas ao back-end)
-  assets/js/pages/          ponto de entrada de cada página
-  vite.config.js            proxy de /api para o Django
+frontend/                   Next.js + TypeScript (detalhes em frontend/README.md)
+  app/                      rotas: /, /plataforma, /simulador, 404, erro, robots, sitemap
+  proxy.ts                  nonce + Content-Security-Policy por requisição
+  next.config.ts            repasse de /api ao Django, redirects, cabeçalhos
+  src/domain/               regras puras (screening, mapa, simulador), sem React
+  src/components/           componentes React por área
+  src/lib, src/services     cliente da API, SSE, markdown seguro, tema, cadastro
+  styles/                   CSS global
+  tests/, e2e/              Vitest e Playwright
+  apphosting.yaml           Firebase App Hosting
 docker-compose.yml          PostgreSQL de desenvolvimento (só em 127.0.0.1)
-.env.example                variáveis do Django e do banco
+.env.example                variáveis do Django e do banco (frontend/.env.example: do Next)
 .github/                    CI (testes, lint, auditoria) e Dependabot
 docs/                       arquitetura e decisões (ADRs)
 SECURITY.md                 medidas de segurança e como reportar vulnerabilidades

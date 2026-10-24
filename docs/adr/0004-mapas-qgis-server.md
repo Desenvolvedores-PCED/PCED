@@ -16,7 +16,8 @@ continuar funcionando com qualquer fonte de mapa.
   (OpenLayers consumindo WMS/WFS) entra depois como outra implementação.
 - O QGIS Server roda como serviço separado (contêiner próprio), publicado atrás de HTTPS.
   O Django continua sendo a fonte dos dados descritivos (ANP, trabalhos, entrevistas).
-- O domínio do QGIS Server entra na CSP do `firebase.json` (`img-src`/`connect-src`).
+- O domínio do QGIS Server entra na CSP do front-end (`img-src`/`connect-src` em
+  `frontend/src/lib/security/csp.ts`).
 
 ## Consequências
 

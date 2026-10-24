@@ -4,9 +4,10 @@
 
 ```
  Navegador
-    │  HTML/CSS/JS estáticos (Firebase Hosting / Vite em desenvolvimento)
-    │
-    │  /api/... (JSON e streaming SSE)
+    │  páginas, /api/... (mesma origem)
+    ▼
+ Next.js (servidor Node: SSR + CSP com nonce)   Firebase App Hosting / next dev
+    │  conteúdo no servidor (fetch com cache de 60 s) e repasse de /api (rewrites)
     ▼
  Django (monólito modular) ──────────────► API da Anthropic (Claude)
     │                                        só pelo adaptador llm/
@@ -14,7 +15,11 @@
  PostgreSQL (conteúdo, cadastros, base de conhecimento com busca textual)
 ```
 
-O front-end é estático e conversa com o back-end só pela API. O back-end é **um único
+O front-end é um app **Next.js + TypeScript** (detalhes em
+[adr/0005-nextjs-typescript.md](adr/0005-nextjs-typescript.md) e `frontend/README.md`): as
+páginas são renderizadas no servidor com o conteúdo da API já no HTML, e só as partes
+interativas (mapa, screening, chat, modais, simulador) rodam no navegador. Ele conversa com o
+back-end só pela API. O back-end é **um único
 projeto Django dividido em apps por domínio** (monólito modular): simples de rodar e de
 hospedar, mas com fronteiras claras para separar partes no futuro se for preciso.
 Os motivos estão em [adr/0001-monolito-modular.md](adr/0001-monolito-modular.md).
@@ -68,6 +73,27 @@ models.py         persistência: só dados e regras do próprio registro
 
 Decisão sobre a busca: [adr/0002-busca-postgresql-no-rag.md](adr/0002-busca-postgresql-no-rag.md).
 Decisão sobre o provedor de IA: [adr/0003-ia-por-porta-e-adaptador.md](adr/0003-ia-por-porta-e-adaptador.md).
+
+## Camadas do front-end
+
+```
+app/              rotas: só compõem as seções (componentes de servidor)
+   │
+components/       React: o que aparece na tela; interativos marcados com "use client"
+hooks/            estado de UI reutilizável (tema, scroll spy, media query, variáveis CSS)
+   │
+services/         clientes da API e estado do navegador (tema, usuário da sessão)
+domain/           regras puras em classes, sem React nem DOM (screening, filtro do mapa,
+                  telemetria do simulador): testadas isoladamente
+lib/              infraestrutura: ApiClient, SSE, markdown → árvore, CSP, env
+```
+
+| Conceito | Onde | Para quê |
+| -------- | ---- | -------- |
+| Interface de mapa (ponto de troca) | `domain/map/MapView.ts` + `components/map/SvgBasinMap.tsx` | Trocar o SVG por OpenLayers/QGIS sem mexer em filtros e gaveta |
+| Contexto em vez de eventos globais | `components/platform/PlatformContext.tsx` | Qualquer botão abre termo, cadastro ou chat (substitui o antigo `data-action`) |
+| Store externo + `useSyncExternalStore` | `services/ThemeStore.ts`, `services/SessionUserStore.ts` | Estado do navegador sem divergência entre servidor e cliente |
+| Server Components + `server-only` | `app/*/page.tsx`, `lib/api/server.ts` | Conteúdo no HTML (SEO, sem "carregando") e endereço do Django fora do navegador |
 
 ## Próximos passos previstos
 

@@ -1,9 +1,13 @@
 # Gerados ou de terceiros
-dist/
+.next/
+out/
 node_modules/
 coverage/
+playwright-report/
+test-results/
 package-lock.json
+next-env.d.ts
 
-# HTML e CSS seguem a formatação manual atual (reformatar tudo só geraria ruído no histórico)
-*.html
-assets/
+# CSS herdado do site anterior: mantém a formatação manual (reformatar tudo só geraria ruído)
+styles/
+public/

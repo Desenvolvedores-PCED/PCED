@@ -1,7 +1,7 @@
 """
 Rotas do projeto.
 
-O Django serve só a API (/api/...) e o admin; o site em si é o front-end (Vite/Firebase).
+O Django serve só a API (/api/...) e o admin; o site em si é o front-end (Next.js).
 O endereço do admin vem de ADMIN_URL: fora do endereço padrão, robôs que varrem a
 internet atrás de "/admin/" não o encontram (uma camada extra, não a única proteção).
 """

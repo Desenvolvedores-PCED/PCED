@@ -1,0 +1,67 @@
+"use client";
+
+/**
+ * Ações compartilhadas da página (substitui o antigo ActionRouter com data-action):
+ * abrir o termo jurídico, abrir o cadastro RV e fazer uma pergunta ao assistente de IA.
+ *
+ * O provedor desenha os modais e o chat uma vez só; qualquer botão da página (cabeçalho,
+ * seções, gaveta do campo, rodapé) usa usePlatform() para acioná-los.
+ */
+
+import { type ReactNode, createContext, use, useMemo, useRef, useState } from "react";
+
+import { type AssistantChatHandle, AssistantChat } from "@/components/assistant/AssistantChat";
+import { AuthModal } from "@/components/modals/AuthModal";
+import { LegalModal } from "@/components/modals/LegalModal";
+import type { LegalInstrument, RvAccessPayload } from "@/types/api";
+
+export interface PlatformActions {
+  openLegal(): void;
+  openAuth(): void;
+  /** Abre o chat e envia a pergunta (sem efeito se a página não tem assistente). */
+  askAssistant(question: string): void;
+}
+
+const PlatformContext = createContext<PlatformActions | null>(null);
+
+export function usePlatform(): PlatformActions {
+  const actions = use(PlatformContext);
+  if (!actions) throw new Error("usePlatform() precisa estar dentro de <PlatformProvider>.");
+  return actions;
+}
+
+interface PlatformProviderProps {
+  /** Origem gravada nos cadastros RV ("pced" na plataforma, "rv" no simulador). */
+  origin: NonNullable<RvAccessPayload["origem"]>;
+  /** Termo jurídico (undefined = página sem o modal do termo; null = API fora do ar). */
+  legal?: LegalInstrument | null;
+  /** Se a página tem o assistente de IA. */
+  assistant?: boolean;
+  children: ReactNode;
+}
+
+type Dialog = "legal" | "auth" | null;
+
+export function PlatformProvider({ origin, legal, assistant = false, children }: PlatformProviderProps) {
+  const [dialog, setDialog] = useState<Dialog>(null);
+  const chat = useRef<AssistantChatHandle>(null);
+
+  const actions = useMemo<PlatformActions>(
+    () => ({
+      openLegal: () => setDialog("legal"),
+      openAuth: () => setDialog("auth"),
+      askAssistant: (question) => chat.current?.ask(question),
+    }),
+    [],
+  );
+  const close = () => setDialog(null);
+
+  return (
+    <PlatformContext value={actions}>
+      {children}
+      {legal !== undefined && <LegalModal open={dialog === "legal"} onClose={close} instrument={legal} />}
+      <AuthModal open={dialog === "auth"} onClose={close} origin={origin} />
+      {assistant && <AssistantChat ref={chat} />}
+    </PlatformContext>
+  );
+}

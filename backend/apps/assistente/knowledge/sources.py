@@ -56,7 +56,7 @@ class ChunkSource(ABC):
 class FieldSource(ChunkSource):
     """Campos de petróleo: visão geral, dados da ANP, logística, mídia e trabalhos acadêmicos."""
 
-    URL = "pced.html#mapa-bacia"
+    URL = "/plataforma#mapa-bacia"
 
     # Chave no JSON da ANP -> (rótulo, unidade)
     ANP_LABELS = {
@@ -181,7 +181,7 @@ class ModuleSource(ChunkSource):
                 source_type="modulo",
                 source_key=f"module:{module.slug}",
                 title=f"Módulo de formação: {module.titulo}",
-                url="pced.html#modulos",
+                url="/plataforma#modulos",
                 content=join_lines(
                     module.resumo, "Tópicos: " + "; ".join(module.topicos) if module.topicos else ""
                 ),
@@ -197,7 +197,7 @@ class RegulationSource(ChunkSource):
                 source_type="regulacao",
                 source_key=f"milestone:{milestone.pk}",
                 title=f"Regulação ANP — {milestone.fase}: {milestone.titulo}",
-                url="pced.html#regulacao",
+                url="/plataforma#regulacao",
                 content=join_lines(
                     milestone.descricao,
                     f"Órgão responsável: {milestone.orgao}. Prazo médio: {milestone.prazo_medio}.",
@@ -216,7 +216,7 @@ class ScreeningSource(ChunkSource):
                 source_type="screening",
                 source_key=f"technology:{tech.slug}",
                 title=f"Novos usos do subsolo — {tech.nome}",
-                url="pced.html#screening",
+                url="/plataforma#screening",
                 content=join_lines(
                     tech.descricao,
                     f"Categoria: {tech.tag}. Potencial na Bacia do Recôncavo: {tech.potencial_bacia}.",
@@ -282,7 +282,7 @@ class TeamSource(ChunkSource):
                 source_type="equipe",
                 source_key=f"member:{member.slug}",
                 title=f"Equipe — {member.nome}",
-                url="index.html#equipe",
+                url="/#equipe",
                 content=join_lines(
                     f"{member.nome}, {member.cargo}. {member.instituicao}.",
                     f"Área: {member.area}.",
@@ -301,7 +301,7 @@ class SponsorSource(ChunkSource):
                 source_type="parceiros",
                 source_key="sponsors",
                 title="Patrocinadores e instituições parceiras",
-                url="index.html#parceiros",
+                url="/#parceiros",
                 content="\n".join(f"{s.nome}: {s.descricao} ({s.tag})." for s in sponsors),
             )
 
@@ -318,7 +318,7 @@ class LegalSource(ChunkSource):
                 source_type="termo",
                 source_key=f"legal:{article.pk}",
                 title=f"Termo jurídico — {article.num}",
-                url="pced.html",
+                url="/plataforma",
                 content=article.texto,
             )
 
