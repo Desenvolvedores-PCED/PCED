@@ -27,12 +27,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { loadSiteContent } from "@/lib/api/server";
 
 const NAV: NavLink[] = [
+  { href: "#parceiros", label: "Parceiros" },
   { href: "#sobre", label: "Sobre" },
-  { href: "#pesquisa", label: "Pesquisa" },
+  { href: "#pesquisa", label: "Tecnologias do Subsolo" },
   { href: "#plataforma", label: "Plataforma" },
   { href: "#equipe", label: "Equipe" },
   { href: "#publicacoes", label: "Publicações" },
-  { href: "#parceiros", label: "Parceiros" },
 ];
 
 export default async function LandingPage() {
