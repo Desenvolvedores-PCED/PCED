@@ -22,12 +22,15 @@ export class StatsCounter extends Component {
    * @returns {{ fields: number, modules: number, papers: number, partners: number }}
    */
   static compute(data) {
+    const demoFields = (data.fields || []).filter(
+      (f) => f.id === "quiambina" || f.id === "mamoeiro",
+    );
     return {
-      fields: data.fields.length,
-      modules: data.thematicModules.length,
-      papers: data.fields.reduce((sum, f) => sum + (f.academicPapers || []).length, 0),
-      users: data.usersCount || 142,
-      partners: data.sponsors.length,
+      fields: demoFields.length, // 2 campos reais ativos
+      modules: 0,
+      papers: 0,
+      users: data.usersCount || 0,
+      partners: (data.sponsors || []).length, // parceiros reais confirmados
     };
   }
 

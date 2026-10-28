@@ -107,7 +107,7 @@ export class PublicationsList extends RevealGrid {
               <article class="publication-card">
                 <div class="publication-top">
                   <span class="badge badge-gas">${paper.tipo}</span>
-                  <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: var(--color-primary-light); border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem;">Acervo em consolidação</span>
+                  <span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.72rem;">Teste</span>
                   <span class="publication-year">${paper.ano}</span>
                 </div>
                 <h3>${paper.titulo}</h3>

@@ -21,8 +21,8 @@
       "nome": "Márcio Renê Brandão Soussa",
       "cargo": "Docente / Co-orientador",
       "instituicao": "SENAI CIMATEC",
-      "bio": "Docente do SENAI CIMATEC e co-orientador do projeto, com ênfase em processos térmicos, termodinâmica e rotas sustentáveis para o setor de energia.",
-      "area": "Co-orientação & Engenharia"
+      "bio": "Docente do SENAI CIMATEC e co-orientador do projeto, com atuação em projetos de inovação, tecnologias de subsolo e transição energética.",
+      "area": "Co-orientação & Pesquisa"
     },
     {
       "id": "alu-4",
@@ -37,7 +37,7 @@
       "nome": "Samara Souza Pinto",
       "cargo": "Aluna Bolsista",
       "instituicao": "SENAI CIMATEC",
-      "bio": "Aluna bolsista do SENAI CIMATEC atuando no levantamento de dados, estruturação da plataforma e pesquisa aplicada.",
+      "bio": "Aluna bolsista do SENAI CIMATEC atuando na pesquisa e desenvolvimento das ferramentas do Campo Escola Digital.",
       "area": "Pesquisa Discente"
     }
   ],
@@ -67,14 +67,9 @@
       "logo": "assets/images/partners/etep.jpg"
     },
     {
-      "nome": "ANP",
-      "desc": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis",
-      "tag": "Regulador"
-    },
-    {
-      "nome": "FAPESB",
-      "desc": "Fundação de Amparo à Pesquisa do Estado da Bahia",
-      "tag": "Fomento"
+      "nome": "PRH-ANP",
+      "desc": "Programa de Recursos Humanos da ANP — Formação e Capacitação",
+      "tag": "Fomento & Capacitação"
     }
   ],
   "fields": [
