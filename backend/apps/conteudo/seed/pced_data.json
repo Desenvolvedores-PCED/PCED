@@ -1,59 +1,70 @@
 {
   "researchTeam": [
     {
-      "id": "coord-1",
-      "nome": "Prof. Dr. Ricardo Albuquerque",
-      "cargo": "Coordenador Geral do PCED",
-      "instituicao": "UFBA / Doutor em Engenharia de Reservatórios",
-      "bio": "Mais de 25 anos de experiência em campos maduros terrestres da Bacia do Recôncavo, elevação artificial e modelos digitais.",
-      "area": "Engenharia de Petróleo & Gestão do Ativo"
+      "id": "doc-2",
+      "nome": "George Augusto Batista Camara",
+      "cargo": "Docente / Orientador",
+      "instituicao": "SENAI CIMATEC",
+      "bio": "Docente do SENAI CIMATEC e orientador do projeto Campo Escola Digital, atuando na coordenação científica, engenharia aplicada e modelagem.",
+      "area": "Orientação & Pesquisa"
     },
     {
-      "id": "geo-2",
-      "nome": "Dra. Mariana Sampaio",
-      "cargo": "Líder de Geologia & Novos Usos",
-      "instituicao": "UFBA / Pós-Doutorado em Armazenamento Geológico de Carbono",
-      "bio": "Especialista nas formações Sergi, Candeias e Água Grande, atuando no screening de CCUS e estocagem subterrânea de H2.",
-      "area": "Geociências & Transição Energética"
+      "id": "doc-1",
+      "nome": "Ana Lydia Durval",
+      "cargo": "Docente / Co-orientadora",
+      "instituicao": "SENAI CIMATEC",
+      "bio": "Docente do SENAI CIMATEC e co-orientadora do projeto, com atuação em projetos de inovação, tecnologias de subsolo e transição energética.",
+      "area": "Co-orientação & Pesquisa"
     },
     {
-      "id": "reg-3",
-      "nome": "Me. Gustavo Mendes",
-      "cargo": "Pesquisador em Regulação & Governança",
-      "instituicao": "Especialista em Direito da Energia & ANP",
-      "bio": "Pesquisa os ritos de cessão de direitos, Oferta Permanente (OPC), cumprimento de conteúdo local e Planos de Desenvolvimento (PD).",
-      "area": "Regulação ANP & ESG"
+      "id": "doc-3",
+      "nome": "Márcio Renê Brandão Soussa",
+      "cargo": "Docente / Co-orientador",
+      "instituicao": "SENAI CIMATEC",
+      "bio": "Docente do SENAI CIMATEC e co-orientador do projeto, com ênfase em processos térmicos, termodinâmica e rotas sustentáveis para o setor de energia.",
+      "area": "Co-orientação & Engenharia"
     },
     {
-      "id": "ops-4",
-      "nome": "Eng. Rafael Bahia",
-      "cargo": "Especialista em Operações e Elevação Artificial",
-      "instituicao": "SENAI CIMATEC / Engenheiro de Produção",
-      "bio": "Especialista em Bombeio Mecânico (BM), BCP e compressores para campos terrestres de gás e óleo pesado.",
-      "area": "Elevação Mecânica & Confiabilidade"
+      "id": "alu-4",
+      "nome": "Israel Gabriel Gonçalves Almeida dos Santos",
+      "cargo": "Aluno Bolsista",
+      "instituicao": "SENAI CIMATEC",
+      "bio": "Aluno bolsista do SENAI CIMATEC atuando na pesquisa e desenvolvimento das ferramentas do Campo Escola Digital.",
+      "area": "Pesquisa Discente"
     },
     {
-      "id": "ia-5",
-      "nome": "Beatriz Lemos, M.Sc.",
-      "cargo": "Desenvolvedora de Gêmeos Digitais & IA",
-      "instituicao": "Pesquisadora em Simulação Computacional & Unity",
-      "bio": "Responsável pela modelagem do Ambiente Base em WebGL, telemetria em tempo real e algoritmos de diagnóstico de poço.",
-      "area": "Digital Twins & RV Imersivo"
-    },
-    {
-      "id": "bols-6",
-      "nome": "Lucas Fontes & Equipe Discente",
-      "cargo": "Pesquisadores Bolsistas",
-      "instituicao": "Graduação e Pós-Graduação em Engenharia de Petróleo e Geologia UFBA",
-      "bio": "Curadoria do acervo científico, compilação de dados do BI ANP e suporte aos módulos de capacitação.",
-      "area": "Acervo Aberto & Telemetria"
+      "id": "alu-5",
+      "nome": "Samara Souza Pinto",
+      "cargo": "Aluna Bolsista",
+      "instituicao": "SENAI CIMATEC",
+      "bio": "Aluna bolsista do SENAI CIMATEC atuando no levantamento de dados, estruturação da plataforma e pesquisa aplicada.",
+      "area": "Pesquisa Discente"
     }
   ],
   "sponsors": [
     {
-      "nome": "UFBA",
-      "desc": "Universidade Federal da Bahia - Centro Proponente",
-      "tag": "Academia"
+      "nome": "SENAI CIMATEC",
+      "desc": "Centro Integrado de Manufatura e Tecnologia — Iniciativa e Realização",
+      "tag": "Iniciativa",
+      "logo": "assets/images/partners/senai_cimatec.svg"
+    },
+    {
+      "nome": "UFRB",
+      "desc": "Universidade Federal do Recôncavo da Bahia — Cooperação Acadêmica",
+      "tag": "Academia",
+      "logo": "assets/images/partners/ufrb.png"
+    },
+    {
+      "nome": "Austral Energy Consulting",
+      "desc": "Consultoria em Energia & Soluções Especializadas",
+      "tag": "Consultoria",
+      "logo": "assets/images/partners/austral.jpg"
+    },
+    {
+      "nome": "ETEP Oilfield Equipment",
+      "desc": "Equipamentos e Serviços para Operações Onshore",
+      "tag": "Indústria",
+      "logo": "assets/images/partners/etep.jpg"
     },
     {
       "nome": "ANP",
@@ -61,24 +72,9 @@
       "tag": "Regulador"
     },
     {
-      "nome": "SENAI CIMATEC",
-      "desc": "Centro Integrado de Manufatura e Tecnologia",
-      "tag": "P&D e Inovação"
-    },
-    {
       "nome": "FAPESB",
       "desc": "Fundação de Amparo à Pesquisa do Estado da Bahia",
       "tag": "Fomento"
-    },
-    {
-      "nome": "Operadores Independentes",
-      "desc": "Rede de Produtores Terrestres da Bahia",
-      "tag": "Indústria"
-    },
-    {
-      "nome": "Rede Novos Usos",
-      "desc": "Consórcio Nacional para Usos do Subsolo e Transição",
-      "tag": "Cooperação"
     }
   ],
   "fields": [

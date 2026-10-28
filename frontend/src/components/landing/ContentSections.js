@@ -107,6 +107,7 @@ export class PublicationsList extends RevealGrid {
               <article class="publication-card">
                 <div class="publication-top">
                   <span class="badge badge-gas">${paper.tipo}</span>
+                  <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: var(--color-primary-light); border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.72rem;">Acervo em consolidação</span>
                   <span class="publication-year">${paper.ano}</span>
                 </div>
                 <h3>${paper.titulo}</h3>
@@ -125,16 +126,30 @@ export class PartnersMarquee extends Component {
   /** @param {{ sponsors: any[] }} data */
   render(data) {
     if (!this.root) return;
+    const logoMap = {
+      "SENAI CIMATEC": "assets/images/partners/senai_cimatec.svg",
+      "UFRB": "assets/images/partners/ufrb.png",
+      "Austral Energy Consulting": "assets/images/partners/austral.jpg",
+      "ETEP Oilfield Equipment": "assets/images/partners/etep.jpg",
+    };
+
     // A duplicata leva aria-hidden: leitores de tela leem cada parceiro uma vez só
-    const chip = (sponsor, hidden) => html`
-      <li class="partner-chip" ${hidden && raw('aria-hidden="true"')}>
-        <span class="partner-mark" aria-hidden="true">${initials(sponsor.nome)}</span>
-        <div>
-          <div class="partner-name">${sponsor.nome}</div>
-          <div class="partner-desc">${sponsor.desc}</div>
-        </div>
-      </li>
-    `;
+    const chip = (sponsor, hidden) => {
+      const logoUrl = sponsor.logo || logoMap[sponsor.nome];
+      return html`
+        <li class="partner-chip" ${hidden && raw('aria-hidden="true"')}>
+          <span class="partner-mark ${logoUrl ? "has-logo" : ""}" aria-hidden="true">
+            ${logoUrl
+              ? raw(`<img class="partner-logo-img" src="${logoUrl}" alt="${sponsor.nome}" loading="lazy">`)
+              : initials(sponsor.nome)}
+          </span>
+          <div>
+            <div class="partner-name">${sponsor.nome}</div>
+            <div class="partner-desc">${sponsor.desc}</div>
+          </div>
+        </li>
+      `;
+    };
     setHtml(
       this.root,
       html`${data.sponsors.map((s) => chip(s, false))}${data.sponsors.map((s) => chip(s, true))}`,

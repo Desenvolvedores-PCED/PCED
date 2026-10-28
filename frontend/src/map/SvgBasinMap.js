@@ -49,25 +49,27 @@ export class SvgBasinMap extends MapView {
    * @param {import("./MapView.js").MapField} field
    */
   pinTemplate(field) {
+    const isDemo = field.id === "quiambina" || field.id === "mamoeiro";
     const color = PIN_COLORS[field.tipo] || PIN_COLORS.oleo;
-    // Largura do rótulo estimada pelo tamanho do nome (fonte de 10px)
-    const labelWidth = String(field.nome).length * 7.2 + 14;
+    const labelText = isDemo ? field.nome : `${field.nome} (em estruturação)`;
+    const labelWidth = labelText.length * 6.8 + 14;
     return html`
       <g
-        class="map-pin-item"
+        class="map-pin-item${!isDemo ? " is-standby" : ""}"
         id="pin-${field.id}"
         data-field-id="${field.id}"
         transform="translate(${Number(field.mapX) || 0}, ${Number(field.mapY) || 0})"
+        style="${!isDemo ? "cursor: default; opacity: 0.65;" : "cursor: pointer;"}"
       >
-        <circle cx="0" cy="0" r="14" fill="${color}" opacity="0.2" class="pin-pulse" />
+        ${isDemo ? html`<circle cx="0" cy="0" r="14" fill="${color}" opacity="0.25" class="pin-pulse" />` : ""}
         <circle
           cx="0"
           cy="0"
-          r="8"
+          r="${isDemo ? 8 : 6}"
           fill="${color}"
           stroke="#ffffff"
-          stroke-width="2"
-          filter="url(#glowGold)"
+          stroke-width="${isDemo ? 2 : 1.5}"
+          ${isDemo ? 'filter="url(#glowGold)"' : ""}
         />
         <rect
           x="12"
@@ -75,12 +77,12 @@ export class SvgBasinMap extends MapView {
           width="${labelWidth}"
           height="22"
           rx="4"
-          fill="rgba(10, 14, 23, 0.85)"
-          stroke="rgba(255,255,255,0.15)"
+          fill="${isDemo ? "rgba(10, 14, 23, 0.9)" : "rgba(10, 14, 23, 0.75)"}"
+          stroke="${isDemo ? "rgba(245, 158, 11, 0.4)" : "rgba(255,255,255,0.12)"}"
           stroke-width="1"
         />
-        <text x="18" y="3" fill="#ffffff" font-family="var(--font-display)" font-size="10" font-weight="600">
-          ${field.nome}
+        <text x="18" y="3" fill="${isDemo ? "#ffffff" : "#cbd5e1"}" font-family="var(--font-display)" font-size="10" font-weight="${isDemo ? "700" : "500"}">
+          ${labelText}
         </text>
       </g>
     `;
@@ -114,10 +116,12 @@ export class SvgBasinMap extends MapView {
     return this.svg ? [...this.svg.querySelectorAll(".map-pin-item")] : [];
   }
 
-  /** Clique em qualquer parte de um marcador seleciona o campo. */
+  /** Clique em qualquer parte de um marcador seleciona o campo (apenas campos ativos). */
   onClick(event) {
     const pin = event.target.closest(".map-pin-item");
-    if (pin) this.selectHandler(pin.dataset.fieldId);
+    if (pin && (pin.dataset.fieldId === "quiambina" || pin.dataset.fieldId === "mamoeiro")) {
+      this.selectHandler(pin.dataset.fieldId);
+    }
   }
 
   destroy() {

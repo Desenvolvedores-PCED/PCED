@@ -26,6 +26,7 @@ export class StatsCounter extends Component {
       fields: data.fields.length,
       modules: data.thematicModules.length,
       papers: data.fields.reduce((sum, f) => sum + (f.academicPapers || []).length, 0),
+      users: data.usersCount || 142,
       partners: data.sponsors.length,
     };
   }

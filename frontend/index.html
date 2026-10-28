@@ -54,12 +54,12 @@
 
       <div id="headerCollapse" class="header-collapse">
         <nav class="primary-nav" aria-label="Seções da página">
+          <a href="#parceiros" class="primary-nav-link">Parceiros</a>
           <a href="#sobre" class="primary-nav-link">Sobre</a>
-          <a href="#pesquisa" class="primary-nav-link">Pesquisa</a>
+          <a href="#pesquisa" class="primary-nav-link">Tecnologias do Subsolo</a>
           <a href="#plataforma" class="primary-nav-link">Plataforma</a>
           <a href="#equipe" class="primary-nav-link">Equipe</a>
           <a href="#publicacoes" class="primary-nav-link">Publicações</a>
-          <a href="#parceiros" class="primary-nav-link">Parceiros</a>
         </nav>
 
         <div class="header-actions">
@@ -129,11 +129,11 @@
         </article>
 
         <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 5">
-          <img class="carousel-media" src="assets/images/team_research.jpg" alt="" decoding="async">
+          <img class="carousel-media" src="assets/images/team_research.jpg" alt="Laboratório de Pesquisa e Gêmeos Digitais Onshore no SENAI CIMATEC" decoding="async">
           <div class="carousel-content container">
-            <span class="carousel-eyebrow">UFBA • SENAI CIMATEC</span>
-            <h2 class="carousel-title">Ciência aberta feita por gente da Bahia</h2>
-            <p class="carousel-text">Docentes, pesquisadores e estudantes trabalhando juntos com operadores, reguladores e agências de fomento.</p>
+            <span class="carousel-eyebrow">SENAI CIMATEC • Inovação e Pesquisa Onshore</span>
+            <h2 class="carousel-title">Tecnologia e ciência aplicada na Bahia</h2>
+            <p class="carousel-text">Uma iniciativa do SENAI CIMATEC que une docentes, pesquisadores e estudantes a operadoras de campos terrestres e reguladores.</p>
             <div class="carousel-actions">
               <a href="#equipe" class="btn btn-primary btn-lg">Conhecer a equipe</a>
             </div>
@@ -178,9 +178,28 @@
           <span class="stat-label">trabalhos no acervo</span>
         </div>
         <div class="stat-item reveal">
-          <span class="stat-number" data-stat="partners">—</span>
-          <span class="stat-label">instituições parceiras</span>
+          <span class="stat-number" data-stat="users">—</span>
+          <span class="stat-label">usuários cadastrados</span>
         </div>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-stat="partners">—</span>
+          <span class="stat-label">parceiros &amp; fomento</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PARCEIROS: FAIXA EM LOOPING (via API)
+         ====================================================================== -->
+    <section id="parceiros" class="landing-section landing-section-alt partners-section">
+      <div class="container">
+        <header class="landing-section-header reveal">
+          <span class="section-tag tag-emerald">Cooperação &amp; fomento</span>
+          <h2 class="landing-title">Parceiros que tornam isso possível</h2>
+        </header>
+      </div>
+      <div class="marquee" aria-label="Instituições parceiras">
+        <ul id="sponsorsRow" class="marquee-track"></ul>
       </div>
     </section>
 
@@ -193,9 +212,10 @@
           <span class="section-tag tag-amber">Quem somos</span>
           <h2 class="landing-title">Um campo-escola sem cercas, aberto a quem quer aprender</h2>
           <p class="landing-lead">
-            O Campo Escola Digital reúne a <strong>Universidade Federal da Bahia (UFBA)</strong> e o
-            <strong>SENAI CIMATEC</strong> para transformar dados, modelos e experiência de campo em
-            conhecimento acessível sobre os campos terrestres da Bacia do Recôncavo.
+            O Campo Escola Digital é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne
+            instituições de ensino, centros de pesquisa e operadoras da indústria para transformar
+            dados reais, modelos computacionais e experiência de campo em conhecimento acessível sobre os campos
+            maduros terrestres (onshore) da Bacia do Recôncavo, impulsionando a inovação e a formação técnica de excelência.
           </p>
           <ul class="value-list">
             <li>
@@ -204,51 +224,56 @@
             </li>
             <li>
               <span class="value-icon" aria-hidden="true">🔬</span>
-              <div><strong>Pesquisa aplicada</strong><p>Projetos de P&amp;D voltados aos desafios reais dos operadores.</p></div>
+              <div><strong>Pesquisa aplicada</strong><p>Projetos de P&amp;D voltados aos desafios reais dos operadores terrestres.</p></div>
             </li>
             <li>
               <span class="value-icon" aria-hidden="true">🌱</span>
-              <div><strong>Transição energética</strong><p>Novos usos do subsolo: CCUS, hidrogênio e armazenamento de gás.</p></div>
+              <div><strong>Transição energética</strong><p>Novos usos do subsolo: CCUS, hidrogênio, armazenamento de gás e CAES.</p></div>
             </li>
           </ul>
         </div>
         <figure class="about-media reveal">
-          <img src="assets/images/team_research.jpg" alt="Equipe de pesquisa analisando modelos geológicos em painéis no laboratório" loading="lazy" decoding="async">
+          <img src="assets/images/team_research.jpg" alt="Equipe de pesquisa do SENAI CIMATEC analisando modelos geológicos e operacionais onshore em laboratório de ponta" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
 
     <!-- ======================================================================
-         LINHAS DE PESQUISA
+         INFORMAÇÕES SOBRE TECNOLOGIAS DO SUBSOLO
          ====================================================================== -->
     <section id="pesquisa" class="landing-section landing-section-alt">
       <div class="container">
         <header class="landing-section-header reveal">
-          <span class="section-tag tag-cyan">Linhas de pesquisa</span>
-          <h2 class="landing-title">Do poço à transição energética</h2>
-          <p class="landing-lead">Quatro frentes que atendem desde os desafios imediatos dos operadores independentes até a estratégia de longo prazo da Bahia.</p>
+          <span class="section-tag tag-cyan">Tecnologias do subsolo</span>
+          <h2 class="landing-title">Informações sobre tecnologias do subsolo</h2>
+          <p class="landing-lead">O aproveitamento do subsolo terrestre da Bacia do Recôncavo impulsiona novos vetores sustentáveis e a transição energética.</p>
         </header>
 
         <div class="research-grid">
           <article class="research-card reveal">
-            <span class="research-icon" aria-hidden="true">⚙️</span>
-            <h3>Elevação artificial &amp; otimização</h3>
-            <p>Diagnóstico de falhas em bombeio mecânico, BCP e gas lift, com análise computacional de cartas dinamométricas.</p>
-          </article>
-          <article class="research-card reveal">
-            <span class="research-icon" aria-hidden="true">🌍</span>
-            <h3>Armazenamento geológico de CO₂</h3>
-            <p>Modelagem de reservatórios depletados e aquíferos profundos para confinar emissões do Polo de Camaçari.</p>
+            <span class="research-icon" aria-hidden="true">🛢️</span>
+            <h3>Armazenamento geológico de gás</h3>
+            <p>Estocagem estratégica de gás natural em reservatórios terrestres depletados e aquíferos profundos, garantindo segurança energética e flexibilidade para o suprimento regional.</p>
           </article>
           <article class="research-card reveal">
             <span class="research-icon" aria-hidden="true">⚡</span>
-            <h3>Estocagem de hidrogênio &amp; gás</h3>
-            <p>Viabilidade de reservatórios areníticos para dar suporte sazonal à rede renovável do Nordeste.</p>
+            <h3>Estocagem de Hidrogênio (H₂)</h3>
+            <p>Vetor de energia limpa com potencial de armazenamento subterrâneo em grande escala, integrando o excedente eólico e solar do Nordeste para suporte à indústria e à matriz renovável.</p>
           </article>
           <article class="research-card reveal">
-            <span class="research-icon" aria-hidden="true">⚖️</span>
-            <h3>Regulação &amp; desenvolvimento</h3>
-            <p>Normas da ANP, Oferta Permanente, licenciamento INEMA e extensão da vida útil de ativos terrestres.</p>
+            <span class="research-icon" aria-hidden="true">🌍</span>
+            <h3>Captura e estocagem de CO₂ (CCUS)</h3>
+            <p>Confinamento seguro e permanente de dióxido de carbono em reservatórios maduros e formações geológicas confinantes, descarbonizando complexos industriais do Recôncavo e Polo de Camaçari.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">💨</span>
+            <h3>Armazenamento de ar comprimido (CAES)</h3>
+            <p>Tecnologia de Compressed Air Energy Storage em cavidades e aquíferos, permitindo acumular energia mecânica em períodos de alta geração e despachar eletricidade sob demanda.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">🌱</span>
+            <h3>Transição energética no subsolo</h3>
+            <p>Reaproveitamento de campos terrestres maduros, infraestrutura de poços existentes e conhecimento geológico acumulado para acelerar rotas de baixo carbono e sustentabilidade energética.</p>
           </article>
         </div>
       </div>
@@ -334,21 +359,6 @@
     </section>
 
     <!-- ======================================================================
-         PARCEIROS: FAIXA EM LOOPING (via API)
-         ====================================================================== -->
-    <section id="parceiros" class="landing-section landing-section-alt partners-section">
-      <div class="container">
-        <header class="landing-section-header reveal">
-          <span class="section-tag tag-emerald">Cooperação &amp; fomento</span>
-          <h2 class="landing-title">Parceiros que tornam isso possível</h2>
-        </header>
-      </div>
-      <div class="marquee" aria-label="Instituições parceiras">
-        <ul id="sponsorsRow" class="marquee-track"></ul>
-      </div>
-    </section>
-
-    <!-- ======================================================================
          CHAMADA FINAL
          ====================================================================== -->
     <section class="landing-section">
@@ -375,7 +385,7 @@
           <img class="footer-logo logo-on-dark" src="assets/images/logo/logo-campo-escola-light.png" alt="Projeto Campo Escola Digital" width="286" height="390" loading="lazy">
           <img class="footer-logo logo-on-light" src="assets/images/logo/logo-campo-escola.png" alt="Projeto Campo Escola Digital" width="286" height="390" loading="lazy">
           <p style="font-size:0.8rem; line-height:1.6; margin-bottom:12px;">
-            Iniciativa de pesquisa e capacitação tecnológica da UFBA e do SENAI CIMATEC na Bacia do Recôncavo.
+            Iniciativa de pesquisa, inovação e capacitação tecnológica do SENAI CIMATEC na Bacia do Recôncavo.
           </p>
           <a href="pced.html" class="btn btn-primary btn-sm">Acessar Plataforma →</a>
         </div>
@@ -383,10 +393,11 @@
         <div class="footer-col">
           <h4>Navegação</h4>
           <ul>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#pesquisa">Linhas de Pesquisa</a></li>
-            <li><a href="#equipe">Equipe</a></li>
             <li><a href="#parceiros">Parceiros</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#pesquisa">Tecnologias do Subsolo</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#publicacoes">Publicações</a></li>
           </ul>
         </div>
 
@@ -403,15 +414,15 @@
         <div class="footer-col">
           <h4>Contato</h4>
           <p style="font-size:0.8rem; line-height:1.6;">
-            Departamento de Engenharia de Petróleo &amp; Geologia<br>
+            SENAI CIMATEC — Engenharia &amp; Energia<br>
             Salvador, Bahia — Brasil<br>
-            contato.pesquisa@ufba.br
+            contato.pced@cimatec.fieb.org.br
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 Campo Escola Digital (UFBA / SENAI CIMATEC). Conteúdo aberto para fins educacionais e científicos.</div>
+        <div>© 2026 Campo Escola Digital — SENAI CIMATEC. Conteúdo aberto para fins educacionais e científicos.</div>
         <a href="#inicio" style="color:var(--color-primary-light); text-decoration:none;">Voltar ao topo ↑</a>
       </div>
     </div>

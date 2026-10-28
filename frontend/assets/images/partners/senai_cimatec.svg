@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80">
+  <rect width="100%" height="100%" fill="none"/>
+  <g fill="#005CA9">
+    <!-- Bloco SENAI -->
+    <path d="M12 22 h14 c6 0 10 3 10 8 c0 4-3 7-7 8 c5 1 8 4 8 9 c0 6-5 9-11 9 h-14 z m8 7 v6 h5 c2.5 0 4-1 4-3 s-1.5-3-4-3 z m0 11 v8 h6 c3 0 4.5-1.5 4.5-4 s-1.5-4-4.5-4 z" fill="#005CA9"/>
+    <path d="M50 22 h22 v7 h-14 v7 h12 v7 h-12 v8 h15 v7 h-23 z" fill="#005CA9"/>
+    <path d="M78 22 h8 l12 19 v-19 h8 v36 h-8 l-12-19 v19 h-8 z" fill="#005CA9"/>
+    <path d="M110 22 h8 l11 36 h-9 l-2-7 h-9 l-2 7 h-8 z m6 8 l-3 14 h6 z" fill="#005CA9"/>
+    <path d="M134 22 h8 v36 h-8 z" fill="#005CA9"/>
+  </g>
+  <!-- Bloco CIMATEC em destaque -->
+  <g fill="#E30613">
+    <text x="148" y="56" font-family="'Outfit', 'Inter', sans-serif" font-weight="900" font-size="34" letter-spacing="1">CIMATEC</text>
+  </g>
+</svg>

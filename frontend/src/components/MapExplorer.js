@@ -25,6 +25,9 @@ const TYPE_BADGES = {
   opc: "badge-opc",
 };
 
+/** Campos ativos disponíveis para demonstração imediata. */
+const ACTIVE_DEMO_FIELDS = new Set(["quiambina", "mamoeiro"]);
+
 export class MapExplorer extends Component {
   /**
    * @param {Element | null} section Elemento #mapa-bacia.
@@ -111,34 +114,41 @@ export class MapExplorer extends Component {
     if (!this.quickList) return;
     setHtml(
       this.quickList,
-      html`${this.fields.map(
-        (f) => html`
+      html`${this.fields.map((f) => {
+        const isDemo = ACTIVE_DEMO_FIELDS.has(f.id);
+        return html`
           <div
-            class="field-quick-item${this.selectedId === f.id ? " active" : ""}"
+            class="field-quick-item${this.selectedId === f.id ? " active" : ""}${!isDemo ? " is-standby" : ""}"
             data-field-id="${f.id}"
             id="sidebar-item-${f.id}"
+            style="${!isDemo ? "opacity: 0.65; cursor: default;" : "cursor: pointer;"}"
+            title="${!isDemo ? "Campo em fase de consolidação de dados técnicos." : "Clique para abrir detalhes e simulador RV"}"
           >
             <div class="field-quick-info">
               <h4>${f.nome}</h4>
               <p>${f.operador} • ${f.municipio}</p>
             </div>
             <div class="field-quick-badges">
+              ${isDemo
+                ? html`<span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);">● Ativo</span>`
+                : html`<span class="badge" style="background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border: 1px solid var(--border-subtle);">Em estruturação</span>`}
               <span class="badge ${TYPE_BADGES[f.tipo] || TYPE_BADGES.oleo}"
                 >${String(f.tipo).toUpperCase()}</span
               >
               <span class="badge badge-method">${f.metodoElevacao}</span>
             </div>
           </div>
-        `,
-      )}`,
+        `;
+      })}`,
     );
   }
 
   /**
-   * Seleciona um campo: destaca no mapa e na lista e abre a gaveta de detalhes.
+   * Seleciona um campo: destaca no mapa e na lista e abre a gaveta de detalhes (somente campos ativos).
    * @param {string} fieldId
    */
   select(fieldId) {
+    if (!ACTIVE_DEMO_FIELDS.has(fieldId)) return;
     const field = this.fields.find((f) => f.id === fieldId);
     if (!field) return;
     this.selectedId = fieldId;

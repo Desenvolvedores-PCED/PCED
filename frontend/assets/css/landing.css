@@ -374,7 +374,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .stat-item {
@@ -809,6 +809,20 @@
   color: var(--color-primary-light);
   background: rgba(245, 158, 11, 0.1);
   border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.partner-mark.has-logo {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.partner-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .partner-name {
