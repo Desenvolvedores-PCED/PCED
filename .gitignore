@@ -8,10 +8,12 @@ backend/.venv/
 __pycache__/
 *.pyc
 backend/staticfiles/
+*.sqlite3
 
-# Node / Next.js (o restante está em frontend/.gitignore)
+# Node / Next.js
 frontend/node_modules/
 frontend/.next/
+frontend/dist/
 
 # Documentos enviados pelo admin (base de conhecimento da IA)
 backend/media/
