@@ -12,11 +12,21 @@ import { useCssVars } from "@/hooks/useCssVars";
 import { initials } from "@/lib/text";
 import type { Sponsor } from "@/types/api";
 
+const PARTNER_LOGOS: Record<string, string> = {
+  "SENAI CIMATEC": "/assets/images/partners/senai_cimatec.svg",
+};
+
 function PartnerChip({ sponsor, hidden }: { sponsor: Sponsor; hidden: boolean }) {
+  const logo = PARTNER_LOGOS[sponsor.nome];
+
   return (
     <li className="partner-chip" aria-hidden={hidden || undefined}>
-      <span className="partner-mark" aria-hidden="true">
-        {initials(sponsor.nome)}
+      <span className={logo ? "partner-mark has-logo" : "partner-mark"} aria-hidden="true">
+        {logo ? (
+          <img className="partner-logo-img" src={logo} alt="" loading="lazy" />
+        ) : (
+          initials(sponsor.nome)
+        )}
       </span>
       <div>
         <div className="partner-name">{sponsor.nome}</div>
