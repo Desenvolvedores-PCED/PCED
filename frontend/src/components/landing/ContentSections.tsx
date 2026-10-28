@@ -60,6 +60,7 @@ export function PublicationsList({ fields, limit = 3 }: { fields: Field[] | null
         <article key={`${paper.campo}-${paper.titulo}`} className={`publication-card ${staggerClass(i)}`}>
           <div className="publication-top">
             <span className="badge badge-gas">{paper.tipo}</span>
+            <span className="badge badge-test">Teste</span>
             <span className="publication-year">{paper.ano}</span>
           </div>
           <h3>{paper.titulo}</h3>

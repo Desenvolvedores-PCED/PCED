@@ -211,6 +211,8 @@ export interface PcedData {
   regulatoryMilestones: RegulatoryMilestone[];
   collaborationDemands: CollaborationDemand[];
   legalInstrument: LegalInstrument | null;
+  /** Usuários cadastrados (ainda não enviado pelo back-end: conta como 0). */
+  usersCount?: number;
 }
 
 /** Perfis aceitos no cadastro de acesso RV (valores do back-end). */
