@@ -374,7 +374,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .stat-item {
@@ -997,7 +997,7 @@
     padding: 4px 16px;
   }
 
-  .marquee-track [aria-hidden="true"] {
+  .marquee-track > [aria-hidden="true"] {
     display: none;
   }
 

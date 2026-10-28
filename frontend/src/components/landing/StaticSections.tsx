@@ -1,5 +1,5 @@
 /**
- * Seções de texto fixo da landing (componentes de servidor): Sobre, Linhas de pesquisa,
+ * Seções de texto fixo da landing (componentes de servidor): Sobre, Tecnologias do subsolo,
  * Plataforma e a chamada final.
  */
 
@@ -18,35 +18,40 @@ const VALUES = [
   {
     icon: "🔬",
     title: "Pesquisa aplicada",
-    text: "Projetos de P&D voltados aos desafios reais dos operadores.",
+    text: "Projetos de P&D voltados aos desafios reais dos operadores terrestres.",
   },
   {
     icon: "🌱",
     title: "Transição energética",
-    text: "Novos usos do subsolo: CCUS, hidrogênio e armazenamento de gás.",
+    text: "Novos usos do subsolo: CCUS, hidrogênio, armazenamento de gás e CAES.",
   },
 ];
 
 const RESEARCH = [
   {
-    icon: "⚙️",
-    title: "Elevação artificial & otimização",
-    text: "Diagnóstico de falhas em bombeio mecânico, BCP e gas lift, com análise computacional de cartas dinamométricas.",
-  },
-  {
-    icon: "🌍",
-    title: "Armazenamento geológico de CO₂",
-    text: "Modelagem de reservatórios depletados e aquíferos profundos para confinar emissões do Polo de Camaçari.",
+    icon: "🛢️",
+    title: "Armazenamento geológico de gás",
+    text: "Estocagem estratégica de gás natural em reservatórios terrestres depletados e aquíferos profundos, garantindo segurança energética e flexibilidade para o suprimento regional.",
   },
   {
     icon: "⚡",
-    title: "Estocagem de hidrogênio & gás",
-    text: "Viabilidade de reservatórios areníticos para dar suporte sazonal à rede renovável do Nordeste.",
+    title: "Estocagem de Hidrogênio (H₂)",
+    text: "Vetor de energia limpa com potencial de armazenamento subterrâneo em grande escala, integrando o excedente eólico e solar do Nordeste para suporte à indústria e à matriz renovável.",
   },
   {
-    icon: "⚖️",
-    title: "Regulação & desenvolvimento",
-    text: "Normas da ANP, Oferta Permanente, licenciamento INEMA e extensão da vida útil de ativos terrestres.",
+    icon: "🌍",
+    title: "Captura e estocagem de CO₂ (CCUS)",
+    text: "Confinamento seguro e permanente de dióxido de carbono em reservatórios maduros e formações geológicas confinantes, descarbonizando complexos industriais do Recôncavo e Polo de Camaçari.",
+  },
+  {
+    icon: "💨",
+    title: "Armazenamento de ar comprimido (CAES)",
+    text: "Tecnologia de Compressed Air Energy Storage em cavidades e aquíferos, permitindo acumular energia mecânica em períodos de alta geração e despachar eletricidade sob demanda.",
+  },
+  {
+    icon: "🌱",
+    title: "Transição energética no subsolo",
+    text: "Reaproveitamento de campos terrestres maduros, infraestrutura de poços existentes e conhecimento geológico acumulado para acelerar rotas de baixo carbono e sustentabilidade energética.",
   },
 ];
 
@@ -89,9 +94,10 @@ export function AboutSection() {
           <span className="section-tag tag-amber">Quem somos</span>
           <h2 className="landing-title">Um campo-escola sem cercas, aberto a quem quer aprender</h2>
           <p className="landing-lead">
-            O Campo Escola Digital reúne a <strong>Universidade Federal da Bahia (UFBA)</strong> e o{" "}
-            <strong>SENAI CIMATEC</strong> para transformar dados, modelos e experiência de campo em
-            conhecimento acessível sobre os campos terrestres da Bacia do Recôncavo.
+            O Campo Escola Digital é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne instituições de
+            ensino, centros de pesquisa e operadoras da indústria para transformar dados reais, modelos
+            computacionais e experiência de campo em conhecimento acessível sobre os campos maduros terrestres
+            (onshore) da Bacia do Recôncavo, impulsionando a inovação e a formação técnica de excelência.
           </p>
           <ul className="value-list">
             {VALUES.map((value) => (
@@ -110,7 +116,7 @@ export function AboutSection() {
         <figure className="about-media reveal">
           <img
             src="/assets/images/team_research.jpg"
-            alt="Equipe de pesquisa analisando modelos geológicos em painéis no laboratório"
+            alt="Equipe de pesquisa do SENAI CIMATEC analisando modelos geológicos e operacionais onshore em laboratório de ponta"
             loading="lazy"
             decoding="async"
           />
@@ -125,11 +131,11 @@ export function ResearchSection() {
     <section id="pesquisa" className="landing-section landing-section-alt">
       <div className="container">
         <header className="landing-section-header reveal">
-          <span className="section-tag tag-cyan">Linhas de pesquisa</span>
-          <h2 className="landing-title">Do poço à transição energética</h2>
+          <span className="section-tag tag-cyan">Tecnologias do subsolo</span>
+          <h2 className="landing-title">Informações sobre tecnologias do subsolo</h2>
           <p className="landing-lead">
-            Quatro frentes que atendem desde os desafios imediatos dos operadores independentes até a
-            estratégia de longo prazo da Bahia.
+            O aproveitamento do subsolo terrestre da Bacia do Recôncavo impulsiona novos vetores sustentáveis
+            e a transição energética.
           </p>
         </header>
         <div className="research-grid">

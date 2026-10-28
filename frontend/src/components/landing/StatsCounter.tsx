@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Números da landing: campos, módulos, publicações e parceiros. A contagem anima de 0 até o
+ * Números da landing: campos, módulos, publicações, usuários e parceiros. A contagem anima de 0 até o
  * valor quando o número aparece na tela (ou mostra direto, com "reduzir movimento").
  */
 
@@ -16,7 +16,8 @@ const LABELS: { key: keyof Stats; label: string }[] = [
   { key: "fields", label: "campos mapeados" },
   { key: "modules", label: "módulos de formação" },
   { key: "papers", label: "trabalhos no acervo" },
-  { key: "partners", label: "instituições parceiras" },
+  { key: "users", label: "usuários cadastrados" },
+  { key: "partners", label: "parceiros & fomento" },
 ];
 
 /** Um número que conta até `target` com desaceleração no fim (ease-out cúbico). */

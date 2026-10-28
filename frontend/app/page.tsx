@@ -68,6 +68,15 @@ export default async function LandingPage() {
       <main id="conteudo">
         <HeroCarousel interval={6000} />
         <StatsCounter stats={data ? computeStats(data) : null} />
+        <section id="parceiros" className="landing-section landing-section-alt partners-section">
+          <div className="container">
+            <header className="landing-section-header reveal">
+              <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
+              <h2 className="landing-title">Parceiros que tornam isso possível</h2>
+            </header>
+          </div>
+          {data && <PartnersMarquee sponsors={data.sponsors} />}
+        </section>
         <AboutSection />
         <ResearchSection />
         <PlatformFeatures />
@@ -101,16 +110,6 @@ export default async function LandingPage() {
               </Link>
             </div>
           </div>
-        </section>
-
-        <section id="parceiros" className="landing-section landing-section-alt partners-section">
-          <div className="container">
-            <header className="landing-section-header reveal">
-              <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
-              <h2 className="landing-title">Parceiros que tornam isso possível</h2>
-            </header>
-          </div>
-          {data && <PartnersMarquee sponsors={data.sponsors} />}
         </section>
 
         <FinalCta />

@@ -29,7 +29,7 @@ export function SiteFooter() {
               loading="lazy"
             />
             <p className="footer-text footer-text-spaced">
-              Iniciativa de pesquisa e capacitação tecnológica da UFBA e do SENAI CIMATEC na Bacia do
+              Iniciativa de pesquisa, inovação e capacitação tecnológica do SENAI CIMATEC na Bacia do
               Recôncavo.
             </p>
             <Link href="/plataforma" className="btn btn-primary btn-sm">
@@ -41,16 +41,19 @@ export function SiteFooter() {
             <h4>Navegação</h4>
             <ul>
               <li>
+                <Link href="/#parceiros">Parceiros</Link>
+              </li>
+              <li>
                 <Link href="/#sobre">Sobre</Link>
               </li>
               <li>
-                <Link href="/#pesquisa">Linhas de Pesquisa</Link>
+                <Link href="/#pesquisa">Tecnologias do Subsolo</Link>
               </li>
               <li>
                 <Link href="/#equipe">Equipe</Link>
               </li>
               <li>
-                <Link href="/#parceiros">Parceiros</Link>
+                <Link href="/#publicacoes">Publicações</Link>
               </li>
             </ul>
           </div>
@@ -76,19 +79,18 @@ export function SiteFooter() {
           <div className="footer-col">
             <h4>Contato</h4>
             <p className="footer-text">
-              Departamento de Engenharia de Petróleo &amp; Geologia
+              SENAI CIMATEC — Engenharia &amp; Energia
               <br />
               Salvador, Bahia — Brasil
               <br />
-              contato.pesquisa@ufba.br
+              contato@pced.com.br
             </p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <div>
-            © 2026 Campo Escola Digital (UFBA / SENAI CIMATEC). Conteúdo aberto para fins educacionais e
-            científicos.
+            © 2026 Campo Escola Digital — SENAI CIMATEC. Conteúdo aberto para fins educacionais e científicos.
           </div>
           <a href="#top" className="footer-top-link">
             Voltar ao topo ↑

@@ -22,6 +22,8 @@ import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
 interface Slide {
   image: string;
+  /** Texto alternativo; sem ele a imagem é decorativa. */
+  alt?: string;
   eyebrow: string;
   title: string;
   text: string;
@@ -62,9 +64,10 @@ const SLIDES: Slide[] = [
   },
   {
     image: "/assets/images/team_research.jpg",
-    eyebrow: "UFBA • SENAI CIMATEC",
-    title: "Ciência aberta feita por gente da Bahia",
-    text: "Docentes, pesquisadores e estudantes trabalhando juntos com operadores, reguladores e agências de fomento.",
+    alt: "Laboratório de Pesquisa e Gêmeos Digitais Onshore no SENAI CIMATEC",
+    eyebrow: "SENAI CIMATEC • Inovação e Pesquisa Onshore",
+    title: "Tecnologia e ciência aplicada na Bahia",
+    text: "Uma iniciativa do SENAI CIMATEC que une docentes, pesquisadores e estudantes a operadoras de campos terrestres e reguladores.",
     actions: [{ href: "#equipe", label: "Conhecer a equipe" }],
   },
 ];
@@ -190,7 +193,7 @@ export function HeroCarousel({ interval = 6000 }: { interval?: number }) {
               <img
                 className="carousel-media"
                 src={slide.image}
-                alt=""
+                alt={slide.alt ?? ""}
                 decoding="async"
                 fetchPriority={i === 0 ? "high" : undefined}
               />

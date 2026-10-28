@@ -6,6 +6,8 @@
  * depende da quantidade de parceiros (variável CSS aplicada pelo CSSOM).
  */
 
+/* eslint-disable @next/next/no-img-element -- next/image usa estilo inline, bloqueado pela CSP */
+
 import { useRef } from "react";
 
 import { useCssVars } from "@/hooks/useCssVars";
