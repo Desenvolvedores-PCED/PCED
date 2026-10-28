@@ -14,6 +14,9 @@ import type { Sponsor } from "@/types/api";
 
 const PARTNER_LOGOS: Record<string, string> = {
   "SENAI CIMATEC": "/assets/images/partners/senai_cimatec.svg",
+  UFRB: "/assets/images/partners/ufrb.svg",
+  "Austral Energy Consulting": "/assets/images/partners/austral.svg",
+  "ETEP Oilfield Equipment": "/assets/images/partners/etep.svg",
 };
 
 function PartnerChip({ sponsor, hidden }: { sponsor: Sponsor; hidden: boolean }) {
