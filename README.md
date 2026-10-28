@@ -226,6 +226,32 @@ Os dados vêm do admin, em **Conteúdo do site**:
   `fonte` dos valores. Os valores do seed são **ilustrativos**; substitua-os por dados de
   poço/ANP de cada campo.
 
+#### Agente Geológico de ML
+
+Logo abaixo do simulador fica o **Agente Geológico** (`/plataforma#agente-geologico`), focado
+no tema Geologia da planilha do método (`aplicacao_ut.xlsx`, aba *Register*). Ele aplica as
+mesmas regras Go/No-Go de geologia da planilha às seis tecnologias (EOR-CO2, CCS, CAES, USG NG,
+USG H2 e USG P2G). Quando falta um dado, não descarta o reservatório: estima o que falta com um
+modelo aprendido dos intervalos do Recôncavo, simula milhares de cenários e mostra a chance de
+cada tecnologia passar, a faixa da nota, o dado que mais vale medir e os intervalos reais mais
+parecidos. O painel também traz a qualidade do modelo, uma validação cruzada e uma lista de
+pontos das fórmulas da planilha que merecem revisão. Cada tecnologia recebe um parecer
+(favorável, com ressalvas, inconclusivo ou desfavorável) com a justificativa.
+
+No fim do painel, **Gerar relatório em PDF** baixa o relatório completo do caso: parecer geral
+e recomendações, dados do reservatório, resultado e parecer de cada tecnologia, os gráficos
+(em vetor), os análogos, o método com a qualidade do modelo, as notas de auditoria e as
+referências. O PDF é montado no próprio navegador, sem servidor e sem biblioteca externa
+(`frontend/src/lib/pdf/`).
+
+O cálculo fica em `frontend/src/domain/geoagent/` e roda no navegador. Os dados de treino vêm
+da planilha. Se ela mudar, gere o JSON de novo (precisa do `openpyxl`):
+
+```powershell
+pip install openpyxl
+python scripts/extrair_geologia_planilha.py aplicacao_ut.xlsx
+```
+
 Para voltar ao conteúdo original do seed (isso **sobrescreve** as edições nesses itens):
 
 ```powershell

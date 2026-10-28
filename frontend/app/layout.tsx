@@ -22,6 +22,7 @@ import "../styles/map.css";
 import "../styles/simulator.css";
 import "../styles/utilities.css";
 import "../styles/platform.css";
+import "../styles/geoagent.css";
 
 export const metadata: Metadata = {
   title: {

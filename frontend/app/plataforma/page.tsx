@@ -10,6 +10,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { GeoAgentDashboard } from "@/components/geoagent/GeoAgentDashboard";
 import { ApiErrorNotice } from "@/components/layout/ApiErrorNotice";
 import { BrandName, LogoMark } from "@/components/layout/BrandLogo";
 import { type NavLink, SiteHeader } from "@/components/layout/SiteHeader";
@@ -35,6 +36,7 @@ const NAV: NavLink[] = [
   { href: "#modulos", label: "Módulos" },
   { href: "#regulacao", label: "Regulação" },
   { href: "#screening", label: "Screening" },
+  { href: "#agente-geologico", label: "Agente Geo" },
 ];
 
 function Unavailable({ id, title }: { id: string; title: string }) {
@@ -123,6 +125,8 @@ export default async function PlatformPage() {
             ) : (
               <p className="empty-state">Conteúdo indisponível no momento.</p>
             )}
+            {/* O agente traz os próprios dados (planilha do método); os campos da API são opcionais */}
+            <GeoAgentDashboard fields={data?.fields ?? []} />
           </section>
         </div>
       </main>
