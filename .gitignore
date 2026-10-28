@@ -8,6 +8,7 @@ backend/.venv/
 __pycache__/
 *.pyc
 backend/staticfiles/
+*.sqlite3
 
 # Node / Vite
 frontend/node_modules/
