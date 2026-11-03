@@ -8,7 +8,7 @@ Tudo aqui parte do princípio de que o site roda atrás de HTTPS. Valide com:
 Variáveis obrigatórias: DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, POSTGRES_PASSWORD.
 """
 
-from config.env import env_bool, env_int, env_list, env_required
+from config.env import env_bool, env_int, env_list, env_required, env_str
 
 from .base import *  # noqa: F403
 
@@ -29,7 +29,7 @@ ADMIN_REQUIRE_2FA = True
 
 # HTTPS em tudo -----------------------------------------------------------------
 SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
-# Atrás de um proxy que termina o HTTPS (nginx, Cloud Run), ele informa o protocolo
+# Atrás de um proxy que termina o HTTPS (nginx, Cloud Run, Render), ele informa o protocolo
 # original neste cabeçalho. Só ligue se o proxy SEMPRE sobrescrever o cabeçalho.
 if env_bool("SECURE_BEHIND_PROXY", False):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -50,4 +50,14 @@ CACHES = {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "cache_limites",
     }
+}
+
+# WhiteNoise: compressão e cache de longa duração para arquivos estáticos
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
 }
