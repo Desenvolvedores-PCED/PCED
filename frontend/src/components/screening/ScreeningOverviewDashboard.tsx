@@ -110,7 +110,10 @@ export function ScreeningOverviewDashboard() {
                   <span>{result.name}</span>
                 </div>
                 <div className="screening-overview-track" aria-hidden="true">
-                  <div className="screening-overview-fill" style={{ width: `${result.rate}%` }} />
+                  <svg viewBox="0 0 100 12" preserveAspectRatio="none">
+                    <rect className="screening-overview-track-bg" x="0" y="0" width="100" height="12" rx="6" />
+                    <rect className="screening-overview-fill" x="0" y="0" width={result.rate} height="12" rx="6" />
+                  </svg>
                 </div>
                 <div className="screening-overview-value">
                   <strong>{percent(result.rate)}</strong>
