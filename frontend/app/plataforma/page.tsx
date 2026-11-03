@@ -20,6 +20,7 @@ import { PlatformProvider } from "@/components/platform/PlatformContext";
 import { PlatformFooter } from "@/components/platform/PlatformFooter";
 import { RegulatoryTimeline, RvPortals, ThematicModules } from "@/components/platform/PlatformSections";
 import { ScreeningSimulator } from "@/components/screening/ScreeningSimulator";
+import { ScreeningOverviewDashboard } from "@/components/screening/ScreeningOverviewDashboard";
 import { loadSiteContent } from "@/lib/api/server";
 import { ROUTES } from "@/lib/routes";
 
@@ -115,6 +116,21 @@ export default async function PlatformPage() {
                 Gálvez-Martos (2022).
               </p>
             </div>
+            <div className="screening-overview-intro">
+              <h3 className="screening-overview-heading">Visão geral dos campos analisados</h3>
+              <p className="screening-overview-copy">
+                Indicadores consolidados a partir dos intervalos com resultado registrado na planilha
+                aplicacao_ut.xlsx. Selecione um campo para comparar as alternativas de uso do subsolo.
+              </p>
+            </div>
+            <ScreeningOverviewDashboard />
+            <div className="screening-config-intro">
+              <h3 className="screening-overview-heading">Personalize a análise multicritério</h3>
+              <p className="screening-overview-copy">
+                Ajuste os pesos dos critérios, selecione um campo cadastrado na plataforma e observe
+                como o ranking e o radar comparativo respondem às mudanças.
+              </p>
+            </div>
             {data ? (
               <ScreeningSimulator
                 technologies={data.screeningTechnologies}
@@ -125,7 +141,26 @@ export default async function PlatformPage() {
             ) : (
               <p className="empty-state">Conteúdo indisponível no momento.</p>
             )}
-            {/* O agente traz os próprios dados (planilha do método); os campos da API são opcionais */}
+            <div className="screening-agent-cta">
+              <div>
+                <span className="section-tag tag-cyan">Análise individual</span>
+                <h3>Quer analisar algum reservatório?</h3>
+                <p>Avance para o Agente Geológico, informe ou ajuste as propriedades do reservatório e gere um relatório técnico preliminar.</p>
+              </div>
+              <a className="btn btn-primary" href="#agente-geologico">Analisar um reservatório <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <section className="platform-section">
+            <div className="section-header">
+              <span className="section-tag tag-cyan">Machine learning · Tema Geologia</span>
+              <h2 className="section-title">Agente Geológico</h2>
+              <p className="section-subtitle">
+                Análise individual baseada nos intervalos da planilha, com preenchimento de dados,
+                estimativas, comparação com análogos e geração de relatório em PDF.
+              </p>
+            </div>
+            {/* O agente mantém o fluxo de seleção, edição de parâmetros e geração do relatório. */}
             <GeoAgentDashboard fields={data?.fields ?? []} />
           </section>
         </div>
