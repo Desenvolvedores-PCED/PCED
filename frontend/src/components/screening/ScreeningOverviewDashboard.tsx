@@ -44,7 +44,7 @@ export function ScreeningOverviewDashboard() {
   const rankedFields = [...FIELD_SCORES].sort((a, b) => b.utScore - a.utScore);
 
   return (
-    <div className="screening-overview">
+    <div className="screening-overview" aria-labelledby="screening-overview-heading">
       <div className="screening-overview-toolbar">
         <div>
           <span className="screening-overview-eyebrow">Painel comparativo</span>
