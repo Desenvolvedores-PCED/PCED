@@ -119,8 +119,8 @@ export default async function PlatformPage() {
             <div className="screening-overview-intro">
               <h3 className="screening-overview-heading">Visão geral dos campos analisados</h3>
               <p className="screening-overview-copy">
-                Indicadores e pontuações reproduzidos da aba Grafic - test da planilha aplicacao_ut.xlsx.
-                Selecione um campo para comparar as seis alternativas de uso do subsolo.
+                Consulte as pontuações apresentadas para cada campo e compare as alternativas de uso do subsolo.
+                Selecione um campo para atualizar o painel comparativo.
               </p>
             </div>
             <ScreeningOverviewDashboard />
@@ -151,7 +151,7 @@ export default async function PlatformPage() {
             </div>
           </section>
 
-          <section className="platform-section">
+          <section id="agente-geologico" className="platform-section">
             <div className="section-header">
               <span className="section-tag tag-cyan">Machine learning · Tema Geologia</span>
               <h2 className="section-title">Agente Geológico</h2>
