@@ -53,9 +53,9 @@ class Field(OrderedModel):
     """
     Campo de petróleo/gás da Bacia do Recôncavo mostrado no mapa da plataforma.
 
-    `map_x`/`map_y` posicionam o campo no mapa SVG atual (viewBox 800x700). Quando o mapa
-    passar a vir do QGIS Server, a ligação será feita por um código do campo comum às
-    duas bases.
+    `latitude`/`longitude` (WGS84) posicionam o campo no mapa real; `map_x`/`map_y`, no mapa
+    esquemático em SVG (viewBox 800x700). Quando o mapa passar a vir do QGIS Server, a
+    ligação será feita por um código do campo comum às duas bases.
     """
 
     class Tipo(models.TextChoices):
@@ -75,6 +75,8 @@ class Field(OrderedModel):
     formacoes = models.CharField(max_length=200)
     map_x = models.FloatField(help_text="Coordenada X no viewBox 800x700 do mapa SVG")
     map_y = models.FloatField(help_text="Coordenada Y no viewBox 800x700 do mapa SVG")
+    latitude = models.FloatField(null=True, blank=True, help_text="Latitude (WGS84) do centro do campo")
+    longitude = models.FloatField(null=True, blank=True, help_text="Longitude (WGS84) do centro do campo")
     anp_data = models.JSONField(default=dict, blank=True, help_text="Métricas do BI da ANP")
     reservatorio = models.JSONField(
         default=dict,

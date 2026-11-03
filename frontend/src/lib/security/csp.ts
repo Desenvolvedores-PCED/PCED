@@ -13,6 +13,9 @@
 /** Origem do CAPTCHA (Cloudflare Turnstile), carregado sob demanda pelo chat. */
 export const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
+/** Servidores de imagens (tiles) do mapa real: OpenStreetMap e satélite da Esri. */
+export const MAP_TILE_ORIGINS = ["https://tile.openstreetmap.org", "https://server.arcgisonline.com"];
+
 /** Nonce aleatório de 128 bits em base64 (gerado pelo Web Crypto, disponível no proxy). */
 export function createNonce(): string {
   const bytes = new Uint8Array(16);
@@ -38,7 +41,7 @@ export function buildCsp(nonce: string, dev = false): string {
       ...(dev ? ["'unsafe-eval'"] : []),
     ],
     "style-src": dev ? ["'self'", "'unsafe-inline'"] : ["'self'", `'nonce-${nonce}'`],
-    "img-src": ["'self'", "data:", "blob:"],
+    "img-src": ["'self'", "data:", "blob:", ...MAP_TILE_ORIGINS],
     "font-src": ["'self'"],
     "connect-src": ["'self'", TURNSTILE_ORIGIN, ...(dev ? ["ws:"] : [])],
     "frame-src": [TURNSTILE_ORIGIN],

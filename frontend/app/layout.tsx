@@ -18,6 +18,7 @@ import "../styles/layout.css";
 import "../styles/components.css";
 import "../styles/animations.css";
 import "../styles/landing.css";
+import "leaflet/dist/leaflet.css";
 import "../styles/map.css";
 import "../styles/simulator.css";
 import "../styles/utilities.css";

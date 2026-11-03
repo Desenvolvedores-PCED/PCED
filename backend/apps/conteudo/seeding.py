@@ -105,6 +105,8 @@ class ContentSeeder:
                     "formacoes": f["formacoes"],
                     "map_x": f["mapX"],
                     "map_y": f["mapY"],
+                    "latitude": f.get("lat"),
+                    "longitude": f.get("lng"),
                     "anp_data": f.get("anpData", {}),
                     "reservatorio": f.get("reservatorio", {}),
                     "logistica": f.get("logistica", {}),

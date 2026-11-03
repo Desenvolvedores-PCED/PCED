@@ -21,7 +21,7 @@ export const MAP_LAYERS = [
 export type MapLayerId = (typeof MAP_LAYERS)[number]["id"];
 
 /** Campo como o mapa precisa (subconjunto do Field da API). */
-export type MapField = Pick<Field, "id" | "nome" | "tipo" | "mapX" | "mapY">;
+export type MapField = Pick<Field, "id" | "nome" | "tipo" | "mapX" | "mapY" | "lat" | "lng">;
 
 export interface MapViewProps {
   fields: MapField[];
