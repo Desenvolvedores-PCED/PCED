@@ -117,7 +117,7 @@ export default async function PlatformPage() {
               </p>
             </div>
             <div className="screening-overview-intro">
-              <h3 className="screening-overview-heading">Visão geral dos campos analisados</h3>
+              <h3 id="screening-overview-heading" className="screening-overview-heading">Visão geral dos campos analisados</h3>
               <p className="screening-overview-copy">
                 Consulte as pontuações apresentadas para cada campo e compare as alternativas de uso do subsolo.
                 Selecione um campo para atualizar o painel comparativo.
