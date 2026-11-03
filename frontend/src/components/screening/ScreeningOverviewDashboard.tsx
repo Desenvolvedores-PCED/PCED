@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Dashboard da aba "Grafic - test" da planilha aplicacao_ut.xlsx.
- * Os valores são reproduzidos como pontuações da planilha, sem convertê-los em percentuais.
+ * Painel de visão geral do screening: apresenta as pontuações por campo e alternativa.
+ * Os valores são exibidos como pontuações, sem conversão em percentuais.
  */
 
 import { useState } from "react";
@@ -47,9 +47,9 @@ export function ScreeningOverviewDashboard() {
     <div className="screening-overview">
       <div className="screening-overview-toolbar">
         <div>
-          <span className="screening-overview-eyebrow">Planilha aplicacao_ut.xlsx · aba Grafic - test</span>
+          <span className="screening-overview-eyebrow">Painel comparativo</span>
           <p className="screening-overview-caption">
-            Visão consolidada dos campos e das pontuações registradas para cada alternativa de uso do reservatório.
+            Visão consolidada das pontuações dos campos para diferentes alternativas de uso do reservatório.
           </p>
         </div>
         <div className="screening-overview-filter">
@@ -69,19 +69,19 @@ export function ScreeningOverviewDashboard() {
 
       <div className="screening-overview-kpis">
         <article className="screening-overview-kpi">
-          <span>Campos na planilha</span>
+          <span>Campos considerados</span>
           <strong>{FIELD_SCORES.length}</strong>
-          <small>Registros da aba Grafic - test</small>
+          <small>Registros apresentados no painel</small>
         </article>
         <article className="screening-overview-kpi">
           <span>Alternativas comparadas</span>
           <strong>{ALTERNATIVES.length}</strong>
-          <small>Siglas do screening</small>
+          <small>Opções de uso do subsolo</small>
         </article>
         <article className="screening-overview-kpi">
           <span>UT Score · {selected.field}</span>
           <strong>{formatScore(selected.utScore)}</strong>
-          <small>Pontuação conforme registrada na planilha</small>
+          <small>Pontuação apresentada para o campo selecionado</small>
         </article>
       </div>
 
@@ -90,7 +90,7 @@ export function ScreeningOverviewDashboard() {
           <div className="screening-overview-chart-head">
             <div>
               <h4 id="screening-overview-chart-title">Pontuação por alternativa tecnológica</h4>
-              <p>{selected.field} · valores originais da planilha</p>
+              <p>{selected.field} · comparação das alternativas</p>
             </div>
             <span className="screening-overview-chart-unit">Escala de pontuação</span>
           </div>
@@ -119,14 +119,14 @@ export function ScreeningOverviewDashboard() {
             })}
           </div>
           <p className="screening-overview-note">
-            Os valores são pontuações, não percentuais. Zeros foram mantidos como aparecem na planilha e não
-            foram reinterpretados automaticamente como reprovação ou ausência de dados.
+            Os valores são pontuações, não percentuais. Zeros foram mantidos e não foram reinterpretados
+            automaticamente como reprovação ou ausência de dados.
           </p>
         </section>
 
         <section className="screening-overview-ranking" aria-labelledby="screening-overview-ranking-title">
           <h4 id="screening-overview-ranking-title">Campos analisados · UT Score</h4>
-          <p>Selecione um registro para atualizar o gráfico de alternativas.</p>
+          <p>Selecione um campo para atualizar o gráfico e o indicador de pontuação.</p>
           <ol>
             {rankedFields.map((item) => (
               <li key={item.field}>
@@ -144,10 +144,6 @@ export function ScreeningOverviewDashboard() {
           </ol>
         </section>
       </div>
-      <p className="screening-overview-note">
-        Fonte: planilha aplicacao_ut.xlsx, aba Grafic - test. Os resultados reproduzem os registros fornecidos;
-        a interpretação técnica dos critérios e a validação de cada campo devem ser feitas nas etapas seguintes.
-      </p>
     </div>
   );
 }
