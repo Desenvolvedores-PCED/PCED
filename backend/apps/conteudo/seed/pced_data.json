@@ -45,26 +45,22 @@
     {
       "nome": "SENAI CIMATEC",
       "desc": "Centro Integrado de Manufatura e Tecnologia — Iniciativa e Realização",
-      "tag": "Iniciativa",
-      "logo": "assets/images/partners/senai_cimatec.svg"
+      "tag": "Iniciativa"
     },
     {
       "nome": "UFRB",
       "desc": "Universidade Federal do Recôncavo da Bahia — Cooperação Acadêmica",
-      "tag": "Academia",
-      "logo": "assets/images/partners/ufrb.png"
+      "tag": "Academia"
     },
     {
       "nome": "Austral Energy Consulting",
       "desc": "Consultoria em Energia & Soluções Especializadas",
-      "tag": "Consultoria",
-      "logo": "assets/images/partners/austral.jpg"
+      "tag": "Consultoria"
     },
     {
       "nome": "ETEP Oilfield Equipment",
       "desc": "Equipamentos e Serviços para Operações Onshore",
-      "tag": "Indústria",
-      "logo": "assets/images/partners/etep.jpg"
+      "tag": "Indústria"
     },
     {
       "nome": "PRH-ANP",
