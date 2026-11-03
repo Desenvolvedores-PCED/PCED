@@ -1,75 +1,67 @@
 "use client";
 
 /**
- * Visão agregada do screening geológico registrado na planilha aplicacao_ut.xlsx.
- * Usa somente intervalos com gabarito disponível; não representa taxa de sucesso operacional.
+ * Dashboard da aba "Grafic - test" da planilha aplicacao_ut.xlsx.
+ * Os valores são reproduzidos como pontuações da planilha, sem convertê-los em percentuais.
  */
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-import { COMPLETE_INTERVALS } from "@/domain/geoagent/dataset";
-import { TECHNOLOGIES } from "@/domain/geoagent/technologies";
+const ALTERNATIVES = [
+  { key: "eorCo2", acronym: "EOR-CO2", name: "Recuperação avançada com CO₂" },
+  { key: "ccs", acronym: "CCS", name: "Captura e armazenamento de CO₂" },
+  { key: "caes", acronym: "CAES", name: "Armazenamento de energia por ar comprimido" },
+  { key: "usgNg", acronym: "USG NG", name: "Estocagem subterrânea de gás natural" },
+  { key: "usgH2", acronym: "USG H2", name: "Estocagem subterrânea de hidrogênio" },
+  { key: "usgP2g", acronym: "USG P2G", name: "Power-to-Gas / metanação" },
+] as const;
 
-const number = (value: number) => value.toLocaleString("pt-BR");
-const percent = (value: number) => `${Math.round(value)}%`;
+type AlternativeKey = (typeof ALTERNATIVES)[number]["key"];
+type FieldScore = {
+  field: string;
+  utScore: number;
+  scores: Record<AlternativeKey, number>;
+};
+
+const FIELD_SCORES: FieldScore[] = [
+  { field: "Araças Leste", utScore: 30.037679, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 0 } },
+  { field: "Fazenda Azevedo Oeste", utScore: 29.52282, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 25.511797, usgH2: 0, usgP2g: 21.096186 } },
+  { field: "Santana", utScore: 27.15653, scores: { eorCo2: 21.77965, ccs: 0, caes: 0, usgNg: 25.616301, usgH2: 0, usgP2g: 0 } },
+  { field: "Beija Flor", utScore: 30.3694, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 22.918401 } },
+  { field: "Camaçari", utScore: 0, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 31.08588, usgH2: 0, usgP2g: 23.692332 } },
+  { field: "Lagoa Verde", utScore: 0, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 29.745878, usgH2: 0, usgP2g: 22.294608 } },
+  { field: "Bom Lugar / Riacho Quiricó", utScore: 29.336347, scores: { eorCo2: 29.336347, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 0 } },
+  { field: "Pojuca Norte", utScore: 0, scores: { eorCo2: 0, ccs: 21.57045, caes: 22.013554, usgNg: 23.57045, usgH2: 23.569675, usgP2g: 19.616746 } },
+];
+
+const formatScore = (value: number) =>
+  value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function ScreeningOverviewDashboard() {
-  const fields = useMemo(
-    () => Array.from(new Set(COMPLETE_INTERVALS.map((interval) => interval.campo))).sort((a, b) =>
-      a.localeCompare(b, "pt-BR"),
-    ),
-    [],
-  );
-  const [selectedField, setSelectedField] = useState("todos");
-
-  const intervals = useMemo(
-    () =>
-      selectedField === "todos"
-        ? COMPLETE_INTERVALS
-        : COMPLETE_INTERVALS.filter((interval) => interval.campo === selectedField),
-    [selectedField],
-  );
-
-  const results = useMemo(
-    () =>
-      TECHNOLOGIES.map((technology) => {
-        const evaluated = intervals.filter((interval) => interval.planilha?.[technology.id]);
-        const approved = evaluated.filter((interval) => !interval.planilha![technology.id].descartado).length;
-        return {
-          id: technology.id,
-          acronym: technology.sigla,
-          name: technology.nome,
-          evaluated: evaluated.length,
-          approved,
-          rate: evaluated.length ? (approved / evaluated.length) * 100 : 0,
-        };
-      }),
-    [intervals],
-  );
-
-  const analyzedFields = new Set(COMPLETE_INTERVALS.map((interval) => interval.campo)).size;
-  const totalEvaluated = intervals.length;
+  const [selectedField, setSelectedField] = useState(FIELD_SCORES[0]!.field);
+  const selected = FIELD_SCORES.find((item) => item.field === selectedField) ?? FIELD_SCORES[0]!;
+  const maxScore = Math.ceil(Math.max(...FIELD_SCORES.flatMap((item) => ALTERNATIVES.map((alt) => item.scores[alt.key]))));
+  const rankedFields = [...FIELD_SCORES].sort((a, b) => b.utScore - a.utScore);
 
   return (
     <div className="screening-overview">
       <div className="screening-overview-toolbar">
         <div>
-          <span className="screening-overview-eyebrow">Base da planilha · Screening geológico</span>
+          <span className="screening-overview-eyebrow">Planilha aplicacao_ut.xlsx · aba Grafic - test</span>
           <p className="screening-overview-caption">
-            Resultado Go/No-Go dos intervalos que possuem avaliação completa na base.
+            Visão consolidada dos campos e das pontuações registradas para cada alternativa de uso do reservatório.
           </p>
         </div>
         <div className="screening-overview-filter">
-          <label htmlFor="screening-overview-field">Campo / reservatório</label>
+          <label htmlFor="screening-overview-field">Selecionar campo / reservatório</label>
           <select
             id="screening-overview-field"
             className="form-control"
             value={selectedField}
             onChange={(event) => setSelectedField(event.target.value)}
           >
-            <option value="todos">Todos os campos</option>
-            {fields.map((field) => (
-              <option key={field} value={field}>{field}</option>
+            {FIELD_SCORES.map((item) => (
+              <option key={item.field} value={item.field}>{item.field}</option>
             ))}
           </select>
         </div>
@@ -77,59 +69,85 @@ export function ScreeningOverviewDashboard() {
 
       <div className="screening-overview-kpis">
         <article className="screening-overview-kpi">
-          <span>Intervalos avaliados</span>
-          <strong>{number(totalEvaluated)}</strong>
-          <small>{selectedField === "todos" ? "Base completa disponível" : "Intervalos do campo selecionado"}</small>
+          <span>Campos na planilha</span>
+          <strong>{FIELD_SCORES.length}</strong>
+          <small>Registros da aba Grafic - test</small>
         </article>
         <article className="screening-overview-kpi">
-          <span>Campos com dados completos</span>
-          <strong>{number(analyzedFields)}</strong>
-          <small>Na planilha de referência</small>
+          <span>Alternativas comparadas</span>
+          <strong>{ALTERNATIVES.length}</strong>
+          <small>Siglas do screening</small>
         </article>
         <article className="screening-overview-kpi">
-          <span>Alternativas avaliadas</span>
-          <strong>{number(TECHNOLOGIES.length)}</strong>
-          <small>Siglas do método</small>
+          <span>UT Score · {selected.field}</span>
+          <strong>{formatScore(selected.utScore)}</strong>
+          <small>Pontuação conforme registrada na planilha</small>
         </article>
       </div>
 
-      <div className="screening-overview-chart-card">
-        <div className="screening-overview-chart-head">
-          <div>
-            <h4>Resultado por alternativa tecnológica</h4>
-            <p>Proporção de intervalos que não foram descartados pelas regras geológicas da planilha.</p>
+      <div className="screening-overview-content">
+        <section className="screening-overview-chart-card" aria-labelledby="screening-overview-chart-title">
+          <div className="screening-overview-chart-head">
+            <div>
+              <h4 id="screening-overview-chart-title">Pontuação por alternativa tecnológica</h4>
+              <p>{selected.field} · valores originais da planilha</p>
+            </div>
+            <span className="screening-overview-chart-unit">Escala de pontuação</span>
           </div>
-          <span className="screening-overview-chart-unit">Aprovação Go/No-Go</span>
-        </div>
-        {totalEvaluated ? (
-          <div className="screening-overview-bars" role="img" aria-label="Gráfico de aprovação geológica por alternativa tecnológica">
-            {results.map((result) => (
-              <div className="screening-overview-bar-row" key={result.id}>
-                <div className="screening-overview-bar-label">
-                  <strong>{result.acronym}</strong>
-                  <span>{result.name}</span>
+          <div className="screening-overview-bars" role="img" aria-label={`Pontuações de seis alternativas para ${selected.field}`}>
+            {ALTERNATIVES.map((alternative) => {
+              const score = selected.scores[alternative.key];
+              const width = maxScore ? (score / maxScore) * 100 : 0;
+              return (
+                <div className="screening-overview-bar-row" key={alternative.key}>
+                  <div className="screening-overview-bar-label">
+                    <strong>{alternative.acronym}</strong>
+                    <span>{alternative.name}</span>
+                  </div>
+                  <div className="screening-overview-track" aria-hidden="true">
+                    <svg viewBox="0 0 100 12" preserveAspectRatio="none">
+                      <rect className="screening-overview-track-bg" x="0" y="0" width="100" height="12" rx="6" />
+                      <rect className="screening-overview-fill" x="0" y="0" width={width} height="12" rx="6" />
+                    </svg>
+                  </div>
+                  <div className="screening-overview-value">
+                    <strong>{formatScore(score)}</strong>
+                    <small>UT</small>
+                  </div>
                 </div>
-                <div className="screening-overview-track" aria-hidden="true">
-                  <svg viewBox="0 0 100 12" preserveAspectRatio="none">
-                    <rect className="screening-overview-track-bg" x="0" y="0" width="100" height="12" rx="6" />
-                    <rect className="screening-overview-fill" x="0" y="0" width={result.rate} height="12" rx="6" />
-                  </svg>
-                </div>
-                <div className="screening-overview-value">
-                  <strong>{percent(result.rate)}</strong>
-                  <small>{result.approved}/{result.evaluated}</small>
-                </div>
-              </div>
+              );
+            })}
+          </div>
+          <p className="screening-overview-note">
+            Os valores são pontuações, não percentuais. Zeros foram mantidos como aparecem na planilha e não
+            foram reinterpretados automaticamente como reprovação ou ausência de dados.
+          </p>
+        </section>
+
+        <section className="screening-overview-ranking" aria-labelledby="screening-overview-ranking-title">
+          <h4 id="screening-overview-ranking-title">Campos analisados · UT Score</h4>
+          <p>Selecione um registro para atualizar o gráfico de alternativas.</p>
+          <ol>
+            {rankedFields.map((item) => (
+              <li key={item.field}>
+                <button
+                  type="button"
+                  className={item.field === selectedField ? "is-active" : ""}
+                  onClick={() => setSelectedField(item.field)}
+                  aria-pressed={item.field === selectedField}
+                >
+                  <span>{item.field}</span>
+                  <strong>{formatScore(item.utScore)}</strong>
+                </button>
+              </li>
             ))}
-          </div>
-        ) : (
-          <p className="empty-state">Não há intervalos completos para o campo selecionado.</p>
-        )}
-        <p className="screening-overview-note">
-          A fração exibida corresponde aos intervalos com avaliação disponível. Não deve ser interpretada
-          como probabilidade de sucesso de um projeto ou como avaliação definitiva do campo.
-        </p>
+          </ol>
+        </section>
       </div>
+      <p className="screening-overview-note">
+        Fonte: planilha aplicacao_ut.xlsx, aba Grafic - test. Os resultados reproduzem os registros fornecidos;
+        a interpretação técnica dos critérios e a validação de cada campo devem ser feitas nas etapas seguintes.
+      </p>
     </div>
   );
 }

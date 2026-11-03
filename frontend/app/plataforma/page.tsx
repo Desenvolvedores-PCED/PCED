@@ -119,8 +119,8 @@ export default async function PlatformPage() {
             <div className="screening-overview-intro">
               <h3 className="screening-overview-heading">Visão geral dos campos analisados</h3>
               <p className="screening-overview-copy">
-                Indicadores consolidados a partir dos intervalos com resultado registrado na planilha
-                aplicacao_ut.xlsx. Selecione um campo para comparar as alternativas de uso do subsolo.
+                Indicadores e pontuações reproduzidos da aba Grafic - test da planilha aplicacao_ut.xlsx.
+                Selecione um campo para comparar as seis alternativas de uso do subsolo.
               </p>
             </div>
             <ScreeningOverviewDashboard />

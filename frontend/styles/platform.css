@@ -445,6 +445,67 @@ dialog.field-drawer-overlay::backdrop {
   margin: 18px 0 30px;
 }
 
+.screening-overview-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
+  gap: 16px;
+}
+
+.screening-overview-ranking {
+  padding: 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.screening-overview-ranking h4 {
+  color: var(--text-strong);
+  font-size: 1rem;
+}
+
+.screening-overview-ranking p {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  margin: 5px 0 12px;
+}
+
+.screening-overview-ranking ol {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.screening-overview-ranking button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  color: var(--text-main);
+  text-align: left;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.screening-overview-ranking button:hover,
+.screening-overview-ranking button.is-active {
+  border-color: var(--color-primary);
+  background: var(--surface-2);
+}
+
+.screening-overview-ranking button strong {
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
 .screening-overview-toolbar,
 .screening-overview-chart-head {
   display: flex;
@@ -633,6 +694,12 @@ dialog.field-drawer-overlay::backdrop {
 .screening-agent-cta .btn {
   white-space: nowrap;
   text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .screening-overview-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 680px) {
