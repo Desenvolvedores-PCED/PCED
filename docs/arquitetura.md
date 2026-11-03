@@ -90,7 +90,7 @@ lib/              infraestrutura: ApiClient, SSE, markdown → árvore, CSP, env
 
 | Conceito | Onde | Para quê |
 | -------- | ---- | -------- |
-| Interface de mapa (ponto de troca) | `domain/map/MapView.ts` + `components/map/SvgBasinMap.tsx` | Trocar o SVG por OpenLayers/QGIS sem mexer em filtros e gaveta |
+| Interface de mapa (ponto de troca) | `domain/map/MapView.ts` + `components/map/LeafletBasinMap.tsx` (mapa real, OSM/Esri) e `SvgBasinMap.tsx` (esquemático) | Trocar ou somar mapas (ex.: OpenLayers/QGIS) sem mexer em filtros e gaveta |
 | Contexto em vez de eventos globais | `components/platform/PlatformContext.tsx` | Qualquer botão abre termo, cadastro ou chat (substitui o antigo `data-action`) |
 | Store externo + `useSyncExternalStore` | `services/ThemeStore.ts`, `services/SessionUserStore.ts` | Estado do navegador sem divergência entre servidor e cliente |
 | Server Components + `server-only` | `app/*/page.tsx`, `lib/api/server.ts` | Conteúdo no HTML (SEO, sem "carregando") e endereço do Django fora do navegador |

@@ -89,6 +89,8 @@ class SiteContentPresenter:
             "formacoes": field.formacoes,
             "mapX": _number(field.map_x),
             "mapY": _number(field.map_y),
+            "lat": field.latitude,
+            "lng": field.longitude,
             "anpData": field.anp_data,
             "reservatorio": field.reservatorio,
             "logistica": field.logistica,

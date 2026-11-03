@@ -7,8 +7,9 @@
  * lista rápida de campos com o contador, o mapa em si e a gaveta de detalhes.
  *
  * O MapExplorer não sabe como o mapa é desenhado: conversa com ele só pelas props de
- * MapViewProps. Trocar o SvgBasinMap por outro mapa (ex.: OpenLayers + QGIS Server) não muda
- * nada aqui.
+ * MapViewProps. Há duas vistas — o mapa real (LeafletBasinMap, padrão) e o esquemático em SVG
+ * (SvgBasinMap, o único com as camadas temáticas) — e outra (ex.: OpenLayers + QGIS Server)
+ * entraria do mesmo jeito.
  */
 
 import { useMemo, useState } from "react";
@@ -19,7 +20,15 @@ import { MAP_LAYERS, type MapLayerId } from "@/domain/map/MapView";
 import type { Field, FieldType } from "@/types/api";
 
 import { FieldDrawer } from "./FieldDrawer";
+import { LeafletBasinMap } from "./LeafletBasinMap";
 import { SvgBasinMap } from "./SvgBasinMap";
+
+type MapMode = "real" | "schematic";
+
+const MAP_MODES: { value: MapMode; label: string }[] = [
+  { value: "real", label: "Mapa Real" },
+  { value: "schematic", label: "Esquemático" },
+];
 
 /** Classe do selo de tipo na lista rápida. */
 const TYPE_BADGES: Record<FieldType, string> = {
@@ -88,6 +97,7 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
   const [layers, setLayers] = useState<ReadonlySet<MapLayerId>>(
     () => new Set(MAP_LAYERS.filter((layer) => layer.defaultVisible).map((layer) => layer.id)),
   );
+  const [mode, setMode] = useState<MapMode>("real");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -181,30 +191,60 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
         </aside>
 
         <div className="map-canvas-container">
-          <div className="map-toolbar" role="group" aria-label="Camadas do mapa">
-            <span className="map-toolbar-label">CAMADAS:</span>
-            {MAP_LAYERS.map((layer) => (
-              <button
-                key={layer.id}
-                type="button"
-                className={`map-layer-btn${layers.has(layer.id) ? " active" : ""}`}
-                aria-pressed={layers.has(layer.id)}
-                onClick={() => toggleLayer(layer.id)}
-              >
-                {layer.label}
-              </button>
-            ))}
+          <div className="map-toolbar">
+            <div className="map-toolbar-group" role="group" aria-label="Vista do mapa">
+              <span className="map-toolbar-label">VISTA:</span>
+              {MAP_MODES.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  className={`map-layer-btn${mode === item.value ? " active" : ""}`}
+                  aria-pressed={mode === item.value}
+                  onClick={() => setMode(item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            {mode === "schematic" && (
+              <div className="map-toolbar-group" role="group" aria-label="Camadas do mapa">
+                <span className="map-toolbar-label">CAMADAS:</span>
+                {MAP_LAYERS.map((layer) => (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    className={`map-layer-btn${layers.has(layer.id) ? " active" : ""}`}
+                    aria-pressed={layers.has(layer.id)}
+                    onClick={() => toggleLayer(layer.id)}
+                  >
+                    {layer.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="gis-svg-wrapper">
-            <SvgBasinMap
-              fields={fields}
-              visibleIds={visibleIds}
-              layers={layers}
-              highlightedId={selectedId}
-              onSelect={select}
-            />
-          </div>
+          {mode === "real" ? (
+            <div className="gis-real-wrapper">
+              <LeafletBasinMap
+                fields={fields}
+                visibleIds={visibleIds}
+                layers={layers}
+                highlightedId={selectedId}
+                onSelect={select}
+              />
+            </div>
+          ) : (
+            <div className="gis-svg-wrapper">
+              <SvgBasinMap
+                fields={fields}
+                visibleIds={visibleIds}
+                layers={layers}
+                highlightedId={selectedId}
+                onSelect={select}
+              />
+            </div>
+          )}
 
           <div className="map-legend">
             <div className="map-legend-title">Convenções Cartográficas</div>

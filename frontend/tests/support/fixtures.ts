@@ -20,6 +20,8 @@ export function makeField(partial: Partial<Field> & Pick<Field, "id">): Field {
     formacoes: "Formação",
     mapX: 100,
     mapY: 100,
+    lat: -12.4,
+    lng: -38.4,
     anpData: { historicoProducao12m: [10, 12, 11] },
     logistica: {},
     academicPapers: [],

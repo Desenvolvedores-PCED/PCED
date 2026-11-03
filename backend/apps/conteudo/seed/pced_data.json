@@ -85,6 +85,8 @@
       "formacoes": "Sergi e Candeias",
       "mapX": 470,
       "mapY": 260,
+      "lat": -12.03,
+      "lng": -38.22,
       "anpData": {
         "producaoOleoBblDia": 420,
         "producaoGasMilM3Dia": 12.5,
@@ -200,6 +202,8 @@
       "formacoes": "Candeias e Maracangalha",
       "mapX": 420,
       "mapY": 340,
+      "lat": -12.41,
+      "lng": -38.27,
       "anpData": {
         "producaoOleoBblDia": 35,
         "producaoGasMilM3Dia": 185,
@@ -299,6 +303,8 @@
       "formacoes": "Candeias (Folhelhos fraturados e calcários) e Sergi",
       "mapX": 360,
       "mapY": 480,
+      "lat": -12.64,
+      "lng": -38.52,
       "anpData": {
         "producaoOleoBblDia": 850,
         "producaoGasMilM3Dia": 62,
@@ -391,6 +397,8 @@
       "formacoes": "Sergi e Água Grande",
       "mapX": 430,
       "mapY": 410,
+      "lat": -12.43,
+      "lng": -38.33,
       "anpData": {
         "producaoOleoBblDia": 680,
         "producaoGasMilM3Dia": 95,
@@ -483,6 +491,8 @@
       "formacoes": "Taquipe e Ilhas",
       "mapX": 390,
       "mapY": 450,
+      "lat": -12.53,
+      "lng": -38.43,
       "anpData": {
         "producaoOleoBblDia": 310,
         "producaoGasMilM3Dia": 8,
@@ -573,6 +583,8 @@
       "formacoes": "Água Grande (Arenito eólio super permeável)",
       "mapX": 440,
       "mapY": 370,
+      "lat": -12.38,
+      "lng": -38.36,
       "anpData": {
         "producaoOleoBblDia": 1450,
         "producaoGasMilM3Dia": 82,
@@ -664,6 +676,8 @@
       "formacoes": "Sergi e Candeias",
       "mapX": 410,
       "mapY": 280,
+      "lat": -12.18,
+      "lng": -38.42,
       "anpData": {
         "producaoOleoBblDia": 280,
         "producaoGasMilM3Dia": 6.5,
@@ -754,6 +768,8 @@
       "formacoes": "Sergi e Ilhas",
       "mapX": 330,
       "mapY": 530,
+      "lat": -12.62,
+      "lng": -38.66,
       "anpData": {
         "producaoOleoBblDia": 540,
         "producaoGasMilM3Dia": 15,
@@ -845,6 +861,8 @@
       "formacoes": "Arenitos Sergi, Candeias, Maracangalha e embasamento",
       "mapX": 450,
       "mapY": 210,
+      "lat": -11.95,
+      "lng": -38.32,
       "anpData": {
         "producaoOleoBblDia": 0,
         "producaoGasMilM3Dia": 0,

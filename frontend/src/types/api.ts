@@ -100,6 +100,9 @@ export interface Field {
   formacoes: string;
   mapX: number;
   mapY: number;
+  /** Latitude/longitude (WGS84) no mapa real; null quando o campo ainda não foi georreferenciado. */
+  lat: number | null;
+  lng: number | null;
   anpData: AnpData;
   logistica: Logistics;
   academicPapers: AcademicPaper[];
