@@ -3,15 +3,14 @@
  * resultado e parecer de cada tecnologia, gráficos (vetoriais, os mesmos do painel),
  * contexto da bacia, método, limitações e referências.
  *
- * Gerado inteiro no navegador com o PdfWriter (sem servidor e sem dependências). As cores
- * dos gráficos são as do tema claro do painel, validadas para daltonismo e contraste.
+ * O PDF é montado no navegador com o PdfWriter (sem dependências), a partir da análise e do
+ * resumo do modelo que a API do agente (Python/scikit-learn) devolveu. As cores dos gráficos
+ * são as do tema claro do painel, validadas para daltonismo e contraste.
  */
 
 import { A4, PdfWriter, type Rgb, hex } from "@/lib/pdf/PdfWriter";
 
 import type { Interval } from "./dataset";
-import type { Analysis, GeoAgent, TechnologyOutcome } from "./GeoAgent";
-import { DEFAULT_SEED } from "./GeoAgent";
 import { type Verdict, opinions, recommendations } from "./opinions";
 import {
   INPUT_BY_KEY,
@@ -21,11 +20,13 @@ import {
   categoryLabel,
   formatInput,
 } from "./parameters";
-import { AUDIT_NOTES, MAX_SCORE } from "./technologies";
+import { MAX_SCORE } from "./technologies";
+import type { Analysis, GeoAgentMeta, TechnologyOutcome } from "./types";
 
 export interface GeoReportInput {
   analysis: Analysis;
-  agent: GeoAgent;
+  /** Intervalos, resumo do modelo e notas de auditoria (GET /api/geoagent/). */
+  meta: GeoAgentMeta;
   /** Nome do caso, ex.: "Sori · 1352,6-1364,0 m". */
   caseLabel: string;
   /** De onde vêm os dados, ex.: "Intervalo da planilha aplicacao_ut.xlsx (linha 84)". */
@@ -455,7 +456,7 @@ function histogram(pdf: PdfWriter, o: TechnologyOutcome, x: number, y: number, w
 }
 
 /** Porosidade × permeabilidade da bacia, a relação aprendida e o caso. */
-function scatter(pdf: PdfWriter, a: Analysis, agent: GeoAgent, x: number, y: number, w: number): number {
+function scatter(pdf: PdfWriter, a: Analysis, meta: GeoAgentMeta, x: number, y: number, w: number): number {
   pdf.text(x, y + 9, "Porosidade × permeabilidade na bacia e a relação aprendida pelo agente", {
     size: 9,
     bold: true,
@@ -488,30 +489,23 @@ function scatter(pdf: PdfWriter, a: Analysis, agent: GeoAgent, x: number, y: num
   pdf.text(x, top - 4, "Permeabilidade (mD, escala log)", { size: 7.5, color: C.muted });
 
   const est = (k: string) => a.estimativas.find((e) => e.key === k)!;
-  const depth = est("profundidadeM").p50!;
-  const node = agent.model.node("permeabilidadeMd");
-  if (node) {
-    const ends = [0, pMax].map((p) => ({
-      p,
-      mu: agent.model.conditional(node, { porosidadePct: p, profundidadeM: depth }).mu,
-    }));
-    const s = node.model.residualSd;
+  const curve = a.curvaPermeabilidade;
+  if (curve.length >= 2) {
     pdf.polygon(
       [
-        [sx(ends[0]!.p), sy(ends[0]!.mu + s)],
-        [sx(ends[1]!.p), sy(ends[1]!.mu + s)],
-        [sx(ends[1]!.p), sy(ends[1]!.mu - s)],
-        [sx(ends[0]!.p), sy(ends[0]!.mu - s)],
+        ...curve.map((c) => [sx(c.p), sy(c.mu + c.sigma)] as const),
+        ...[...curve].reverse().map((c) => [sx(c.p), sy(c.mu - c.sigma)] as const),
       ],
       { fill: C.bandFill },
     );
-    pdf.line(sx(ends[0]!.p), sy(ends[0]!.mu), sx(ends[1]!.p), sy(ends[1]!.mu), {
-      stroke: C.s1,
-      lineWidth: 1.4,
-    });
+    curve
+      .slice(1)
+      .forEach((c, i) =>
+        pdf.line(sx(curve[i]!.p), sy(curve[i]!.mu), sx(c.p), sy(c.mu), { stroke: C.s1, lineWidth: 1.4 }),
+      );
   }
 
-  for (const i of agent.trainingIntervals) {
+  for (const i of meta.intervalos) {
     const p = i.entradas.porosidadePct;
     const k = i.entradas.permeabilidadeMd;
     if (typeof p !== "number" || typeof k !== "number" || k <= 0) continue;
@@ -572,7 +566,7 @@ function estimateText(a: Analysis, key: string): string {
 
 /** Gera o PDF completo. */
 export function buildGeoReport(input: GeoReportInput): Uint8Array {
-  const { analysis: a, agent, caseLabel, caseSource, edited = false } = input;
+  const { analysis: a, meta, caseLabel, caseSource, edited = false } = input;
   const generatedAt = input.generatedAt ?? new Date();
   const when = generatedAt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
   const pdf = new PdfWriter({
@@ -756,7 +750,7 @@ export function buildGeoReport(input: GeoReportInput): Uint8Array {
   /* Contexto */
   flow.heading("7. Contexto da bacia");
   flow.ensure(260);
-  flow.y += scatter(pdf, a, agent, MARGIN, flow.y, WIDTH);
+  flow.y += scatter(pdf, a, meta, MARGIN, flow.y, WIDTH);
   flow.subheading("Intervalos reais mais parecidos");
   if (a.analogos.analogs.length) {
     flow.table(
@@ -791,43 +785,43 @@ export function buildGeoReport(input: GeoReportInput): Uint8Array {
   flow.heading("8. Método, qualidade do modelo e limitações");
   flow.paragraph(
     `As regras são as 12 de geologia da planilha aplicacao_ut.xlsx (aba Register) para as seis tecnologias. ` +
-      `O agente aprendeu de ${agent.trainingIntervals.length} intervalos da Bacia do Recôncavo uma rede bayesiana ` +
-      "com relações lineares em escala log: a porosidade depende da profundidade, a permeabilidade da porosidade e " +
-      "da profundidade, o grau API do fluido e a viscosidade do grau API. Litologias, falhas e fraturas seguem a " +
-      `frequência observada na bacia. Os dados que faltam são sorteados em ${a.cenarios.toLocaleString("pt-BR")} ` +
-      `cenários (semente ${DEFAULT_SEED}, resultado reproduzível), ponderados pela coerência com os dados conhecidos, ` +
-      "e cada cenário passa pelas regras. Os análogos são os 5 intervalos completos mais próximos nas propriedades conhecidas.",
+      `O agente é um modelo de machine learning em Python (scikit-learn) treinado com ${meta.modelo.intervalosTreino} ` +
+      "intervalos da Bacia do Recôncavo: uma rede bayesiana em que a porosidade depende da profundidade, a " +
+      "permeabilidade da porosidade e da profundidade, o grau API do fluido e a viscosidade do grau API. Para cada " +
+      "relação foram treinados dois candidatos, regressão linear bayesiana e processo gaussiano, e ficou o que previu " +
+      "melhor fora da amostra (validação cruzada em 10 partes). Litologias, falhas e fraturas seguem a frequência " +
+      `observada na bacia. Os dados que faltam são sorteados em ${a.cenarios.toLocaleString("pt-BR")} cenários ` +
+      `(semente ${a.semente}, resultado reproduzível), ponderados pela coerência com os dados conhecidos, e cada ` +
+      "cenário passa pelas regras. Os análogos são os 5 intervalos completos mais próximos nas propriedades conhecidas.",
   );
   flow.table(
     [
-      { label: "Propriedade", width: 120 },
-      { label: "Explicada por", width: 150 },
-      { label: "Intervalos", width: 56, align: "right" },
-      { label: "Erro típico", width: 76, align: "right" },
-      { label: "Q² fora da amostra", width: WIDTH - 402, align: "right" },
+      { label: "Propriedade", width: 104 },
+      { label: "Explicada por", width: 118 },
+      { label: "Algoritmo", width: 112 },
+      { label: "Intervalos", width: 48, align: "right" },
+      { label: "Erro típico", width: 60, align: "right" },
+      { label: "Q²", width: WIDTH - 442, align: "right" },
     ],
-    agent.model.numeric.map((n) => {
-      const def = INPUT_BY_KEY[n.key];
-      return [
-        def.label,
-        n.parents.length ? n.parents.map((p) => p.label).join(", ") : "distribuição da bacia",
-        String(n.model.n),
-        n.log
-          ? `x ${num(10 ** n.model.residualSd)}`
-          : `± ${num(n.model.residualSd)} ${def.unit ?? ""}`.trim(),
-        n.cv ? num(n.cv.q2, 2) : "—",
-      ];
-    }),
+    meta.modelo.numericas.map((n) => [
+      n.label,
+      n.explicadaPor.length ? n.explicadaPor.join(", ") : "—",
+      n.algoritmoNome,
+      String(n.n),
+      n.log ? `x ${num(10 ** n.erroTipico)}` : `± ${num(n.erroTipico)} ${n.unit}`.trim(),
+      n.q2 === null ? "—" : num(n.q2, 2),
+    ]),
     { size: 7.5 },
   );
   flow.paragraph(
-    "Q² mede a previsão em intervalos deixados fora do treino (1 = perfeita; perto de 0 = só a média da bacia). " +
+    "Q² e erro típico medem a previsão em intervalos deixados fora do treino (Q² 1 = perfeita; perto de 0 = só a " +
+      "média da bacia). " +
       "Com poucos dados, as relações são fracas: as probabilidades indicam tendência, não substituem medições.",
     { size: 8.5, color: C.muted },
   );
   flow.subheading("Pontos das fórmulas da planilha para revisar");
   flow.bullets(
-    AUDIT_NOTES.map((n) => `${n.tecnologia} · ${n.parametro}: ${n.texto}`),
+    meta.notasAuditoria.map((n) => `${n.tecnologia} · ${n.parametro}: ${n.texto}`),
     { size: 8.5 },
   );
 
@@ -836,6 +830,8 @@ export function buildGeoReport(input: GeoReportInput): Uint8Array {
     [
       "Câmara, G. A. B.; Gálvez-Martos, J. L. (2022). Decision-Making Method for Application of Underground " +
         "Technologies in Porous Geological Reservoirs. Advances in Cleaner Production, 11th International Workshop, Florença.",
+      "Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825-2830.",
+      "Rasmussen, C. E.; Williams, C. K. I. (2006). Gaussian Processes for Machine Learning. MIT Press.",
       "Taber, J. J.; Martin, F. D.; Seright, R. S. (1997). EOR screening criteria revisited, partes 1 e 2. SPE Reservoir Engineering, 12(03).",
       "Van Gessel, S. et al. (2017). ESTMAP Energy Storage Data Collection Report. Projeto ENER/C2/2014-640.",
       "Succar, S.; Williams, R. H. (2008). Compressed air energy storage: theory, resources, and applications for wind power. Princeton.",

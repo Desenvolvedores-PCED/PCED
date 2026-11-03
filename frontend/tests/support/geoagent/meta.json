@@ -1,0 +1,4848 @@
+{
+  "fonte": "aplicacao_ut.xlsx, aba Register (Câmara & Gálvez-Martos, 2022). Dados abertos da ANP.",
+  "intervalos": [
+    {
+      "id": "r6",
+      "linha": 6,
+      "campo": "Araças Leste",
+      "poco": "1-ARL-1-BA",
+      "intervalo": "3288 - 3296",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Candeias/Mb Água Grande/Fm Itaparica",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 20.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 3290.0,
+        "espessuraReservatorioM": 12.0,
+        "fluido": "oleo",
+        "grauApi": 43.0,
+        "viscosidadeCp": 1.0,
+        "porosidadePct": 10.0,
+        "permeabilidadeMd": 0.007
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9
+        }
+      }
+    },
+    {
+      "id": "r7",
+      "linha": 7,
+      "campo": "Araças Leste",
+      "poco": "1-SEG-1-BA",
+      "intervalo": "3237 - 3269",
+      "entradas": {
+        "seloLitologia": "Siltstone",
+        "formacao": "Fm Sergi",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 6.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 3350.0,
+        "espessuraReservatorioM": 185.0,
+        "fluido": "oleo",
+        "grauApi": 41.09,
+        "viscosidadeCp": 2.0,
+        "porosidadePct": 9.0,
+        "permeabilidadeMd": 1.48
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 0,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 7
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0.5,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 8.5
+        }
+      }
+    },
+    {
+      "id": "r8",
+      "linha": 8,
+      "campo": "Fazenda Azevedo Oeste",
+      "poco": "1-FAO-1-BA",
+      "intervalo": "2387 – 2398",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Candeias",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 8.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2392.0,
+        "espessuraReservatorioM": 10.0,
+        "fluido": "oleo",
+        "grauApi": 38.6,
+        "viscosidadeCp": 0.51,
+        "porosidadePct": 9.7,
+        "permeabilidadeMd": 5.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9
+        }
+      }
+    },
+    {
+      "id": "r9",
+      "linha": 9,
+      "campo": "Fazenda Azevedo Oeste",
+      "poco": "1-FAO-1-BA",
+      "intervalo": "2484 – 2509",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Candeias",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 19.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2500.0,
+        "espessuraReservatorioM": 18.0,
+        "fluido": "oleo",
+        "grauApi": 33.9,
+        "viscosidadeCp": 0.51,
+        "porosidadePct": 10.1,
+        "permeabilidadeMd": 3.4
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9
+        }
+      }
+    },
+    {
+      "id": "r10",
+      "linha": 10,
+      "campo": "Fazenda Azevedo Oeste",
+      "poco": "1-FAO-1-BA",
+      "intervalo": "3020 – 3023",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Itaparica",
+        "reservatorioLitologia": "Sandstone",
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "espessuraReservatorioM": 1.0,
+        "fluido": "oleo",
+        "porosidadePct": 12.7,
+        "permeabilidadeMd": 33.9
+      }
+    },
+    {
+      "id": "r11",
+      "linha": 11,
+      "campo": "Fazenda Azevedo Oeste",
+      "poco": "1-FAO-2-BA",
+      "intervalo": "1059 – 1066",
+      "entradas": {
+        "seloLitologia": "Siltstone",
+        "formacao": "Marfim",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 5.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 902.0,
+        "espessuraReservatorioM": 5.0,
+        "fluido": "oleo",
+        "grauApi": 39.0,
+        "viscosidadeCp": 1.4,
+        "porosidadePct": 18.0,
+        "permeabilidadeMd": 359.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 7
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0.5,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9
+        }
+      }
+    },
+    {
+      "id": "r12",
+      "linha": 12,
+      "campo": "Fazenda Azevedo Oeste",
+      "poco": "1-FAO-2-BA",
+      "intervalo": "2422 – 2423",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Candeias",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 11.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2425.0,
+        "espessuraReservatorioM": 6.0,
+        "fluido": "oleo_gas",
+        "grauApi": 33.9,
+        "viscosidadeCp": 1.4,
+        "porosidadePct": 11.0,
+        "permeabilidadeMd": 33.94
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": false,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r13",
+      "linha": 13,
+      "campo": "Fazenda Azevedo Oeste",
+      "poco": "1-FAO-2-BA",
+      "intervalo": "2603 – 2605",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Candeias",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 15.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2602.0,
+        "espessuraReservatorioM": 6.0,
+        "fluido": "gas",
+        "grauApi": 33.9,
+        "viscosidadeCp": 1.4,
+        "porosidadePct": 15.0,
+        "permeabilidadeMd": 33.94
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 0,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "r14",
+      "linha": 14,
+      "campo": "Santana",
+      "poco": "Group Well 01",
+      "intervalo": "467 - 474,5",
+      "entradas": {
+        "seloLitologia": "Sandstone",
+        "formacao": "Azevedo",
+        "reservatorioLitologia": "Shale",
+        "seloEspessuraM": 5.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 467.0,
+        "espessuraReservatorioM": 7.5,
+        "fluido": "oleo",
+        "grauApi": 37.0,
+        "viscosidadeCp": 1.4,
+        "porosidadePct": 14.0,
+        "permeabilidadeMd": 208.5
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 7
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 0,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 7
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0.5,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 7.5
+        }
+      }
+    },
+    {
+      "id": "r15",
+      "linha": 15,
+      "campo": "Santana",
+      "poco": "Group Well  02",
+      "intervalo": "890 - 911",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "São Paulo/Catu",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 9.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 890.0,
+        "espessuraReservatorioM": 4.0,
+        "fluido": "oleo",
+        "grauApi": 36.75,
+        "viscosidadeCp": 1.4,
+        "porosidadePct": 14.0,
+        "permeabilidadeMd": 12.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r16",
+      "linha": 16,
+      "campo": "Santana",
+      "poco": "Group Well  03",
+      "intervalo": "1652 - 1682",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Itaparica/Mb Agua Grande",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 34.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1652.0,
+        "espessuraReservatorioM": 8.5,
+        "fluido": "oleo",
+        "grauApi": 39.74,
+        "viscosidadeCp": 1.252,
+        "porosidadePct": 17.0,
+        "permeabilidadeMd": 70.93
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r17",
+      "linha": 17,
+      "campo": "Santana",
+      "poco": "Group Well  04",
+      "intervalo": "1707 - 1800",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Itaparica/Mb Agua Grande",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 44.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1707.0,
+        "espessuraReservatorioM": 7.9,
+        "fluido": "oleo",
+        "grauApi": 37.0,
+        "viscosidadeCp": 1.4,
+        "porosidadePct": 16.3,
+        "permeabilidadeMd": 70.93
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r18",
+      "linha": 18,
+      "campo": "Santana",
+      "poco": "Group Well  05",
+      "intervalo": "1833 - 1844",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Itaparica/Mb Agua Grande",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 27.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1833.0,
+        "espessuraReservatorioM": 11.0,
+        "fluido": "oleo",
+        "grauApi": 37.0,
+        "viscosidadeCp": 1.25,
+        "porosidadePct": 12.5,
+        "permeabilidadeMd": 26.6
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r19",
+      "linha": 19,
+      "campo": "Beija Flor",
+      "poco": "4-MP-12-BA",
+      "intervalo": "2203 - 2210",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Maracangalha",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 5.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2203.0,
+        "espessuraReservatorioM": 7.0,
+        "fluido": "oleo",
+        "grauApi": 37.0,
+        "viscosidadeCp": 1.25,
+        "porosidadePct": 16.0,
+        "permeabilidadeMd": 2.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9
+        }
+      }
+    },
+    {
+      "id": "r20",
+      "linha": 20,
+      "campo": "Beija Flor",
+      "poco": "4-MP-12-BA",
+      "intervalo": "2285 - 2307",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Maracangalha",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 10.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2285.0,
+        "espessuraReservatorioM": 10.0,
+        "fluido": "gas",
+        "grauApi": 37.0,
+        "viscosidadeCp": 1.25,
+        "porosidadePct": 18.0,
+        "permeabilidadeMd": 2.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "r21",
+      "linha": 21,
+      "campo": "Camaçari",
+      "poco": "1-CA-2-BA",
+      "intervalo": "922,5 - 926,7",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Ilhas Superior/Pojuca",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 6.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 922.5,
+        "espessuraReservatorioM": 10.0,
+        "fluido": "oleo",
+        "grauApi": 37.6,
+        "viscosidadeCp": 2.0,
+        "porosidadePct": 20.0,
+        "permeabilidadeMd": 16.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "r22",
+      "linha": 22,
+      "campo": "Camaçari",
+      "poco": "6-CA-10-BA",
+      "intervalo": "2219,5 - 2244,5",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Candeias/Mb Caruaçu",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 2.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2219.5,
+        "espessuraReservatorioM": 3.0,
+        "fluido": "gas",
+        "grauApi": 37.6,
+        "viscosidadeCp": 0.02,
+        "porosidadePct": 15.0,
+        "permeabilidadeMd": 16.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "r23",
+      "linha": 23,
+      "campo": "Camaçari",
+      "poco": "7-CA-8-BA",
+      "intervalo": "912,9 - 917,1",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Ilhas/Pojuca",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 6.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 912.9,
+        "espessuraReservatorioM": 4.2,
+        "fluido": "gas",
+        "grauApi": 37.6,
+        "viscosidadeCp": 0.0232,
+        "porosidadePct": 20.0,
+        "permeabilidadeMd": 110.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 0,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11
+        }
+      }
+    },
+    {
+      "id": "r24",
+      "linha": 24,
+      "campo": "Camaçari",
+      "poco": "7-CA-9-BA",
+      "intervalo": "826,5 - 835",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Ilhas/Pojuca",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 4.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 826.5,
+        "espessuraReservatorioM": 1.9,
+        "fluido": "gas",
+        "grauApi": 37.6,
+        "viscosidadeCp": 0.0232,
+        "porosidadePct": 18.9,
+        "permeabilidadeMd": 110.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r25",
+      "linha": 25,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "1363,0-1375,5",
+      "entradas": {
+        "seloLitologia": "Conglomerate",
+        "formacao": "Fm Salvador/Mb Morro do Barro",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 5.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1363.0,
+        "espessuraReservatorioM": 8.7,
+        "fluido": "gas",
+        "grauApi": 58.18,
+        "viscosidadeCp": 0.0147,
+        "porosidadePct": 19.0,
+        "permeabilidadeMd": 9.2
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 7.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        }
+      }
+    },
+    {
+      "id": "r26",
+      "linha": 26,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "1408,5-1414,0",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Salvador/Mb Morro do Barro",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 2.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1408.5,
+        "espessuraReservatorioM": 4.6,
+        "fluido": "gas",
+        "grauApi": 58.75,
+        "viscosidadeCp": 0.0147,
+        "porosidadePct": 19.0,
+        "permeabilidadeMd": 38.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "r27",
+      "linha": 27,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "1440,0-1443,0",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Salvador/Mb Morro do Barro",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 3.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1440.0,
+        "espessuraReservatorioM": 3.4,
+        "fluido": "gas",
+        "grauApi": 63.9,
+        "viscosidadeCp": 0.0212,
+        "porosidadePct": 20.0,
+        "permeabilidadeMd": 33.0
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10.5
+        }
+      }
+    },
+    {
+      "id": "r28",
+      "linha": 28,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "1626,0-1630,2",
+      "entradas": {
+        "profundidadeM": 1626.0,
+        "espessuraReservatorioM": 2.0,
+        "fluido": "gas",
+        "porosidadePct": 18.0
+      }
+    },
+    {
+      "id": "r29",
+      "linha": 29,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "1695,0-1707,0",
+      "entradas": {
+        "profundidadeM": 1695.0,
+        "espessuraReservatorioM": 1.2,
+        "fluido": "gas",
+        "porosidadePct": 15.0
+      }
+    },
+    {
+      "id": "r30",
+      "linha": 30,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "1984,5-1996,5",
+      "entradas": {
+        "profundidadeM": 1984.5,
+        "espessuraReservatorioM": 4.0,
+        "fluido": "gas",
+        "porosidadePct": 13.0
+      }
+    },
+    {
+      "id": "r31",
+      "linha": 31,
+      "campo": "Lagoa Verde",
+      "poco": "1-LV-1-BA",
+      "intervalo": "2102,0-2113,0",
+      "entradas": { "profundidadeM": 2102.0, "fluido": "gas", "porosidadePct": 10.0 }
+    },
+    {
+      "id": "r32",
+      "linha": 32,
+      "campo": "Lagoa Verde",
+      "poco": "3-LV-2-BA",
+      "intervalo": "1296,0-1304,0",
+      "entradas": { "profundidadeM": 1296.0, "fluido": "oleo_gas" }
+    },
+    {
+      "id": "r33",
+      "linha": 33,
+      "campo": "Lagoa Verde",
+      "poco": "3-LV-2-BA",
+      "intervalo": "1322,0-1325,5",
+      "entradas": { "profundidadeM": 1322.0, "fluido": "oleo_gas" }
+    },
+    {
+      "id": "r35",
+      "linha": 35,
+      "campo": "Lagoa Verde",
+      "poco": "7-LV-4-BA",
+      "intervalo": "1371,0-1378,0",
+      "entradas": {
+        "seloLitologia": "Conglomerate",
+        "formacao": "Fm Salvador/Mb Morro do Barro",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 5.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1371.0,
+        "espessuraReservatorioM": 6.3,
+        "fluido": "gas",
+        "grauApi": 63.9,
+        "viscosidadeCp": 0.0212,
+        "porosidadePct": 20.0,
+        "permeabilidadeMd": 12.2
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 0.5,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 0,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 8.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        }
+      }
+    },
+    {
+      "id": "r36",
+      "linha": 36,
+      "campo": "Bom Lugar/ Riacho Quiricó",
+      "poco": "1-BL-1-BA",
+      "intervalo": "2490,0-2505,4",
+      "entradas": {
+        "seloLitologia": "Sandstone",
+        "formacao": "Fm Maracangalha/Mb Caruaçu",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 4.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2490.0,
+        "espessuraReservatorioM": 10.0,
+        "fluido": "oleo",
+        "grauApi": 36.9,
+        "viscosidadeCp": 0.65,
+        "porosidadePct": 12.0,
+        "permeabilidadeMd": 1.1
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 10
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 8
+        }
+      }
+    },
+    {
+      "id": "r37",
+      "linha": 37,
+      "campo": "Bom Lugar/ Riacho Quiricó",
+      "poco": "1-BL-1-BA",
+      "intervalo": "2504,7-2520,0",
+      "entradas": {
+        "seloLitologia": "Sandstone",
+        "formacao": "Fm Maracangalha/Mb Caruaçu",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 2.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 2504.0,
+        "espessuraReservatorioM": 53.0,
+        "fluido": "oleo",
+        "grauApi": 37.9,
+        "viscosidadeCp": 0.5,
+        "porosidadePct": 12.0,
+        "permeabilidadeMd": 1.1
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 10.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 8
+        }
+      }
+    },
+    {
+      "id": "r42",
+      "linha": 42,
+      "campo": "Bom Lugar/ Riacho Quiricó",
+      "poco": "1-RQ-1-BA",
+      "intervalo": "2930-3005",
+      "entradas": {
+        "seloLitologia": "Calcilutite",
+        "formacao": "Fm Candeias/Mb Gomo",
+        "reservatorioLitologia": "Shale",
+        "seloEspessuraM": 2.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "Fracture",
+        "profundidadeM": 2956.0,
+        "espessuraReservatorioM": 15.0,
+        "fluido": "oleo",
+        "grauApi": 35.0,
+        "viscosidadeCp": 0.43,
+        "porosidadePct": 13.0,
+        "permeabilidadeMd": 1.4
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 0,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 9
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 0,
+            "seloEspessura": 0,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 6.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 0,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 6.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 0,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0.5,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": true,
+          "total": 7.5
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0,
+            "falhas": 1,
+            "fraturas": 0,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 0,
+            "permeabilidade": 0,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0.5
+          },
+          "descartado": true,
+          "total": 6
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 0,
+            "reservatorioLitologia": 0.5,
+            "falhas": 1,
+            "fraturas": 0,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 6.5
+        }
+      }
+    },
+    {
+      "id": "r44",
+      "linha": 44,
+      "campo": "Pojuca Norte",
+      "poco": "1-PJN-1",
+      "intervalo": "1394,0-1420,0",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Itaparica/Mb Agua Grande",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 13.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1394.0,
+        "espessuraReservatorioM": 26.0,
+        "fluido": "gas",
+        "grauApi": 64.3,
+        "viscosidadeCp": 1.252,
+        "porosidadePct": 14.0,
+        "permeabilidadeMd": 70.93
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10.5
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 0.5,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "r47",
+      "linha": 47,
+      "campo": "Pojuca Norte",
+      "poco": "3-PJN-3",
+      "intervalo": "1400,0-1443,0",
+      "entradas": {
+        "seloLitologia": "Shale",
+        "formacao": "Fm Itaparica/Mb Agua Grande",
+        "reservatorioLitologia": "Sandstone",
+        "seloEspessuraM": 154.0,
+        "informacaoCriticaSelo": "No",
+        "falhas": "Unfaulted",
+        "fraturas": "No fracture",
+        "profundidadeM": 1400.0,
+        "espessuraReservatorioM": 43.0,
+        "fluido": "gas",
+        "grauApi": 64.3,
+        "viscosidadeCp": 1.252,
+        "porosidadePct": 15.0,
+        "permeabilidadeMd": 70.93
+      },
+      "planilha": {
+        "eor_co2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 0
+          },
+          "descartado": true,
+          "total": 11
+        },
+        "ccs": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11
+        },
+        "caes": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 11.5
+        },
+        "usg_ng": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_h2": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 1,
+            "profundidade": 1,
+            "permeabilidade": 1,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 12
+        },
+        "usg_p2g": {
+          "notas": {
+            "seloLitologia": 1,
+            "reservatorioLitologia": 1,
+            "falhas": 1,
+            "fraturas": 1,
+            "seloEspessura": 1,
+            "espessuraReservatorio": 1,
+            "porosidade": 0.5,
+            "profundidade": 0.5,
+            "permeabilidade": 0.5,
+            "viscosidade": 1,
+            "grauApi": 1,
+            "fluido": 1
+          },
+          "descartado": false,
+          "total": 10.5
+        }
+      }
+    },
+    {
+      "id": "r54",
+      "linha": 54,
+      "campo": "Bom Viver",
+      "poco": "1-BV-1-BA",
+      "intervalo": "466,0-472,0",
+      "entradas": { "fluido": "oleo", "grauApi": 40.19, "porosidadePct": 21.0 }
+    },
+    {
+      "id": "r57",
+      "linha": 57,
+      "campo": "Caracatu",
+      "poco": "1-CTU-001-BA",
+      "intervalo": "2350 a 2900",
+      "entradas": { "formacao": "Candeias", "grauApi": 40.0 }
+    },
+    {
+      "id": "r59",
+      "linha": 59,
+      "campo": "Caracatu",
+      "poco": "1-CTU-002-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Sergi", "permeabilidadeMd": 0.15 }
+    },
+    {
+      "id": "r60",
+      "linha": 60,
+      "campo": "Cinzento",
+      "poco": "1-CZ1-BA",
+      "intervalo": "3460-3670",
+      "entradas": { "formacao": "Candeias", "fluido": "gas" }
+    },
+    {
+      "id": "r63",
+      "linha": 63,
+      "campo": "Dias D'Ávila",
+      "poco": "1-DA-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Pojuca",
+        "profundidadeM": 2870.0,
+        "espessuraReservatorioM": 22.0,
+        "fluido": "gas",
+        "porosidadePct": 15.0,
+        "permeabilidadeMd": 0.1
+      }
+    },
+    {
+      "id": "r64",
+      "linha": 64,
+      "campo": "Fazenda São Paulo",
+      "poco": "1-FSP-001-BA",
+      "intervalo": "1028 a 1037",
+      "entradas": { "formacao": "Candeias", "fluido": "oleo_gas", "grauApi": 22.0 }
+    },
+    {
+      "id": "r66",
+      "linha": 66,
+      "campo": "Gamboa",
+      "poco": "1-GB-1-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Salvador", "fluido": "gas" }
+    },
+    {
+      "id": "r68",
+      "linha": 68,
+      "campo": "Fazenda Gameleira",
+      "poco": "1-FGA-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Pojuca - Arenito Imbé",
+        "profundidadeM": 600.0,
+        "espessuraReservatorioM": 14.0,
+        "fluido": "gas",
+        "porosidadePct": 15.7
+      }
+    },
+    {
+      "id": "r69",
+      "linha": 69,
+      "campo": "Fazenda Gameleira",
+      "poco": "6-BRSA-286D-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Pojuca - Arenito Cambuqui",
+        "profundidadeM": 700.0,
+        "espessuraReservatorioM": 6.0,
+        "porosidadePct": 14.8
+      }
+    },
+    {
+      "id": "r70",
+      "linha": 70,
+      "campo": "Jacarandá",
+      "poco": "1-JD-1-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Candeias", "profundidadeM": 1700.0, "grauApi": 37.0 }
+    },
+    {
+      "id": "r73",
+      "linha": 73,
+      "campo": "Miranga Leste",
+      "poco": "4-MGL-1-BA",
+      "intervalo": "1336-1343",
+      "entradas": {
+        "formacao": "Pojuca - Arenito Azevedo",
+        "profundidadeM": 1340.0,
+        "espessuraReservatorioM": 5.0,
+        "fluido": "oleo",
+        "grauApi": 35.3,
+        "viscosidadeCp": 5.36,
+        "porosidadePct": 26.0
+      }
+    },
+    {
+      "id": "r74",
+      "linha": 74,
+      "campo": "Miranga Leste",
+      "poco": "3-MGL-2-BA",
+      "intervalo": "1489-1493",
+      "entradas": {
+        "formacao": "Pojuca - Arenito Cambuqui",
+        "profundidadeM": 1490.0,
+        "espessuraReservatorioM": 4.5,
+        "grauApi": 35.4,
+        "viscosidadeCp": 3.69,
+        "porosidadePct": 17.5
+      }
+    },
+    {
+      "id": "r75",
+      "linha": 75,
+      "campo": "Miranga Leste",
+      "poco": "3-MGL-2-BA",
+      "intervalo": "1747-1753",
+      "entradas": {
+        "formacao": "Pojuca - Arenito Santiago",
+        "profundidadeM": 1750.0,
+        "espessuraReservatorioM": 3.0,
+        "grauApi": 36.9,
+        "viscosidadeCp": 1.465,
+        "porosidadePct": 19.0
+      }
+    },
+    {
+      "id": "r76",
+      "linha": 76,
+      "campo": "Paramirim do Vencimento",
+      "poco": "1-PV-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Sergi",
+        "profundidadeM": 1000.0,
+        "fluido": "oleo_gas",
+        "grauApi": 31.1,
+        "viscosidadeCp": 151.8
+      }
+    },
+    {
+      "id": "r79",
+      "linha": 79,
+      "campo": "Pitanga",
+      "poco": "1-P-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Candeias",
+        "profundidadeM": { "min": 1195.0, "max": 1225.0 },
+        "fluido": "oleo_gas",
+        "grauApi": 33.0
+      }
+    },
+    {
+      "id": "r81",
+      "linha": 81,
+      "campo": "Riacho Sesmaria",
+      "poco": "1-RSI-1-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Candeias", "fluido": "oleo_gas", "grauApi": 42.0 }
+    },
+    {
+      "id": "r82",
+      "linha": 82,
+      "campo": "Rio Santana",
+      "poco": "1-RSA-1-BA",
+      "intervalo": "2484,5-2488,0",
+      "entradas": {
+        "formacao": "Itaparica",
+        "profundidadeM": 2480.0,
+        "fluido": "oleo",
+        "porosidadePct": 16.0
+      }
+    },
+    {
+      "id": "r83",
+      "linha": 83,
+      "campo": "Rio Una",
+      "poco": "1-RU-1-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Candeias", "profundidadeM": 2100.0, "grauApi": 33.0 }
+    },
+    {
+      "id": "r84",
+      "linha": 84,
+      "campo": "Sori",
+      "poco": "1-FS-1-BA",
+      "intervalo": "1352,6-1364,0",
+      "entradas": {
+        "formacao": "Pojuca",
+        "profundidadeM": 1420.0,
+        "espessuraReservatorioM": 6.2,
+        "fluido": "gas",
+        "porosidadePct": 18.1
+      }
+    },
+    {
+      "id": "r85",
+      "linha": 85,
+      "campo": "Sori",
+      "poco": "1-FS-1-BA",
+      "intervalo": "1419,0-1426,0",
+      "entradas": { "espessuraReservatorioM": 6.4, "porosidadePct": 14.7 }
+    },
+    {
+      "id": "r86",
+      "linha": 86,
+      "campo": "Sori",
+      "poco": "1-FS-1-BA",
+      "intervalo": "1675,0-1686,3",
+      "entradas": { "espessuraReservatorioM": 10.0, "porosidadePct": 13.9 }
+    },
+    {
+      "id": "r87",
+      "linha": 87,
+      "campo": "Sori",
+      "poco": "1-FS-1-BA",
+      "intervalo": "1744,8-1754,8",
+      "entradas": { "espessuraReservatorioM": 10.0, "porosidadePct": 17.0 }
+    },
+    {
+      "id": "r88",
+      "linha": 88,
+      "campo": "Sori",
+      "poco": "1-FS-1-BA",
+      "intervalo": "2555,3-2563,9",
+      "entradas": { "espessuraReservatorioM": 8.3, "porosidadePct": 11.5 }
+    },
+    {
+      "id": "r91",
+      "linha": 91,
+      "campo": "Vale de Quiricó",
+      "poco": "1-VQ-1-BA",
+      "intervalo": "1770-1790",
+      "entradas": {
+        "formacao": "Marfim",
+        "profundidadeM": 1780.0,
+        "fluido": "oleo",
+        "grauApi": 39.0,
+        "viscosidadeCp": 0.89
+      }
+    },
+    {
+      "id": "r92",
+      "linha": 92,
+      "campo": "Vale de Quiricó",
+      "poco": "1-VQ-1-BA",
+      "intervalo": null,
+      "entradas": { "profundidadeM": 1600.0, "fluido": "gas" }
+    },
+    {
+      "id": "r94",
+      "linha": 94,
+      "campo": "Acajá-Burizinho",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "formacao": "Salvador", "porosidadePct": 29.0, "permeabilidadeMd": 294.0 }
+    },
+    {
+      "id": "r95",
+      "linha": 95,
+      "campo": "Acajá-Burizinho",
+      "poco": null,
+      "intervalo": null,
+      "entradas": {
+        "fluido": "oleo",
+        "grauApi": 38.0,
+        "porosidadePct": { "min": 15.0, "max": 20.0 },
+        "permeabilidadeMd": 10.0
+      }
+    },
+    {
+      "id": "r97",
+      "linha": 97,
+      "campo": "Cambacica",
+      "poco": "1-MGB-1D-BA",
+      "intervalo": "2546,8-2591,5",
+      "entradas": { "espessuraReservatorioM": 9.1, "fluido": "gas", "porosidadePct": 11.0 }
+    },
+    {
+      "id": "r99",
+      "linha": 99,
+      "campo": "Dom João",
+      "poco": "1-DJ-01-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Sergi", "profundidadeM": { "min": 150.0, "max": 370.0 }, "grauApi": 37.4 }
+    },
+    {
+      "id": "r102",
+      "linha": 102,
+      "campo": "Fazenda Imbé",
+      "poco": "1-FI-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Água Grande, Sergi, Boipeba, Pojuca, Candeias, Marfim",
+        "fluido": "oleo",
+        "grauApi": 21.0
+      }
+    },
+    {
+      "id": "r103",
+      "linha": 103,
+      "campo": "Fazenda Imbé",
+      "poco": "1-FI-1-BA",
+      "intervalo": null,
+      "entradas": { "fluido": "gas" }
+    },
+    {
+      "id": "r104",
+      "linha": 104,
+      "campo": "Guanambi",
+      "poco": "1-BRSA-470D-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Água Grande",
+        "espessuraReservatorioM": 6.0,
+        "fluido": "oleo",
+        "grauApi": 34.0,
+        "permeabilidadeMd": 16.0
+      }
+    },
+    {
+      "id": "r106",
+      "linha": 106,
+      "campo": "Itaparica",
+      "poco": "54 terra",
+      "intervalo": null,
+      "entradas": { "formacao": "Água Grande", "fluido": "oleo_gas", "grauApi": 34.0 }
+    },
+    {
+      "id": "r107",
+      "linha": 107,
+      "campo": "Itaparica",
+      "poco": "16 mar",
+      "intervalo": null,
+      "entradas": { "formacao": "Sergi", "espessuraReservatorioM": 10.0, "grauApi": 26.0 }
+    },
+    {
+      "id": "r108",
+      "linha": 108,
+      "campo": "Jandaia",
+      "poco": "1-BRSA-305DP-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Água Grande", "fluido": "oleo" }
+    },
+    {
+      "id": "r111",
+      "linha": 111,
+      "campo": "Juriti",
+      "poco": "4-FI-108-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Água Grande",
+        "profundidadeM": 2176.0,
+        "fluido": "oleo_gas",
+        "grauApi": 42.0,
+        "viscosidadeCp": 0.65,
+        "porosidadePct": { "min": 11.0, "max": 15.0 },
+        "permeabilidadeMd": { "min": 200.0, "max": 500.0 }
+      }
+    },
+    {
+      "id": "r112",
+      "linha": 112,
+      "campo": "Lagoa do Paulo Sul",
+      "poco": "LPS-01",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Pojuca e Ilhas",
+        "fluido": "oleo",
+        "grauApi": 36.0,
+        "porosidadePct": 12.0,
+        "permeabilidadeMd": 15.0
+      }
+    },
+    {
+      "id": "r113",
+      "linha": 113,
+      "campo": "Quererá",
+      "poco": "1-QE-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Candeias/Biritingas",
+        "espessuraReservatorioM": { "min": 2.0, "max": 11.0 },
+        "fluido": "oleo_gas",
+        "grauApi": 39.0,
+        "porosidadePct": { "min": 13.3, "max": 21.6 },
+        "permeabilidadeMd": { "min": 36.6, "max": 474.0 }
+      }
+    },
+    {
+      "id": "r116",
+      "linha": 116,
+      "campo": "Tangará",
+      "poco": "1-BRSA-378-BA",
+      "intervalo": null,
+      "entradas": { "fluido": "oleo" }
+    },
+    {
+      "id": "r120",
+      "linha": 120,
+      "campo": "Tico-Tico",
+      "poco": "1-WW-1-BA",
+      "intervalo": "1810-1814",
+      "entradas": { "formacao": "Candeias", "fluido": "oleo" }
+    },
+    {
+      "id": "r121",
+      "linha": 121,
+      "campo": "Trovoada",
+      "poco": "1-PSY-0018-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Água Grande",
+        "fluido": "oleo",
+        "grauApi": 33.0,
+        "porosidadePct": 13.0,
+        "permeabilidadeMd": 2.4
+      }
+    },
+    {
+      "id": "r122",
+      "linha": 122,
+      "campo": "Uirapuru",
+      "poco": "1-MPE-1-BA",
+      "intervalo": null,
+      "entradas": { "formacao": "Água Grande - Zona A (superior)", "fluido": "oleo_gas", "grauApi": 41.3 }
+    },
+    {
+      "id": "r124",
+      "linha": 124,
+      "campo": "Miranga",
+      "poco": "1-MG-1-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Marfim e Pojuca",
+        "profundidadeM": { "min": 900.0, "max": 1450.0 },
+        "grauApi": { "min": 37.0, "max": 42.0 },
+        "porosidadePct": { "min": 18.0, "max": 24.0 }
+      }
+    },
+    {
+      "id": "r128",
+      "linha": 128,
+      "campo": "Água Grande",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 37.7 }
+    },
+    {
+      "id": "r129",
+      "linha": 129,
+      "campo": "Araças",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 33.0 }
+    },
+    {
+      "id": "r130",
+      "linha": 130,
+      "campo": "Bela Vista",
+      "poco": "1-BLV-1-BA",
+      "intervalo": "1.448 - 1.459",
+      "entradas": {
+        "formacao": "Água Grande e Itaparica",
+        "espessuraReservatorioM": 9.1,
+        "fluido": "oleo",
+        "grauApi": 24.0,
+        "porosidadePct": { "min": 8.0, "max": 14.0 }
+      }
+    },
+    {
+      "id": "r131",
+      "linha": 131,
+      "campo": "Bela Vista",
+      "poco": "3-BLV-2-BA",
+      "intervalo": "1.571 - 1.583",
+      "entradas": {
+        "formacao": "Água Grande",
+        "espessuraReservatorioM": 8.7,
+        "fluido": "oleo",
+        "porosidadePct": { "min": 6.0, "max": 15.0 }
+      }
+    },
+    {
+      "id": "r132",
+      "linha": 132,
+      "campo": "Bela Vista",
+      "poco": "3-BLV-3-BA",
+      "intervalo": "1.490 - 1.495",
+      "entradas": {
+        "formacao": "Candeias (Mb Gomo)",
+        "espessuraReservatorioM": 1.8,
+        "fluido": "oleo",
+        "grauApi": 38.0,
+        "porosidadePct": 10.0
+      }
+    },
+    {
+      "id": "r133",
+      "linha": 133,
+      "campo": "Bela Vista",
+      "poco": "7-BLV-4-BA",
+      "intervalo": "1.377 - 1.382",
+      "entradas": {
+        "formacao": "Candeias (Mb Gomo)",
+        "espessuraReservatorioM": 2.0,
+        "fluido": "oleo_gas",
+        "grauApi": 34.0,
+        "porosidadePct": 10.0
+      }
+    },
+    {
+      "id": "r134",
+      "linha": 134,
+      "campo": "Bela Vista",
+      "poco": "7-BLV-4-BA",
+      "intervalo": "1.455 - 1.468",
+      "entradas": { "espessuraReservatorioM": 3.0, "porosidadePct": 11.0 }
+    },
+    {
+      "id": "r135",
+      "linha": 135,
+      "campo": "Bela Vista",
+      "poco": "7-BLV-5-BA",
+      "intervalo": "1.481 - 1.507",
+      "entradas": {
+        "formacao": "Candeias (Mb Gomo)",
+        "espessuraReservatorioM": 3.1,
+        "fluido": "oleo_gas",
+        "grauApi": 34.0,
+        "porosidadePct": 12.0
+      }
+    },
+    {
+      "id": "r136",
+      "linha": 136,
+      "campo": "Bela Vista",
+      "poco": "7-BLV-6-BA",
+      "intervalo": "Aband.",
+      "entradas": {
+        "formacao": "Candeias (Mb Gomo)",
+        "espessuraReservatorioM": { "min": 3.0, "max": 3.5 },
+        "porosidadePct": { "min": 10.0, "max": 12.0 }
+      }
+    },
+    {
+      "id": "r138",
+      "linha": 138,
+      "campo": "Brejinho",
+      "poco": "5",
+      "intervalo": null,
+      "entradas": { "grauApi": 31.0 }
+    },
+    {
+      "id": "r139",
+      "linha": 139,
+      "campo": "Buracica",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 35.0 }
+    },
+    {
+      "id": "r140",
+      "linha": 140,
+      "campo": "Canabrava",
+      "poco": "4",
+      "intervalo": null,
+      "entradas": { "grauApi": 31.0 }
+    },
+    {
+      "id": "r141",
+      "linha": 141,
+      "campo": "Candeias",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 30.3 }
+    },
+    {
+      "id": "r142",
+      "linha": 142,
+      "campo": "Cassarongongo",
+      "poco": "141",
+      "intervalo": null,
+      "entradas": { "grauApi": 33.5 }
+    },
+    {
+      "id": "r143",
+      "linha": 143,
+      "campo": "Fazenda Bálsamo",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 29.5 }
+    },
+    {
+      "id": "r144",
+      "linha": 144,
+      "campo": "Fazenda Mamoeiro",
+      "poco": "1-FMO-001-BA",
+      "intervalo": null,
+      "entradas": {
+        "formacao": "Água Grande",
+        "profundidadeM": 3250.0,
+        "espessuraReservatorioM": 16.5,
+        "fluido": "oleo",
+        "grauApi": 42.7,
+        "viscosidadeCp": 0.26,
+        "porosidadePct": 15.0,
+        "permeabilidadeMd": 2.0
+      }
+    },
+    {
+      "id": "r145",
+      "linha": 145,
+      "campo": "Fazenda Mamoeiro",
+      "poco": "1-FMO-001-BA",
+      "intervalo": null,
+      "entradas": { "fluido": "gas" }
+    },
+    {
+      "id": "r146",
+      "linha": 146,
+      "campo": "Jacuipe",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "formacao": "Maracangalha", "fluido": "gas" }
+    },
+    {
+      "id": "r148",
+      "linha": 148,
+      "campo": "Mata de São João",
+      "poco": "75",
+      "intervalo": null,
+      "entradas": { "grauApi": 36.1 }
+    },
+    {
+      "id": "r149",
+      "linha": 149,
+      "campo": "Morro do Barro",
+      "poco": "11",
+      "intervalo": null,
+      "entradas": { "formacao": "Salvador e Sergi", "fluido": "gas", "grauApi": 42.0 }
+    },
+    {
+      "id": "r150",
+      "linha": 150,
+      "campo": "Norte Fazenda Caruaçu",
+      "poco": "32",
+      "intervalo": null,
+      "entradas": { "grauApi": 37.0 }
+    },
+    {
+      "id": "r151",
+      "linha": 151,
+      "campo": "Quiambina",
+      "poco": "1-QB-4A-BA",
+      "intervalo": "625 - 630",
+      "entradas": {
+        "formacao": "Candeias",
+        "espessuraReservatorioM": 3.5,
+        "grauApi": 28.0,
+        "porosidadePct": 25.0
+      }
+    },
+    {
+      "id": "r153",
+      "linha": 153,
+      "campo": "Remanso",
+      "poco": "75",
+      "intervalo": null,
+      "entradas": { "grauApi": 39.0 }
+    },
+    {
+      "id": "r154",
+      "linha": 154,
+      "campo": "Rio dos Ovos",
+      "poco": "13",
+      "intervalo": null,
+      "entradas": { "grauApi": 34.0 }
+    },
+    {
+      "id": "r155",
+      "linha": 155,
+      "campo": "São Pedro",
+      "poco": "5",
+      "intervalo": null,
+      "entradas": { "grauApi": 38.5 }
+    },
+    {
+      "id": "r156",
+      "linha": 156,
+      "campo": "Sesmaria",
+      "poco": "21",
+      "intervalo": null,
+      "entradas": { "grauApi": 36.5 }
+    },
+    {
+      "id": "r157",
+      "linha": 157,
+      "campo": "Taquipe",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 38.0 }
+    },
+    {
+      "id": "r159",
+      "linha": 159,
+      "campo": "Apraius",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 35.1 }
+    },
+    {
+      "id": "r160",
+      "linha": 160,
+      "campo": "Cexis",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 41.5 }
+    },
+    {
+      "id": "r161",
+      "linha": 161,
+      "campo": "Conceição",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 39.5 }
+    },
+    {
+      "id": "r162",
+      "linha": 162,
+      "campo": "Fazenda Alvorada",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 31.5 }
+    },
+    {
+      "id": "r163",
+      "linha": 163,
+      "campo": "Fazenda Onça",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 33.0 }
+    },
+    {
+      "id": "r164",
+      "linha": 164,
+      "campo": "Fazenda Panelas",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 34.5 }
+    },
+    {
+      "id": "r165",
+      "linha": 165,
+      "campo": "Fazenda Rio Branco",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 35.0 }
+    },
+    {
+      "id": "r166",
+      "linha": 166,
+      "campo": "Fazenda Santo Estavão",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 34.0 }
+    },
+    {
+      "id": "r167",
+      "linha": 167,
+      "campo": "Malombê",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 32.4 }
+    },
+    {
+      "id": "r168",
+      "linha": 168,
+      "campo": "Miranga Norte",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 36.3 }
+    },
+    {
+      "id": "r169",
+      "linha": 169,
+      "campo": "Riacho da Barra",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 38.5 }
+    },
+    {
+      "id": "r170",
+      "linha": 170,
+      "campo": "Riacho Ouricuri",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 31.8 }
+    },
+    {
+      "id": "r171",
+      "linha": 171,
+      "campo": "Rio do Bu",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 33.0 }
+    },
+    {
+      "id": "r172",
+      "linha": 172,
+      "campo": "Rio Itariri",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 32.0 }
+    },
+    {
+      "id": "r173",
+      "linha": 173,
+      "campo": "Rio Pojuca",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 33.1 }
+    },
+    {
+      "id": "r174",
+      "linha": 174,
+      "campo": "São Domingos",
+      "poco": null,
+      "intervalo": null,
+      "entradas": { "grauApi": 35.2 }
+    }
+  ],
+  "tecnologias": [
+    {
+      "id": "eor_co2",
+      "sigla": "EOR-CO2",
+      "nome": "Recuperação avançada com CO2",
+      "maturidade": "Madura",
+      "criterios": {
+        "seloLitologia": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+        "reservatorioLitologia": "carbonato ou arenito",
+        "falhas": "sem falhas",
+        "fraturas": "sem fraturas",
+        "seloEspessura": "sem problema relatado no selo (a planilha lê a coluna N)",
+        "espessuraReservatorio": "qualquer valor (só registro)",
+        "porosidade": "qualquer valor (só registro)",
+        "profundidade": "≥ 762 m",
+        "permeabilidade": "qualquer valor (só registro)",
+        "viscosidade": "< 10 cP",
+        "grauApi": "> 22 °API",
+        "fluido": "óleo = 1; óleo e gás = 0,5; gás = 0"
+      }
+    },
+    {
+      "id": "ccs",
+      "sigla": "CCS",
+      "nome": "Captura e armazenamento de carbono",
+      "maturidade": "Comprovada",
+      "criterios": {
+        "seloLitologia": "folhelho, argilito, sal, magmática não fraturada ou arenito ou anidrita",
+        "reservatorioLitologia": "carbonato, calcário, siltito ou arenito",
+        "falhas": "sem falhas = 1; falha só no selo ou só no reservatório = 0,5",
+        "fraturas": "sem fraturas",
+        "seloEspessura": "≥ 20 m = 1; 10 a 20 m = 0,5; ≤ 10 m = 0",
+        "espessuraReservatorio": "≥ 10 m",
+        "porosidade": "≥ 20 % = 1; 10 a 20 % = 0,5; < 10 % = 0",
+        "profundidade": "≥ 800 m",
+        "permeabilidade": "≥ 10 mD = 0,5; < 10 mD = 0",
+        "viscosidade": "qualquer valor (só registro)",
+        "grauApi": "qualquer valor (só registro)",
+        "fluido": "qualquer valor (só registro)"
+      }
+    },
+    {
+      "id": "caes",
+      "sigla": "CAES",
+      "nome": "Armazenamento de energia por ar comprimido",
+      "maturidade": "Prospectiva (pilotos)",
+      "criterios": {
+        "seloLitologia": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+        "reservatorioLitologia": "dolomito, calcário, areias em lençol ou arenito",
+        "falhas": "sem falhas",
+        "fraturas": "sem fraturas",
+        "seloEspessura": "≥ 6 m = 1; < 6 m = 0,5",
+        "espessuraReservatorio": "≥ 6,1 m (20 pés)",
+        "porosidade": "≥ 30 % = 1; ≤ 15 % = 0,5; entre 15 e 30 % = 0 (como na planilha)",
+        "profundidade": "914 a 1.829 m (3.000 a 6.000 pés)",
+        "permeabilidade": "< 400 mD",
+        "viscosidade": "qualquer valor (só registro)",
+        "grauApi": "qualquer valor (só registro)",
+        "fluido": "gás = 1; óleo ou óleo e gás = 0,5"
+      }
+    },
+    {
+      "id": "usg_ng",
+      "sigla": "USG NG",
+      "nome": "Estocagem subterrânea de gás natural",
+      "maturidade": "Madura",
+      "criterios": {
+        "seloLitologia": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+        "reservatorioLitologia": "calcário ou arenito",
+        "falhas": "sem falhas",
+        "fraturas": "sem fraturas",
+        "seloEspessura": "sem problema relatado no selo (a planilha lê a coluna N)",
+        "espessuraReservatorio": "≥ 6,7 m (22 pés) = 1; menor = 0,5",
+        "porosidade": "> 8 %",
+        "profundidade": "200 a 2.000 m = 1; > 2.000 m = 0,5; < 200 m = 0",
+        "permeabilidade": "> 10 mD",
+        "viscosidade": "qualquer valor (só registro)",
+        "grauApi": "qualquer valor (só registro)",
+        "fluido": "qualquer valor (só registro)"
+      }
+    },
+    {
+      "id": "usg_h2",
+      "sigla": "USG H2",
+      "nome": "Estocagem subterrânea de hidrogênio",
+      "maturidade": "Prospectiva (pilotos)",
+      "criterios": {
+        "seloLitologia": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+        "reservatorioLitologia": "conglomerado, arenito ou carbonato = 1; siltito = 0,5",
+        "falhas": "sem falhas",
+        "fraturas": "sem fraturas",
+        "seloEspessura": "> 20 m = 1; menor = 0,5",
+        "espessuraReservatorio": "≥ 10 m",
+        "porosidade": "≥ 10 %",
+        "profundidade": "500 a 2.500 m",
+        "permeabilidade": "> 50 mD em arenito ou > 10 mD em carbonato",
+        "viscosidade": "qualquer valor (só registro)",
+        "grauApi": "qualquer valor (só registro)",
+        "fluido": "gás = 1; óleo ou óleo e gás = 0,5"
+      }
+    },
+    {
+      "id": "usg_p2g",
+      "sigla": "USG P2G",
+      "nome": "Power-to-Gas com estocagem subterrânea",
+      "maturidade": "Prospectiva (pesquisa)",
+      "criterios": {
+        "seloLitologia": "folhelho, argilito, sal ou magmática não fraturada = 1; siltito = 0,5; arenito ou anidrita = 0",
+        "reservatorioLitologia": "arenito = 1; outras = 0,5",
+        "falhas": "sem falhas",
+        "fraturas": "sem fraturas",
+        "seloEspessura": "> 20 m = 1; menor = 0,5",
+        "espessuraReservatorio": "≥ 2,5 m",
+        "porosidade": "20 a 30 % = 1; fora = 0,5",
+        "profundidade": "815 a 1.022 m = 1; fora = 0,5",
+        "permeabilidade": "500 a 700 mD = 1; fora = 0,5",
+        "viscosidade": "qualquer valor (só registro)",
+        "grauApi": "qualquer valor (só registro)",
+        "fluido": "gás = 1; óleo e gás = 0,5; óleo = 0"
+      }
+    }
+  ],
+  "notasAuditoria": [
+    {
+      "tecnologia": "CCS",
+      "parametro": "Permeabilidade",
+      "texto": "A fórmula prevê nota 1 acima de 300 mD, mas o teste \"≥ 10\" vem antes e captura todos os valores. Na prática nenhum reservatório recebe 1 e todo valor a partir de 10 mD fica com 0,5."
+    },
+    {
+      "tecnologia": "CAES",
+      "parametro": "Porosidade",
+      "texto": "Porosidade até 15 % vale 0,5, a partir de 30 % vale 1 e entre 15 e 30 % vale 0, o que descarta a faixa mais comum dos arenitos produtores. Parece uma inversão de faixas."
+    },
+    {
+      "tecnologia": "CAES",
+      "parametro": "Permeabilidade",
+      "texto": "Permeabilidade a partir de 400 mD descarta o reservatório. Vale conferir o sentido do limite na referência."
+    },
+    {
+      "tecnologia": "EOR-CO2",
+      "parametro": "Espessura do reservatório e viscosidade",
+      "texto": "A planilha tem duas versões da regra. Nas linhas 6 a 24 qualquer espessura passa e a viscosidade tem de ficar abaixo de 10 cP (Taber et al., 1997). Da linha 25 em diante, a espessura precisa de 6,7 m e a viscosidade vai até 20 cP. O agente usa a primeira versão em todos os intervalos."
+    },
+    {
+      "tecnologia": "EOR-CO2 e USG NG",
+      "parametro": "Espessura do selo",
+      "texto": "A fórmula lê a coluna N (\"algum problema relatado no selo?\") em vez da espessura do selo (coluna M)."
+    },
+    {
+      "tecnologia": "Todas",
+      "parametro": "Dados ausentes",
+      "texto": "Célula vazia vira zero no Excel: um intervalo sem profundidade ou sem litologia é descartado por falta de dado, não por inaptidão. O agente trata a falta como incerteza e estima a probabilidade."
+    }
+  ],
+  "modelo": {
+    "intervalosTreino": 120,
+    "intervalosReferencia": 27,
+    "semente": 20220715,
+    "cenarios": 3000,
+    "numericas": [
+      {
+        "key": "profundidadeM",
+        "label": "Profundidade",
+        "unit": "m",
+        "explicadaPor": [],
+        "algoritmo": "marginal",
+        "algoritmoNome": "Distribuição da bacia",
+        "n": 48,
+        "log": true,
+        "erroTipico": 0.1968167218099083,
+        "q2": null,
+        "candidatos": {}
+      },
+      {
+        "key": "porosidadePct",
+        "label": "Porosidade",
+        "unit": "%",
+        "explicadaPor": ["log profundidade"],
+        "algoritmo": "gp",
+        "algoritmoNome": "Processo gaussiano",
+        "n": 40,
+        "log": false,
+        "erroTipico": 2.8232731087616734,
+        "q2": 0.37846050913439977,
+        "candidatos": { "bayes": -0.036350860278270725, "gp": 0.37846050913439977 }
+      },
+      {
+        "key": "permeabilidadeMd",
+        "label": "Permeabilidade",
+        "unit": "mD",
+        "explicadaPor": ["porosidade", "log profundidade"],
+        "algoritmo": "bayes",
+        "algoritmoNome": "Regressão linear bayesiana",
+        "n": 29,
+        "log": true,
+        "erroTipico": 0.7790820927807413,
+        "q2": 0.40642086958220647,
+        "candidatos": { "bayes": 0.40642086958220647, "gp": 0.41644435898200716 }
+      },
+      {
+        "key": "espessuraReservatorioM",
+        "label": "Espessura do reservatório",
+        "unit": "m",
+        "explicadaPor": [],
+        "algoritmo": "marginal",
+        "algoritmoNome": "Distribuição da bacia",
+        "n": 53,
+        "log": true,
+        "erroTipico": 0.40200224286584013,
+        "q2": null,
+        "candidatos": {}
+      },
+      {
+        "key": "seloEspessuraM",
+        "label": "Espessura do selo",
+        "unit": "m",
+        "explicadaPor": [],
+        "algoritmo": "marginal",
+        "algoritmoNome": "Distribuição da bacia",
+        "n": 27,
+        "log": true,
+        "erroTipico": 0.45525884576579706,
+        "q2": null,
+        "candidatos": {}
+      },
+      {
+        "key": "grauApi",
+        "label": "Grau API",
+        "unit": "°API",
+        "explicadaPor": ["fluido gás", "fluido óleo e gás"],
+        "algoritmo": "bayes",
+        "algoritmoNome": "Regressão linear bayesiana",
+        "n": 49,
+        "log": false,
+        "erroTipico": 8.09288134054353,
+        "q2": 0.2970611100685252,
+        "candidatos": { "bayes": 0.2970611100685252, "gp": 0.30954746187536997 }
+      },
+      {
+        "key": "viscosidadeCp",
+        "label": "Viscosidade",
+        "unit": "cP",
+        "explicadaPor": ["grau API", "fluido gás"],
+        "algoritmo": "bayes",
+        "algoritmoNome": "Regressão linear bayesiana",
+        "n": 32,
+        "log": true,
+        "erroTipico": 0.7526663507509176,
+        "q2": 0.25492132648656307,
+        "candidatos": { "bayes": 0.25492132648656307, "gp": 0.23376280593089616 }
+      }
+    ],
+    "categoricas": [
+      {
+        "key": "fluido",
+        "label": "Fluido",
+        "n": 71,
+        "categorias": [
+          { "valor": "oleo", "p": 0.44594594594594594 },
+          { "valor": "gas", "p": 0.36486486486486486 },
+          { "valor": "oleo_gas", "p": 0.1891891891891892 }
+        ]
+      },
+      {
+        "key": "seloLitologia",
+        "label": "Litologia do selo",
+        "n": 28,
+        "categorias": [
+          { "valor": "Shale", "p": 0.6363636363636364 },
+          { "valor": "Siltstone", "p": 0.09090909090909091 },
+          { "valor": "Sandstone", "p": 0.12121212121212122 },
+          { "valor": "Conglomerate", "p": 0.09090909090909091 },
+          { "valor": "Calcilutite", "p": 0.06060606060606061 }
+        ]
+      },
+      {
+        "key": "reservatorioLitologia",
+        "label": "Litologia do reservatório",
+        "n": 28,
+        "categorias": [
+          { "valor": "Sandstone", "p": 0.9 },
+          { "valor": "Shale", "p": 0.1 }
+        ]
+      },
+      {
+        "key": "informacaoCriticaSelo",
+        "label": "Problema relatado no selo",
+        "n": 28,
+        "categorias": [
+          { "valor": "No", "p": 0.9666666666666667 },
+          { "valor": "Yes", "p": 0.03333333333333333 }
+        ]
+      },
+      {
+        "key": "falhas",
+        "label": "Falhas",
+        "n": 28,
+        "categorias": [
+          { "valor": "Unfaulted", "p": 0.9354838709677419 },
+          { "valor": "Cap Rock faulted", "p": 0.03225806451612903 },
+          { "valor": "Reservoir Rock faulted", "p": 0.03225806451612903 }
+        ]
+      },
+      {
+        "key": "fraturas",
+        "label": "Fraturas",
+        "n": 28,
+        "categorias": [
+          { "valor": "No fracture", "p": 0.9333333333333333 },
+          { "valor": "Fracture", "p": 0.06666666666666667 }
+        ]
+      }
+    ]
+  },
+  "cenariosValidacao": [
+    { "id": "perm", "label": "Sem permeabilidade" },
+    { "id": "selo", "label": "Sem dados do selo" },
+    { "id": "estrutura", "label": "Sem litologias, falhas e fraturas" },
+    { "id": "minimo", "label": "Só profundidade, porosidade e fluido" }
+  ]
+}

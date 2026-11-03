@@ -3,14 +3,14 @@
 Lê a aba "Register" (colunas J a W: dados geológicos por intervalo de reservatório) e,
 nos intervalos com os 13 dados completos, também as notas Go/No-Go que a própria planilha
 calculou para as seis tecnologias (EOR-CO2, CCS, CAES, USG NG, USG H2 e USG P2G). Essas
-notas servem de gabarito nos testes: o motor de regras do front-end tem de reproduzi-las.
+notas servem de gabarito nos testes: o motor de regras do agente (backend/apps/geoagent) tem de reproduzi-las.
 
 Uso (precisa do openpyxl, que não faz parte do requirements do back-end):
 
     pip install openpyxl
     python scripts/extrair_geologia_planilha.py aplicacao_ut.xlsx
 
-Saída: frontend/src/domain/geoagent/data/intervalos-reconcavo.json
+Saída: backend/apps/geoagent/dados/intervalos-reconcavo.json
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "frontend/src/domain/geoagent/data/intervalos-reconcavo.json"
+OUT = ROOT / "backend/apps/geoagent/dados/intervalos-reconcavo.json"
 
 FIRST_ROW, LAST_ROW = 6, 219
 

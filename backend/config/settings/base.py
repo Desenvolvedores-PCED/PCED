@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "apps.conteudo",
     "apps.cadastros",
     "apps.assistente",
+    "apps.geoagent",
     # Histórico de migrações do app antigo (as tabelas vieram dele); sem código próprio
     "portal",
 ]
@@ -195,6 +196,10 @@ RATE_LIMITS = {
     "demand_interest": env_str("RATE_LIMIT_DEMAND_INTEREST", "20/h"),
     # 1 manifestação por pessoa por demanda por dia (evita inflar o contador)
     "demand_interest_same": "1/d",
+    # Agente Geológico: cada análise simula milhares de cenários (~0,2 s de CPU); o painel
+    # recalcula enquanto o visitante digita, com espera entre as teclas
+    "geoagent_analysis": env_str("RATE_LIMIT_GEOAGENT_ANALYSIS", "60/m"),
+    "geoagent_validation": env_str("RATE_LIMIT_GEOAGENT_VALIDATION", "20/h"),
 }
 
 # Documentos da base de conhecimento (upload no admin)

@@ -244,8 +244,24 @@ e recomendações, dados do reservatório, resultado e parecer de cada tecnologi
 referências. O PDF é montado no próprio navegador, sem servidor e sem biblioteca externa
 (`frontend/src/lib/pdf/`).
 
-O cálculo fica em `frontend/src/domain/geoagent/` e roda no navegador. Os dados de treino vêm
-da planilha. Se ela mudar, gere o JSON de novo (precisa do `openpyxl`):
+O agente é uma ferramenta de machine learning em Python que roda no Django
+(`backend/apps/geoagent/`, com numpy e scikit-learn, já no `requirements.txt`). Para cada
+relação entre propriedades (porosidade × profundidade, permeabilidade × porosidade e
+profundidade, grau API × fluido, viscosidade × grau API) ele treina uma regressão linear
+bayesiana e um processo gaussiano e fica com o que prevê melhor fora da amostra (validação
+cruzada em 10 partes). O modelo é treinado na primeira chamada de cada processo do Django
+(alguns segundos) e fica em memória; cada análise simula 3.000 cenários em cerca de 0,2 s. O
+front-end (`frontend/src/domain/geoagent/`) só chama a API e desenha o resultado:
+
+| Rota | O que faz |
+| ---- | --------- |
+| `GET /api/geoagent/` | Intervalos de treino, regras das tecnologias, notas de auditoria e o resumo do modelo |
+| `POST /api/geoagent/analise/` | Analisa um reservatório (`{"entradas": {...}, "excluirId": "r84"}`); limite `RATE_LIMIT_GEOAGENT_ANALYSIS` (padrão 60/min) |
+| `GET /api/geoagent/validacao/<cenário>/` | Validação deixa-um-fora (`perm`, `selo`, `estrutura`, `minimo`); limite `RATE_LIMIT_GEOAGENT_VALIDATION` (padrão 20/h) |
+
+Os dados de treino vêm da planilha e ficam em
+`backend/apps/geoagent/dados/intervalos-reconcavo.json`. Se ela mudar, gere o JSON de novo
+(precisa do `openpyxl`) e reinicie o Django:
 
 ```powershell
 pip install openpyxl

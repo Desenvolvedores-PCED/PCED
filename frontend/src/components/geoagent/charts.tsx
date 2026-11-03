@@ -12,10 +12,9 @@
 import { type ReactNode, useState } from "react";
 
 import type { Interval } from "@/domain/geoagent/dataset";
-import type { Analysis, Sensitivity, TechnologyOutcome } from "@/domain/geoagent/GeoAgent";
-import type { ImputationModel } from "@/domain/geoagent/ImputationModel";
 import { categoryLabel, formatInput, PARAMETER_IDS, PARAMETER_LABELS } from "@/domain/geoagent/parameters";
 import { MAX_SCORE } from "@/domain/geoagent/technologies";
+import type { Analysis, Sensitivity, TechnologyOutcome } from "@/domain/geoagent/types";
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 const num = (n: number, digits = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: digits });
@@ -495,11 +494,9 @@ function PointShape({ fluid, x, y }: { fluid: string | undefined; x: number; y: 
  */
 export function PorosityPermeabilityChart({
   analysis,
-  model,
   intervals,
 }: {
   analysis: Analysis;
-  model: ImputationModel;
   intervals: readonly Interval[];
 }) {
   const [readout, setReadout] = useState<string | null>(null);
@@ -524,14 +521,12 @@ export function PorosityPermeabilityChart({
 
   const est = (key: "porosidadePct" | "permeabilidadeMd" | "profundidadeM") =>
     analysis.estimativas.find((e) => e.key === key)!;
-  const depth = est("profundidadeM").p50!;
-  const node = model.node("permeabilidadeMd");
-  const line = node
-    ? [pMin, pMax].map((p) => {
-        const { mu } = model.conditional(node, { porosidadePct: p, profundidadeM: depth });
-        return { p, mu, sigma: node.model.residualSd };
-      })
-    : [];
+  // Curva aprendida pelo modelo (pode ser não linear: processo gaussiano)
+  const line = analysis.curvaPermeabilidade;
+  const path = (points: readonly { x: number; y: number }[]) =>
+    points.map((pt, i) => `${i ? "L" : "M"}${pt.x},${pt.y}`).join("");
+  const upper = line.map((c) => ({ x: sx(c.p), y: sy(c.mu + c.sigma) }));
+  const lower = line.map((c) => ({ x: sx(c.p), y: sy(c.mu - c.sigma) })).reverse();
 
   const poro = est("porosidadePct");
   const perm = est("permeabilidadeMd");
@@ -584,19 +579,10 @@ export function PorosityPermeabilityChart({
           Permeabilidade (mD, log)
         </text>
 
-        {line.length === 2 && (
+        {line.length >= 2 && (
           <>
-            <path
-              d={`M${sx(line[0]!.p)},${sy(line[0]!.mu + line[0]!.sigma)}L${sx(line[1]!.p)},${sy(line[1]!.mu + line[1]!.sigma)}L${sx(line[1]!.p)},${sy(line[1]!.mu - line[1]!.sigma)}L${sx(line[0]!.p)},${sy(line[0]!.mu - line[0]!.sigma)}z`}
-              className="geo-band"
-            />
-            <line
-              x1={sx(line[0]!.p)}
-              y1={sy(line[0]!.mu)}
-              x2={sx(line[1]!.p)}
-              y2={sy(line[1]!.mu)}
-              className="geo-trend"
-            />
+            <path d={`${path([...upper, ...lower])}z`} className="geo-band" />
+            <path d={path(line.map((c) => ({ x: sx(c.p), y: sy(c.mu) })))} className="geo-trend" />
           </>
         )}
 

@@ -32,6 +32,7 @@ Os motivos estão em [adr/0001-monolito-modular.md](adr/0001-monolito-modular.md
 | `conteudo` | Conteúdo editorial (campos, trabalhos, módulos, regulação, screening, equipe, parceiros, demandas, termo) e `GET /api/pced-data/` | `core` |
 | `cadastros` | Ações públicas dos visitantes: cadastro RV e interesse em demandas | `core`, `conteudo` |
 | `assistente` | Assistente de IA (RAG): base de conhecimento, busca, chamada ao modelo, custos | `core`, `conteudo` |
+| `geoagent` | Agente Geológico de screening: modelo de machine learning (numpy + scikit-learn) treinado com os intervalos da planilha, regras Go/No-Go de geologia, análogos e validação; `GET /api/geoagent/`, `POST /api/geoagent/analise/`, `GET /api/geoagent/validacao/<cenário>/` | `core` |
 
 As dependências vão sempre numa direção: `conteudo` não sabe que o assistente existe. O
 assistente descobre mudanças de conteúdo ouvindo os sinais do Django (padrão Observer) e

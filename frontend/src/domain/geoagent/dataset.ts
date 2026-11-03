@@ -1,12 +1,11 @@
 /**
- * Dados de treino do agente: intervalos de reservatório da Bacia do Recôncavo extraídos da
- * planilha aplicacao_ut.xlsx (scripts/extrair_geologia_planilha.py), e a conversão dos campos
- * da plataforma para o mesmo formato.
+ * Intervalos de reservatório da Bacia do Recôncavo (extraídos da planilha aplicacao_ut.xlsx
+ * por scripts/extrair_geologia_planilha.py; o arquivo fica no back-end e chega pela API do
+ * agente) e a conversão dos campos da plataforma para o mesmo formato.
  */
 
 import type { Field } from "@/types/api";
 
-import raw from "./data/intervalos-reconcavo.json";
 import { CATEGORICAL_KEYS, type GeoInputs, NUMERIC_KEYS, type ParameterId } from "./parameters";
 import type { TechnologyId } from "./technologies";
 
@@ -28,18 +27,6 @@ export interface Interval {
   entradas: GeoInputs & { formacao?: string };
   planilha?: Record<TechnologyId, SpreadsheetResult>;
 }
-
-interface Dataset {
-  fonte: string;
-  intervalos: Interval[];
-}
-
-export const DATASET = raw as unknown as Dataset;
-
-export const INTERVALS: readonly Interval[] = DATASET.intervalos;
-
-/** Intervalos com os 13 dados (o gabarito da planilha existe para eles). */
-export const COMPLETE_INTERVALS: readonly Interval[] = INTERVALS.filter((i) => i.planilha);
 
 /** Só as 13 entradas das regras (sem a formação, que é descritiva). */
 export function ruleInputs(inputs: GeoInputs & { formacao?: string }): GeoInputs {

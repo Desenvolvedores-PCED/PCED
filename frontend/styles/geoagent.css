@@ -477,6 +477,7 @@
 }
 
 .geo-trend {
+  fill: none;
   stroke: var(--geo-s1);
   stroke-width: 2;
 }
@@ -637,7 +638,8 @@
   font-weight: 600;
 }
 
-.geo-table tbody th small {
+.geo-table tbody th small,
+.geo-table tbody td small {
   display: block;
   font-weight: 400;
   color: var(--text-muted);

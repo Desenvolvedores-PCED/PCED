@@ -7,8 +7,8 @@
  * só diz "passa" (nenhum zero) ou "descartado".
  */
 
-import type { Analysis, ParameterOutcome, TechnologyOutcome } from "./GeoAgent";
 import { MAX_SCORE } from "./technologies";
+import type { Analysis, ParameterOutcome, TechnologyOutcome } from "./types";
 
 export type Verdict = "favoravel" | "ressalvas" | "inconclusivo" | "desfavoravel";
 

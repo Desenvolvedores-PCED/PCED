@@ -3,23 +3,18 @@
 /**
  * Painel do Agente Geológico de ML (aba Screening da plataforma).
  *
- * O cálculo é todo do domínio (src/domain/geoagent): aqui ficam o caso escolhido, os dados
- * editáveis, a tecnologia em foco e o desenho. A análise roda no navegador e só depois da
- * montagem: os números saem de simulação (com semente fixa), e calcular só no cliente evita
- * qualquer diferença de arredondamento entre o servidor e o navegador.
+ * O agente é um modelo de machine learning em Python (scikit-learn) que roda no Django
+ * (backend/apps/geoagent). Aqui ficam o caso escolhido, os dados editáveis, a tecnologia em
+ * foco e o desenho: o painel busca os intervalos e o resumo do modelo ao montar e pede uma
+ * análise a cada mudança dos dados (com uma pequena espera entre as teclas e cancelando o
+ * pedido anterior). Tudo acontece depois da montagem, então o servidor do Next só manda o
+ * aviso de carregamento.
  */
 
-import { useDeferredValue, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { INTERVALS, type Interval, fieldInputs, knownCount, ruleInputs } from "@/domain/geoagent/dataset";
-import {
-  type Analysis,
-  GeoAgent,
-  type InputEstimate,
-  type ValidationRow,
-  VALIDATION_SCENARIOS,
-  crossValidate,
-} from "@/domain/geoagent/GeoAgent";
+import { geoAgentClient } from "@/domain/geoagent/client";
+import { type Interval, fieldInputs, knownCount, ruleInputs } from "@/domain/geoagent/dataset";
 import {
   CATEGORICAL_KEYS,
   type CategoricalKey,
@@ -36,7 +31,16 @@ import {
 } from "@/domain/geoagent/parameters";
 import { buildGeoReport, reportFileName } from "@/domain/geoagent/GeoReport";
 import { opinions } from "@/domain/geoagent/opinions";
-import { AUDIT_NOTES, TECHNOLOGIES, type TechnologyId } from "@/domain/geoagent/technologies";
+import type { TechnologyId } from "@/domain/geoagent/technologies";
+import type {
+  Analysis,
+  GeoAgentMeta,
+  InputEstimate,
+  ModelSummary,
+  TechnologyInfo,
+  ValidationReport,
+} from "@/domain/geoagent/types";
+import { ApiError } from "@/lib/api/ApiClient";
 import type { Field } from "@/types/api";
 
 import {
@@ -53,17 +57,14 @@ const TOTAL_INPUTS = NUMERIC_KEYS.length + CATEGORICAL_KEYS.length;
 /** Caso inicial: intervalo de Sori com dados parciais (mostra bem a estimativa). */
 const DEFAULT_CASE = "int:r84";
 const HYPOTHETICAL = "hipotetico";
+/** Espera depois da última tecla antes de pedir uma nova análise (ms). */
+const ANALYSIS_DEBOUNCE_MS = 250;
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 const num = (n: number, digits = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: digits });
 
-/** Renderiza só no navegador (o servidor devolve o aviso de carregamento). */
-const useIsClient = () =>
-  useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+const errorMessage = (err: unknown, fallback: string) => (err instanceof ApiError ? err.message : fallback);
+const isAbort = (err: unknown) => err instanceof DOMException && err.name === "AbortError";
 
 interface CaseOption {
   id: string;
@@ -75,7 +76,10 @@ interface CaseOption {
   source: string;
 }
 
-function buildCases(fields: Field[]): {
+function buildCases(
+  fields: Field[],
+  intervals: readonly Interval[],
+): {
   groups: { label: string; options: CaseOption[] }[];
   byId: Map<string, CaseOption>;
 } {
@@ -92,11 +96,11 @@ function buildCases(fields: Field[]): {
   const groups = [
     {
       label: "Intervalos completos da planilha (dados ANP)",
-      options: INTERVALS.filter((i) => i.planilha).map(fromInterval),
+      options: intervals.filter((i) => i.planilha).map(fromInterval),
     },
     {
       label: "Intervalos com dados parciais",
-      options: INTERVALS.filter((i) => !i.planilha && knownCount(i.entradas) >= 2).map(fromInterval),
+      options: intervals.filter((i) => !i.planilha && knownCount(i.entradas) >= 2).map(fromInterval),
     },
     {
       label: "Campos da plataforma (valores ilustrativos)",
@@ -247,6 +251,7 @@ function Kpis({ analysis }: { analysis: Analysis }) {
 
 function AnalogsTable({ analysis }: { analysis: Analysis }) {
   const { analogs, usedKeys } = analysis.analogos;
+  const technologies: TechnologyInfo[] = analysis.tecnologias.map((t) => t.tech);
   if (!analogs.length) {
     return <p className="geo-empty">Informe ao menos um dado numérico ou o fluido para buscar análogos.</p>;
   }
@@ -269,7 +274,7 @@ function AnalogsTable({ analysis }: { analysis: Analysis }) {
               <th scope="col">Perm.</th>
               <th scope="col">Fluido</th>
               <th scope="col">Semelhança</th>
-              {TECHNOLOGIES.map((t) => (
+              {technologies.map((t) => (
                 <th key={t.id} scope="col">
                   {t.sigla}
                 </th>
@@ -288,7 +293,7 @@ function AnalogsTable({ analysis }: { analysis: Analysis }) {
                 <td>{shortInput(interval, "permeabilidadeMd")}</td>
                 <td>{categoryLabel(interval.entradas.fluido)}</td>
                 <td>{pct(similarity)}</td>
-                {TECHNOLOGIES.map((t) => {
+                {technologies.map((t) => {
                   const out = interval.planilha?.[t.id].descartado;
                   return (
                     <td key={t.id} className={out ? "geo-out" : "geo-in"}>
@@ -306,7 +311,7 @@ function AnalogsTable({ analysis }: { analysis: Analysis }) {
   );
 }
 
-function ModelQuality({ agent }: { agent: GeoAgent }) {
+function ModelQuality({ model }: { model: ModelSummary }) {
   return (
     <div className="geo-scroll">
       <table className="geo-table">
@@ -314,28 +319,29 @@ function ModelQuality({ agent }: { agent: GeoAgent }) {
           <tr>
             <th scope="col">Propriedade</th>
             <th scope="col">Explicada por</th>
+            <th scope="col">Algoritmo</th>
             <th scope="col">Intervalos</th>
             <th scope="col">Erro típico</th>
             <th scope="col">Q² fora da amostra</th>
           </tr>
         </thead>
         <tbody>
-          {agent.model.numeric.map((node) => {
-            const def = INPUT_BY_KEY[node.key];
+          {model.numericas.map((node) => {
             const err = node.log
-              ? `× ${num(10 ** node.model.residualSd)}`
-              : `± ${num(node.model.residualSd)} ${def.unit ?? ""}`;
+              ? `× ${num(10 ** node.erroTipico)}`
+              : `± ${num(node.erroTipico)} ${node.unit}`;
+            const rival = node.algoritmo === "gp" ? node.candidatos.bayes : node.candidatos.gp;
             return (
               <tr key={node.key}>
-                <th scope="row">{def.label}</th>
+                <th scope="row">{node.label}</th>
+                <td>{node.explicadaPor.length ? node.explicadaPor.join(", ") : "—"}</td>
                 <td>
-                  {node.parents.length
-                    ? node.parents.map((p) => p.label).join(", ")
-                    : "distribuição da bacia"}
+                  {node.algoritmoNome}
+                  {rival !== undefined && <small>outro candidato: Q² {num(rival, 2)}</small>}
                 </td>
-                <td>{node.model.n}</td>
-                <td>{err}</td>
-                <td>{node.cv ? num(node.cv.q2, 2) : "—"}</td>
+                <td>{node.n}</td>
+                <td>{err.trim()}</td>
+                <td>{node.q2 === null ? "—" : num(node.q2, 2)}</td>
               </tr>
             );
           })}
@@ -345,19 +351,21 @@ function ModelQuality({ agent }: { agent: GeoAgent }) {
   );
 }
 
-function ValidationPanel() {
-  const [scenario, setScenario] = useState(VALIDATION_SCENARIOS[0]!.id);
-  const [rows, setRows] = useState<{ scenario: string; rows: ValidationRow[] } | null>(null);
+function ValidationPanel({ scenarios }: { scenarios: GeoAgentMeta["cenariosValidacao"] }) {
+  const [scenario, setScenario] = useState(scenarios[0]?.id ?? "");
+  const [report, setReport] = useState<ValidationReport | null>(null);
   const [running, setRunning] = useState(false);
-  const current = VALIDATION_SCENARIOS.find((s) => s.id === scenario)!;
+  const [error, setError] = useState<string | null>(null);
 
   const run = () => {
     setRunning(true);
-    // Deixa o navegador pintar o "calculando" antes do cálculo (cerca de 1 s)
-    window.setTimeout(() => {
-      setRows({ scenario: current.label, rows: crossValidate(current.hide) });
-      setRunning(false);
-    }, 30);
+    setError(null);
+    // No servidor: treina o agente de novo para cada intervalo deixado de fora (alguns segundos)
+    geoAgentClient
+      .validate(scenario)
+      .then(setReport)
+      .catch((err: unknown) => setError(errorMessage(err, "Não foi possível rodar a validação.")))
+      .finally(() => setRunning(false));
   };
 
   return (
@@ -372,7 +380,7 @@ function ValidationPanel() {
           value={scenario}
           onChange={(e) => setScenario(e.target.value)}
         >
-          {VALIDATION_SCENARIOS.map((s) => (
+          {scenarios.map((s) => (
             <option key={s.id} value={s.id}>
               {s.label}
             </option>
@@ -383,10 +391,11 @@ function ValidationPanel() {
         </button>
       </div>
       <div aria-live="polite">
-        {rows && (
+        {error && <p className="geo-empty">{error}</p>}
+        {report && (
           <>
             <p className="geo-note">
-              Cenário: {rows.scenario}. Cada intervalo completo foi previsto por um agente treinado sem ele.
+              Cenário: {report.label}. Cada intervalo completo foi previsto por um agente treinado sem ele.
             </p>
             <div className="geo-scroll">
               <table className="geo-table">
@@ -401,7 +410,7 @@ function ValidationPanel() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.rows.map((r) => (
+                  {report.linhas.map((r) => (
                     <tr key={r.tech.id}>
                       <th scope="row">{r.tech.sigla}</th>
                       <td>{r.aprovados}</td>
@@ -423,7 +432,7 @@ function ValidationPanel() {
   );
 }
 
-function RulesReference() {
+function RulesReference({ meta }: { meta: GeoAgentMeta }) {
   return (
     <details className="geo-details">
       <summary>Regras de geologia da planilha e notas de auditoria</summary>
@@ -432,7 +441,7 @@ function RulesReference() {
           <thead>
             <tr>
               <th scope="col">Parâmetro</th>
-              {TECHNOLOGIES.map((t) => (
+              {meta.tecnologias.map((t) => (
                 <th key={t.id} scope="col">
                   {t.sigla}
                 </th>
@@ -443,8 +452,8 @@ function RulesReference() {
             {PARAMETER_IDS.map((param) => (
               <tr key={param}>
                 <th scope="row">{PARAMETER_LABELS[param]}</th>
-                {TECHNOLOGIES.map((t) => (
-                  <td key={t.id}>{t.regras.find((r) => r.parametro === param)?.criterio ?? "—"}</td>
+                {meta.tecnologias.map((t) => (
+                  <td key={t.id}>{t.criterios[param] ?? "—"}</td>
                 ))}
               </tr>
             ))}
@@ -453,7 +462,7 @@ function RulesReference() {
       </div>
       <h4 className="geo-subtitle">Pontos para revisar na planilha</h4>
       <ul className="geo-audit">
-        {AUDIT_NOTES.map((n) => (
+        {meta.notasAuditoria.map((n) => (
           <li key={`${n.tecnologia}-${n.parametro}`}>
             <strong>
               {n.tecnologia} · {n.parametro}:
@@ -499,13 +508,13 @@ function downloadFile(bytes: Uint8Array, name: string, type: string) {
 }
 
 interface ReportButtonProps {
-  agent: GeoAgent;
+  meta: GeoAgentMeta;
   analysis: Analysis;
   option: CaseOption | undefined;
   edited: boolean;
 }
 
-function ReportButton({ agent, analysis, option, edited }: ReportButtonProps) {
+function ReportButton({ meta, analysis, option, edited }: ReportButtonProps) {
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
   const title = option?.reportTitle ?? "Reservatório";
 
@@ -516,7 +525,7 @@ function ReportButton({ agent, analysis, option, edited }: ReportButtonProps) {
       try {
         const bytes = buildGeoReport({
           analysis,
-          agent,
+          meta,
           caseLabel: edited ? `${title} (simulação)` : title,
           caseSource: option?.source ?? "Dados informados no painel",
           edited,
@@ -555,22 +564,21 @@ function ReportButton({ agent, analysis, option, edited }: ReportButtonProps) {
 /* ------------------------------------------------------------------------------------ */
 
 export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
-  const isClient = useIsClient();
-  const agent = useMemo(() => new GeoAgent(), []);
-  const cases = useMemo(() => buildCases(fields), [fields]);
+  const [meta, setMeta] = useState<GeoAgentMeta | null>(null);
+  const [metaError, setMetaError] = useState<string | null>(null);
+  const cases = useMemo(() => buildCases(fields, meta?.intervalos ?? []), [fields, meta]);
 
-  const initial = cases.byId.get(DEFAULT_CASE) ?? cases.groups[0]!.options[0]!;
-  const [caseId, setCaseId] = useState(initial.id);
-  const [inputs, setInputs] = useState<GeoInputs>(initial.inputs);
-  const [texts, setTexts] = useState(() => textsOf(initial.inputs));
+  // Os dados do caso inicial só existem depois que os intervalos chegam da API
+  const [caseId, setCaseId] = useState(DEFAULT_CASE);
+  const [inputs, setInputs] = useState<GeoInputs | null>(null);
+  const [texts, setTexts] = useState<Partial<Record<NumericKey, string>>>({});
   const [focus, setFocus] = useState<TechnologyId | null>(null);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const selected = cases.byId.get(caseId);
-  const deferredInputs = useDeferredValue(inputs);
-  const analysis = useMemo(
-    () => (isClient ? agent.analyze(deferredInputs, { excludeId: selected?.interval?.id }) : null),
-    [agent, deferredInputs, isClient, selected],
-  );
+  const excludeId = selected?.interval?.id;
 
   const selectCase = (id: string) => {
     const option = cases.byId.get(id);
@@ -580,6 +588,52 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
     setTexts(textsOf(option.inputs));
     setFocus(null);
   };
+
+  // Intervalos, regras e resumo do modelo (uma vez)
+  useEffect(() => {
+    const controller = new AbortController();
+    geoAgentClient
+      .metadata(controller.signal)
+      .then((data) => {
+        setMeta(data);
+        const loaded = buildCases(fields, data.intervalos);
+        const initial = loaded.byId.get(DEFAULT_CASE) ?? loaded.groups[0]!.options[0]!;
+        setCaseId(initial.id);
+        setInputs(initial.inputs);
+        setTexts(textsOf(initial.inputs));
+      })
+      .catch((err: unknown) => {
+        if (!isAbort(err)) setMetaError(errorMessage(err, "Não foi possível carregar o agente."));
+      });
+    return () => controller.abort();
+    // Os campos só entram na lista de casos; a carga não depende deles
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Nova análise a cada mudança dos dados (espera a digitação parar e cancela o pedido anterior)
+  useEffect(() => {
+    if (!inputs) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      setBusy(true);
+      geoAgentClient
+        .analyze(inputs, excludeId, controller.signal)
+        .then((result) => {
+          setAnalysis(result);
+          setAnalysisError(null);
+        })
+        .catch((err: unknown) => {
+          if (!isAbort(err)) setAnalysisError(errorMessage(err, "Não foi possível analisar o reservatório."));
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setBusy(false);
+        });
+    }, ANALYSIS_DEBOUNCE_MS);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [inputs, excludeId]);
 
   const onNumeric = (key: NumericKey, text: string) => {
     setTexts((t) => ({ ...t, [key]: text }));
@@ -601,7 +655,7 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
       return next;
     });
 
-  const edited = selected ? JSON.stringify(selected.inputs) !== JSON.stringify(inputs) : false;
+  const edited = selected && inputs ? JSON.stringify(selected.inputs) !== JSON.stringify(inputs) : false;
   const focused = analysis
     ? (analysis.tecnologias.find((t) => t.tech.id === focus) ?? analysis.ranking[0]!)
     : null;
@@ -612,11 +666,11 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
         <span className="section-tag tag-cyan">Machine learning · Tema Geologia</span>
         <h3 className="geo-title">Agente Geológico de Screening</h3>
         <p className="geo-intro">
-          O agente aprendeu como as propriedades dos reservatórios do Recôncavo se relacionam a partir dos{" "}
-          {agent.trainingIntervals.length} intervalos da planilha do método. Quando falta um dado, ele simula
-          milhares de reservatórios coerentes com o que se sabe e passa cada um pelas mesmas regras Go/No-Go
-          de geologia da planilha. O resultado é a chance de cada tecnologia passar, e não um descarte por
-          falta de dado.
+          Um modelo de machine learning em Python (scikit-learn) aprendeu como as propriedades dos
+          reservatórios do Recôncavo se relacionam a partir dos {meta?.modelo.intervalosTreino ?? "120"}{" "}
+          intervalos da planilha do método. Quando falta um dado, ele simula milhares de reservatórios
+          coerentes com o que se sabe e passa cada um pelas mesmas regras Go/No-Go de geologia da planilha. O
+          resultado é a chance de cada tecnologia passar, e não um descarte por falta de dado.
         </p>
       </div>
 
@@ -661,7 +715,7 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
             )}
           </p>
           <InputsPanel
-            inputs={inputs}
+            inputs={inputs ?? {}}
             texts={texts}
             analysis={analysis}
             onNumeric={onNumeric}
@@ -673,8 +727,14 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
           <h4 id="geo-reading-title" className="screening-panel-title">
             Leitura do agente
           </h4>
+          {metaError || analysisError ? (
+            <p className="geo-empty" role="alert">
+              {metaError ?? analysisError}
+            </p>
+          ) : null}
           {analysis ? (
             <>
+              {busy && <p className="geo-note">Recalculando…</p>}
               <Kpis analysis={analysis} />
               <ul className="geo-reading" aria-live="polite">
                 {analysis.leitura.map((line) => (
@@ -683,12 +743,12 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
               </ul>
             </>
           ) : (
-            <p className="geo-empty">Carregando o agente…</p>
+            !metaError && <p className="geo-empty">Carregando o agente…</p>
           )}
         </section>
       </div>
 
-      {analysis && focused && (
+      {analysis && focused && meta && (
         <>
           <div className="geo-grid-2">
             <div className="card-glass geo-panel">
@@ -732,11 +792,7 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
 
           <div className="geo-grid-2">
             <div className="card-glass geo-panel">
-              <PorosityPermeabilityChart
-                analysis={analysis}
-                model={agent.model}
-                intervals={agent.trainingIntervals}
-              />
+              <PorosityPermeabilityChart analysis={analysis} intervals={meta.intervalos} />
             </div>
             <div className="card-glass geo-panel">
               <h4 className="geo-chart-title">Intervalos reais mais parecidos</h4>
@@ -748,12 +804,13 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
             <div className="card-glass geo-panel">
               <h4 className="geo-chart-title">O que o agente aprendeu (e quão bem)</h4>
               <p className="geo-note">
-                Q² mede a previsão em intervalos que ficaram de fora do treino: perto de 1 é boa, perto de 0 o
-                modelo só conhece a média da bacia. O erro típico em escala log aparece como fator (× 5 = até
-                cinco vezes acima ou abaixo). Litologias, falhas e fraturas seguem a frequência observada na
-                bacia.
+                Para cada propriedade o agente treinou dois candidatos (regressão linear bayesiana e processo
+                gaussiano) e ficou com o que previu melhor em intervalos que ficaram de fora do treino. Q²
+                mede essa previsão: perto de 1 é boa, perto de 0 o modelo só conhece a média da bacia. O erro
+                típico em escala log aparece como fator (× 5 = até cinco vezes acima ou abaixo). Litologias,
+                falhas e fraturas seguem a frequência observada na bacia.
               </p>
-              <ModelQuality agent={agent} />
+              <ModelQuality model={meta.modelo} />
             </div>
             <div className="card-glass geo-panel">
               <h4 className="geo-chart-title">Validação: o agente acerta quando falta dado?</h4>
@@ -762,7 +819,7 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
                 planilha. O erro é o de Brier (0 = perfeito). O chute é prever sempre a taxa de aprovação da
                 base. Ganho positivo significa que o agente acrescenta informação.
               </p>
-              <ValidationPanel />
+              <ValidationPanel scenarios={meta.cenariosValidacao} />
             </div>
           </div>
 
@@ -775,9 +832,9 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
             <OpinionsPanel analysis={analysis} />
           </div>
 
-          <RulesReference />
+          <RulesReference meta={meta} />
 
-          <ReportButton agent={agent} analysis={analysis} option={selected} edited={edited} />
+          <ReportButton meta={meta} analysis={analysis} option={selected} edited={edited} />
         </>
       )}
     </div>

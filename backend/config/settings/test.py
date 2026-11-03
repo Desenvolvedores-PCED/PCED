@@ -33,5 +33,11 @@ ASSISTANT = {
     "TURNSTILE_SITE_KEY": "",
     "TURNSTILE_SECRET_KEY": "",
 }
-RATE_LIMITS = {"rv_access": "5/h", "demand_interest": "20/h", "demand_interest_same": "1/d"}
+RATE_LIMITS = {
+    "rv_access": "5/h",
+    "demand_interest": "20/h",
+    "demand_interest_same": "1/d",
+    "geoagent_analysis": "1000/m",
+    "geoagent_validation": "1000/h",
+}
 MEDIA_ROOT = BASE_DIR / "media" / "_testes"  # noqa: F405

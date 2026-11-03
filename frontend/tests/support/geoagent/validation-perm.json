@@ -1,0 +1,84 @@
+{
+  "cenario": "perm",
+  "label": "Sem permeabilidade",
+  "linhas": [
+    {
+      "tech": {
+        "id": "eor_co2",
+        "sigla": "EOR-CO2",
+        "nome": "Recuperação avançada com CO2",
+        "maturidade": "Madura"
+      },
+      "brier": 0.0,
+      "brierBase": 0.2662721893491125,
+      "skill": 1.0,
+      "acuracia": 1.0,
+      "aprovados": 12
+    },
+    {
+      "tech": {
+        "id": "ccs",
+        "sigla": "CCS",
+        "nome": "Captura e armazenamento de carbono",
+        "maturidade": "Comprovada"
+      },
+      "brier": 0.027358024691358025,
+      "brierBase": 0.10650887573964495,
+      "skill": 0.7431385459533607,
+      "acuracia": 0.9629629629629629,
+      "aprovados": 3
+    },
+    {
+      "tech": {
+        "id": "caes",
+        "sigla": "CAES",
+        "nome": "Armazenamento de energia por ar comprimido",
+        "maturidade": "Prospectiva (pilotos)"
+      },
+      "brier": 4.650205761316859e-5,
+      "brierBase": 0.07396449704142011,
+      "skill": 0.99937129218107,
+      "acuracia": 1.0,
+      "aprovados": 2
+    },
+    {
+      "tech": {
+        "id": "usg_ng",
+        "sigla": "USG NG",
+        "nome": "Estocagem subterrânea de gás natural",
+        "maturidade": "Madura"
+      },
+      "brier": 0.13793312757201648,
+      "brierBase": 0.2692307692307692,
+      "skill": 0.48767695473251016,
+      "acuracia": 0.8518518518518519,
+      "aprovados": 14
+    },
+    {
+      "tech": {
+        "id": "usg_h2",
+        "sigla": "USG H2",
+        "nome": "Estocagem subterrânea de hidrogênio",
+        "maturidade": "Prospectiva (pilotos)"
+      },
+      "brier": 0.05922860082304525,
+      "brierBase": 0.07396449704142011,
+      "skill": 0.19922931687242817,
+      "acuracia": 0.8888888888888888,
+      "aprovados": 2
+    },
+    {
+      "tech": {
+        "id": "usg_p2g",
+        "sigla": "USG P2G",
+        "nome": "Power-to-Gas com estocagem subterrânea",
+        "maturidade": "Prospectiva (pesquisa)"
+      },
+      "brier": 0.0,
+      "brierBase": 0.2396449704142011,
+      "skill": 1.0,
+      "acuracia": 1.0,
+      "aprovados": 9
+    }
+  ]
+}

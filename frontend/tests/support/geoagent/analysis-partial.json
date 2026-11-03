@@ -1,0 +1,2767 @@
+{
+  "inputs": {
+    "profundidadeM": 1420.0,
+    "espessuraReservatorioM": 6.2,
+    "fluido": "gas",
+    "porosidadePct": 18.1
+  },
+  "tecnologias": [
+    {
+      "tech": {
+        "id": "eor_co2",
+        "sigla": "EOR-CO2",
+        "nome": "Recuperação avançada com CO2",
+        "maturidade": "Madura"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 10.484333333333334,
+      "p10": 10.0,
+      "p50": 11.0,
+      "p90": 11.0,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0,
+          0.007999999999999998, 0.0, 0.06633333333333326, 0.0, 0.35766666666667013, 0.0, 0.5676666666666706,
+          0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "carbonato ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "sem problema relatado no selo (a planilha lê a coluna N)",
+          "p0": 0.033,
+          "pHalf": 0.0,
+          "p1": 0.967,
+          "esperado": 0.967,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "≥ 762 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "< 10 cP",
+          "p0": 0.0033333333333333335,
+          "pHalf": 0.0,
+          "p1": 0.9966666666666667,
+          "esperado": 0.9966666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "> 22 °API",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "óleo = 1; óleo e gás = 0,5; gás = 0",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.42134323708750804 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.19748269217485245
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.16292765792046024 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.139950258147705 },
+        {
+          "key": "informacaoCriticaSelo",
+          "label": "Problema relatado no selo",
+          "indice": 0.07689640852808373
+        }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "ccs",
+        "sigla": "CCS",
+        "nome": "Captura e armazenamento de carbono",
+        "maturidade": "Comprovada"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 8.680666666666667,
+      "p10": 7.5,
+      "p50": 9.0,
+      "p90": 9.5,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0006666666666666666,
+          0.012666666666666661, 0.02266666666666669, 0.07533333333333339, 0.16699999999999965,
+          0.18799999999999908, 0.3383333333333357, 0.12033333333333406, 0.07466666666666671, 0.0, 0.0, 0.0,
+          0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito ou anidrita",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "carbonato, calcário, siltito ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas = 1; falha só no selo ou só no reservatório = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.06433333333333334,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9678333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "≥ 20 m = 1; 10 a 20 m = 0,5; ≤ 10 m = 0",
+          "p0": 0.5986666666666667,
+          "pHalf": 0.21833333333333332,
+          "p1": 0.183,
+          "esperado": 0.2921666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 10 m",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "≥ 20 % = 1; 10 a 20 % = 0,5; < 10 % = 0",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "≥ 800 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "≥ 10 mD = 0,5; < 10 mD = 0",
+          "p0": 0.32866666666666666,
+          "pHalf": 0.6713333333333333,
+          "p1": 0.0,
+          "esperado": 0.33566666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.33790287510358535 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.26350678292595997 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.15506754449358495
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.11573811310963766 },
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.10816121557317723 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.027516398304676934 }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "caes",
+        "sigla": "CAES",
+        "nome": "Armazenamento de energia por ar comprimido",
+        "maturidade": "Prospectiva (pilotos)"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 10.277333333333333,
+      "p10": 9.5,
+      "p50": 10.5,
+      "p90": 11.0,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0,
+          0.0023333333333333335, 0.004333333333333334, 0.02766666666666671, 0.041666666666666664,
+          0.1430000000000003, 0.21499999999999836, 0.2359999999999978, 0.32966666666666855, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "dolomito, calcário, areias em lençol ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "≥ 6 m = 1; < 6 m = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.4093333333333333,
+          "p1": 0.5906666666666667,
+          "esperado": 0.7953333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 6,1 m (20 pés)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "≥ 30 % = 1; ≤ 15 % = 0,5; entre 15 e 30 % = 0 (como na planilha)",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "914 a 1.829 m (3.000 a 6.000 pés)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "< 400 mD",
+          "p0": 0.03866666666666667,
+          "pHalf": 0.0,
+          "p1": 0.9613333333333334,
+          "esperado": 0.9613333333333334,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "gás = 1; óleo ou óleo e gás = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.3652919321622378 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.1802213649393914
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.13252925983181496 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.12273519465029693 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.1110054399859942 },
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.0342736898350861 }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "usg_ng",
+        "sigla": "USG NG",
+        "nome": "Estocagem subterrânea de gás natural",
+        "maturidade": "Madura"
+      },
+      "pGo": 0.3913333333333333,
+      "notaEsperada": 10.659,
+      "p10": 9.5,
+      "p50": 10.5,
+      "p90": 11.5,
+      "histograma": {
+        "aprovado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+          0.0, 0.0, 0.0, 0.3913333333333387, 0.0
+        ],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.002, 0.0,
+          0.030666666666666724, 0.0, 0.1649999999999997, 0.0, 0.41100000000000647, 0.0, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "calcário ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "sem problema relatado no selo (a planilha lê a coluna N)",
+          "p0": 0.033,
+          "pHalf": 0.0,
+          "p1": 0.967,
+          "esperado": 0.967,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 6,7 m (22 pés) = 1; menor = 0,5",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "> 8 %",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "200 a 2.000 m = 1; > 2.000 m = 0,5; < 200 m = 0",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "> 10 mD",
+          "p0": 0.32866666666666666,
+          "pHalf": 0.0,
+          "p1": 0.6713333333333333,
+          "esperado": 0.6713333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.2893301563074351 },
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.21771087825793278 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.0661845241930288
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.04789776454084114 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.044206101863164024 },
+        {
+          "key": "informacaoCriticaSelo",
+          "label": "Problema relatado no selo",
+          "indice": 0.02194091775582163
+        }
+      ],
+      "sensibilidadeNota": [
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.3345348939726945 },
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.29277648518472527 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.12563478017975235
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.10675800756070648 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.0927576582940147 },
+        {
+          "key": "informacaoCriticaSelo",
+          "label": "Problema relatado no selo",
+          "indice": 0.05905980084555089
+        }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "usg_h2",
+        "sigla": "USG H2",
+        "nome": "Estocagem subterrânea de hidrogênio",
+        "maturidade": "Prospectiva (pilotos)"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 9.3875,
+      "p10": 8.5,
+      "p50": 9.5,
+      "p90": 10.5,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0,
+          0.0036666666666666675, 0.0013333333333333333, 0.04266666666666666, 0.006999999999999998,
+          0.21766666666666495, 0.05066666666666661, 0.40333333333333937, 0.09333333333333366,
+          0.14933333333333346, 0.030666666666666724, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "conglomerado, arenito ou carbonato = 1; siltito = 0,5",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "> 20 m = 1; menor = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.817,
+          "p1": 0.183,
+          "esperado": 0.5915,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 10 m",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "≥ 10 %",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "500 a 2.500 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "> 50 mD em arenito ou > 10 mD em carbonato",
+          "p0": 0.7246666666666667,
+          "pHalf": 0.0,
+          "p1": 0.2753333333333333,
+          "esperado": 0.2753333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "gás = 1; óleo ou óleo e gás = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.27865664220200004 },
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.2526533580050043 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.20964394212245416
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.10461128226384551 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.08238044755544212 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.04988672092428498 }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "usg_p2g",
+        "sigla": "USG P2G",
+        "nome": "Power-to-Gas com estocagem subterrânea",
+        "maturidade": "Prospectiva (pesquisa)"
+      },
+      "pGo": 0.629,
+      "notaEsperada": 9.586666666666666,
+      "p10": 9.0,
+      "p50": 10.0,
+      "p90": 10.0,
+      "histograma": {
+        "aprovado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+          0.004333333333333334, 0.1050000000000005, 0.4270000000000074, 0.09233333333333364,
+          0.0003333333333333333, 0.0, 0.0
+        ],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333,
+          0.0006666666666666666, 0.005666666666666666, 0.032000000000000056, 0.03633333333333336,
+          0.23899999999999771, 0.05633333333333324, 0.0006666666666666666, 0.0, 0.0, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal ou magmática não fraturada = 1; siltito = 0,5; arenito ou anidrita = 0",
+          "p0": 0.2823333333333333,
+          "pHalf": 0.09266666666666666,
+          "p1": 0.625,
+          "esperado": 0.6713333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "arenito = 1; outras = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.09333333333333334,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9533333333333334,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "> 20 m = 1; menor = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.817,
+          "p1": 0.183,
+          "esperado": 0.5915,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 2,5 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "20 a 30 % = 1; fora = 0,5",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "815 a 1.022 m = 1; fora = 0,5",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "500 a 700 mD = 1; fora = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.9916666666666667,
+          "p1": 0.008333333333333333,
+          "esperado": 0.5041666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "gás = 1; óleo e gás = 0,5; óleo = 0",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.6670965385311557 },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.1263061963716124 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.11657129797762045 }
+      ],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.5308494175192782 },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.18130424774049783 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.15321709361286273 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.08513935403303614 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.06551803133837977
+        }
+      ],
+      "deterministico": null
+    }
+  ],
+  "ranking": [
+    {
+      "tech": {
+        "id": "usg_p2g",
+        "sigla": "USG P2G",
+        "nome": "Power-to-Gas com estocagem subterrânea",
+        "maturidade": "Prospectiva (pesquisa)"
+      },
+      "pGo": 0.629,
+      "notaEsperada": 9.586666666666666,
+      "p10": 9.0,
+      "p50": 10.0,
+      "p90": 10.0,
+      "histograma": {
+        "aprovado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+          0.004333333333333334, 0.1050000000000005, 0.4270000000000074, 0.09233333333333364,
+          0.0003333333333333333, 0.0, 0.0
+        ],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333,
+          0.0006666666666666666, 0.005666666666666666, 0.032000000000000056, 0.03633333333333336,
+          0.23899999999999771, 0.05633333333333324, 0.0006666666666666666, 0.0, 0.0, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal ou magmática não fraturada = 1; siltito = 0,5; arenito ou anidrita = 0",
+          "p0": 0.2823333333333333,
+          "pHalf": 0.09266666666666666,
+          "p1": 0.625,
+          "esperado": 0.6713333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "arenito = 1; outras = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.09333333333333334,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9533333333333334,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "> 20 m = 1; menor = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.817,
+          "p1": 0.183,
+          "esperado": 0.5915,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 2,5 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "20 a 30 % = 1; fora = 0,5",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "815 a 1.022 m = 1; fora = 0,5",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "500 a 700 mD = 1; fora = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.9916666666666667,
+          "p1": 0.008333333333333333,
+          "esperado": 0.5041666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "gás = 1; óleo e gás = 0,5; óleo = 0",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.6670965385311557 },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.1263061963716124 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.11657129797762045 }
+      ],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.5308494175192782 },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.18130424774049783 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.15321709361286273 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.08513935403303614 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.06551803133837977
+        }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "usg_ng",
+        "sigla": "USG NG",
+        "nome": "Estocagem subterrânea de gás natural",
+        "maturidade": "Madura"
+      },
+      "pGo": 0.3913333333333333,
+      "notaEsperada": 10.659,
+      "p10": 9.5,
+      "p50": 10.5,
+      "p90": 11.5,
+      "histograma": {
+        "aprovado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+          0.0, 0.0, 0.0, 0.3913333333333387, 0.0
+        ],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.002, 0.0,
+          0.030666666666666724, 0.0, 0.1649999999999997, 0.0, 0.41100000000000647, 0.0, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "calcário ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "sem problema relatado no selo (a planilha lê a coluna N)",
+          "p0": 0.033,
+          "pHalf": 0.0,
+          "p1": 0.967,
+          "esperado": 0.967,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 6,7 m (22 pés) = 1; menor = 0,5",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "> 8 %",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "200 a 2.000 m = 1; > 2.000 m = 0,5; < 200 m = 0",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "> 10 mD",
+          "p0": 0.32866666666666666,
+          "pHalf": 0.0,
+          "p1": 0.6713333333333333,
+          "esperado": 0.6713333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.2893301563074351 },
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.21771087825793278 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.0661845241930288
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.04789776454084114 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.044206101863164024 },
+        {
+          "key": "informacaoCriticaSelo",
+          "label": "Problema relatado no selo",
+          "indice": 0.02194091775582163
+        }
+      ],
+      "sensibilidadeNota": [
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.3345348939726945 },
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.29277648518472527 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.12563478017975235
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.10675800756070648 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.0927576582940147 },
+        {
+          "key": "informacaoCriticaSelo",
+          "label": "Problema relatado no selo",
+          "indice": 0.05905980084555089
+        }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "eor_co2",
+        "sigla": "EOR-CO2",
+        "nome": "Recuperação avançada com CO2",
+        "maturidade": "Madura"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 10.484333333333334,
+      "p10": 10.0,
+      "p50": 11.0,
+      "p90": 11.0,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0,
+          0.007999999999999998, 0.0, 0.06633333333333326, 0.0, 0.35766666666667013, 0.0, 0.5676666666666706,
+          0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "carbonato ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "sem problema relatado no selo (a planilha lê a coluna N)",
+          "p0": 0.033,
+          "pHalf": 0.0,
+          "p1": 0.967,
+          "esperado": 0.967,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "≥ 762 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "< 10 cP",
+          "p0": 0.0033333333333333335,
+          "pHalf": 0.0,
+          "p1": 0.9966666666666667,
+          "esperado": 0.9966666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "> 22 °API",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "óleo = 1; óleo e gás = 0,5; gás = 0",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.42134323708750804 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.19748269217485245
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.16292765792046024 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.139950258147705 },
+        {
+          "key": "informacaoCriticaSelo",
+          "label": "Problema relatado no selo",
+          "indice": 0.07689640852808373
+        }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "caes",
+        "sigla": "CAES",
+        "nome": "Armazenamento de energia por ar comprimido",
+        "maturidade": "Prospectiva (pilotos)"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 10.277333333333333,
+      "p10": 9.5,
+      "p50": 10.5,
+      "p90": 11.0,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0,
+          0.0023333333333333335, 0.004333333333333334, 0.02766666666666671, 0.041666666666666664,
+          0.1430000000000003, 0.21499999999999836, 0.2359999999999978, 0.32966666666666855, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "dolomito, calcário, areias em lençol ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "≥ 6 m = 1; < 6 m = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.4093333333333333,
+          "p1": 0.5906666666666667,
+          "esperado": 0.7953333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 6,1 m (20 pés)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "≥ 30 % = 1; ≤ 15 % = 0,5; entre 15 e 30 % = 0 (como na planilha)",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "914 a 1.829 m (3.000 a 6.000 pés)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "< 400 mD",
+          "p0": 0.03866666666666667,
+          "pHalf": 0.0,
+          "p1": 0.9613333333333334,
+          "esperado": 0.9613333333333334,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "gás = 1; óleo ou óleo e gás = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.3652919321622378 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.1802213649393914
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.13252925983181496 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.12273519465029693 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.1110054399859942 },
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.0342736898350861 }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "usg_h2",
+        "sigla": "USG H2",
+        "nome": "Estocagem subterrânea de hidrogênio",
+        "maturidade": "Prospectiva (pilotos)"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 9.3875,
+      "p10": 8.5,
+      "p50": 9.5,
+      "p90": 10.5,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0,
+          0.0036666666666666675, 0.0013333333333333333, 0.04266666666666666, 0.006999999999999998,
+          0.21766666666666495, 0.05066666666666661, 0.40333333333333937, 0.09333333333333366,
+          0.14933333333333346, 0.030666666666666724, 0.0, 0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "conglomerado, arenito ou carbonato = 1; siltito = 0,5",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas",
+          "p0": 0.06433333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9356666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "> 20 m = 1; menor = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.817,
+          "p1": 0.183,
+          "esperado": 0.5915,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 10 m",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "≥ 10 %",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "500 a 2.500 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "> 50 mD em arenito ou > 10 mD em carbonato",
+          "p0": 0.7246666666666667,
+          "pHalf": 0.0,
+          "p1": 0.2753333333333333,
+          "esperado": 0.2753333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "gás = 1; óleo ou óleo e gás = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.27865664220200004 },
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.2526533580050043 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.20964394212245416
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.10461128226384551 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.08238044755544212 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.04988672092428498 }
+      ],
+      "deterministico": null
+    },
+    {
+      "tech": {
+        "id": "ccs",
+        "sigla": "CCS",
+        "nome": "Captura e armazenamento de carbono",
+        "maturidade": "Comprovada"
+      },
+      "pGo": 0.0,
+      "notaEsperada": 8.680666666666667,
+      "p10": 7.5,
+      "p50": 9.0,
+      "p90": 9.5,
+      "histograma": {
+        "aprovado": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "descartado": [
+          0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0003333333333333333, 0.0006666666666666666,
+          0.012666666666666661, 0.02266666666666669, 0.07533333333333339, 0.16699999999999965,
+          0.18799999999999908, 0.3383333333333357, 0.12033333333333406, 0.07466666666666671, 0.0, 0.0, 0.0,
+          0.0
+        ]
+      },
+      "parametros": [
+        {
+          "parametro": "seloLitologia",
+          "nome": "Litologia do selo",
+          "criterio": "folhelho, argilito, sal, magmática não fraturada ou arenito ou anidrita",
+          "p0": 0.25233333333333335,
+          "pHalf": 0.0,
+          "p1": 0.7476666666666667,
+          "esperado": 0.7476666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "reservatorioLitologia",
+          "nome": "Litologia do reservatório",
+          "criterio": "carbonato, calcário, siltito ou arenito",
+          "p0": 0.09333333333333334,
+          "pHalf": 0.0,
+          "p1": 0.9066666666666666,
+          "esperado": 0.9066666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "falhas",
+          "nome": "Falhas",
+          "criterio": "sem falhas = 1; falha só no selo ou só no reservatório = 0,5",
+          "p0": 0.0,
+          "pHalf": 0.06433333333333334,
+          "p1": 0.9356666666666666,
+          "esperado": 0.9678333333333333,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fraturas",
+          "nome": "Fraturas",
+          "criterio": "sem fraturas",
+          "p0": 0.06933333333333333,
+          "pHalf": 0.0,
+          "p1": 0.9306666666666666,
+          "esperado": 0.9306666666666666,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "seloEspessura",
+          "nome": "Espessura do selo",
+          "criterio": "≥ 20 m = 1; 10 a 20 m = 0,5; ≤ 10 m = 0",
+          "p0": 0.5986666666666667,
+          "pHalf": 0.21833333333333332,
+          "p1": 0.183,
+          "esperado": 0.2921666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "espessuraReservatorio",
+          "nome": "Espessura do reservatório",
+          "criterio": "≥ 10 m",
+          "p0": 1.0,
+          "pHalf": 0.0,
+          "p1": 0.0,
+          "esperado": 0.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "porosidade",
+          "nome": "Porosidade",
+          "criterio": "≥ 20 % = 1; 10 a 20 % = 0,5; < 10 % = 0",
+          "p0": 0.0,
+          "pHalf": 1.0,
+          "p1": 0.0,
+          "esperado": 0.5,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "profundidade",
+          "nome": "Profundidade",
+          "criterio": "≥ 800 m",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        },
+        {
+          "parametro": "permeabilidade",
+          "nome": "Permeabilidade",
+          "criterio": "≥ 10 mD = 0,5; < 10 mD = 0",
+          "p0": 0.32866666666666666,
+          "pHalf": 0.6713333333333333,
+          "p1": 0.0,
+          "esperado": 0.33566666666666667,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "viscosidade",
+          "nome": "Viscosidade",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "grauApi",
+          "nome": "Grau API",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "estimado"
+        },
+        {
+          "parametro": "fluido",
+          "nome": "Tipo de fluido",
+          "criterio": "qualquer valor (só registro)",
+          "p0": 0.0,
+          "pHalf": 0.0,
+          "p1": 1.0,
+          "esperado": 1.0,
+          "fonte": "medido"
+        }
+      ],
+      "sensibilidadeDecisao": [],
+      "sensibilidadeNota": [
+        { "key": "seloLitologia", "label": "Litologia do selo", "indice": 0.33790287510358535 },
+        { "key": "seloEspessuraM", "label": "Espessura do selo", "indice": 0.26350678292595997 },
+        {
+          "key": "reservatorioLitologia",
+          "label": "Litologia do reservatório",
+          "indice": 0.15506754449358495
+        },
+        { "key": "fraturas", "label": "Fraturas", "indice": 0.11573811310963766 },
+        { "key": "permeabilidadeMd", "label": "Permeabilidade", "indice": 0.10816121557317723 },
+        { "key": "falhas", "label": "Falhas", "indice": 0.027516398304676934 }
+      ],
+      "deterministico": null
+    }
+  ],
+  "estimativas": [
+    { "key": "profundidadeM", "fonte": "medido", "p10": 1420.0, "p50": 1420.0, "p90": 1420.0 },
+    { "key": "porosidadePct", "fonte": "medido", "p10": 18.1, "p50": 18.1, "p90": 18.1 },
+    {
+      "key": "permeabilidadeMd",
+      "fonte": "estimado",
+      "p10": 2.469613785784191,
+      "p50": 21.042621176876146,
+      "p90": 178.22315540637118
+    },
+    { "key": "espessuraReservatorioM", "fonte": "medido", "p10": 6.2, "p50": 6.2, "p90": 6.2 },
+    {
+      "key": "seloEspessuraM",
+      "fonte": "estimado",
+      "p10": 2.0585228017930985,
+      "p50": 7.716060631734717,
+      "p90": 31.261982020260096
+    },
+    {
+      "key": "grauApi",
+      "fonte": "estimado",
+      "p10": 39.259518550598315,
+      "p50": 48.80743306052869,
+      "p90": 59.15712325737177
+    },
+    {
+      "key": "viscosidadeCp",
+      "fonte": "estimado",
+      "p10": 0.011928779556440644,
+      "p50": 0.11817159002498434,
+      "p90": 0.9346030094775066
+    },
+    { "key": "fluido", "fonte": "medido", "categorias": [{ "valor": "gas", "p": 1.0 }] },
+    {
+      "key": "seloLitologia",
+      "fonte": "estimado",
+      "categorias": [
+        { "valor": "Shale", "p": 0.625 },
+        { "valor": "Sandstone", "p": 0.12266666666666666 },
+        { "valor": "Siltstone", "p": 0.09266666666666666 },
+        { "valor": "Conglomerate", "p": 0.092 },
+        { "valor": "Calcilutite", "p": 0.06766666666666667 }
+      ]
+    },
+    {
+      "key": "reservatorioLitologia",
+      "fonte": "estimado",
+      "categorias": [
+        { "valor": "Sandstone", "p": 0.9066666666666666 },
+        { "valor": "Shale", "p": 0.09333333333333334 }
+      ]
+    },
+    {
+      "key": "informacaoCriticaSelo",
+      "fonte": "estimado",
+      "categorias": [
+        { "valor": "No", "p": 0.967 },
+        { "valor": "Yes", "p": 0.033 }
+      ]
+    },
+    {
+      "key": "falhas",
+      "fonte": "estimado",
+      "categorias": [
+        { "valor": "Unfaulted", "p": 0.9356666666666666 },
+        { "valor": "Reservoir Rock faulted", "p": 0.033666666666666664 },
+        { "valor": "Cap Rock faulted", "p": 0.030666666666666665 }
+      ]
+    },
+    {
+      "key": "fraturas",
+      "fonte": "estimado",
+      "categorias": [
+        { "valor": "No fracture", "p": 0.9306666666666666 },
+        { "valor": "Fracture", "p": 0.06933333333333333 }
+      ]
+    }
+  ],
+  "analogos": {
+    "analogs": [
+      {
+        "interval": {
+          "id": "r26",
+          "linha": 26,
+          "campo": "Lagoa Verde",
+          "poco": "1-LV-1-BA",
+          "intervalo": "1408,5-1414,0",
+          "entradas": {
+            "seloLitologia": "Shale",
+            "formacao": "Fm Salvador/Mb Morro do Barro",
+            "reservatorioLitologia": "Sandstone",
+            "seloEspessuraM": 2.0,
+            "informacaoCriticaSelo": "No",
+            "falhas": "Unfaulted",
+            "fraturas": "No fracture",
+            "profundidadeM": 1408.5,
+            "espessuraReservatorioM": 4.6,
+            "fluido": "gas",
+            "grauApi": 58.75,
+            "viscosidadeCp": 0.0147,
+            "porosidadePct": 19.0,
+            "permeabilidadeMd": 38.0
+          },
+          "planilha": {
+            "eor_co2": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 0
+              },
+              "descartado": true,
+              "total": 10
+            },
+            "ccs": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0,
+                "espessuraReservatorio": 0,
+                "porosidade": 0.5,
+                "profundidade": 1,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9
+            },
+            "caes": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 0,
+                "porosidade": 0,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "usg_ng": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 0.5,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": false,
+              "total": 11.5
+            },
+            "usg_h2": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "usg_p2g": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 0.5,
+                "profundidade": 0.5,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": false,
+              "total": 10
+            }
+          }
+        },
+        "distance": 0.2004522471810531,
+        "similarity": 0.8330193911071744
+      },
+      {
+        "interval": {
+          "id": "r25",
+          "linha": 25,
+          "campo": "Lagoa Verde",
+          "poco": "1-LV-1-BA",
+          "intervalo": "1363,0-1375,5",
+          "entradas": {
+            "seloLitologia": "Conglomerate",
+            "formacao": "Fm Salvador/Mb Morro do Barro",
+            "reservatorioLitologia": "Sandstone",
+            "seloEspessuraM": 5.0,
+            "informacaoCriticaSelo": "No",
+            "falhas": "Unfaulted",
+            "fraturas": "No fracture",
+            "profundidadeM": 1363.0,
+            "espessuraReservatorioM": 8.7,
+            "fluido": "gas",
+            "grauApi": 58.18,
+            "viscosidadeCp": 0.0147,
+            "porosidadePct": 19.0,
+            "permeabilidadeMd": 9.2
+          },
+          "planilha": {
+            "eor_co2": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 0
+              },
+              "descartado": true,
+              "total": 10
+            },
+            "ccs": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0,
+                "espessuraReservatorio": 0,
+                "porosidade": 0.5,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 7.5
+            },
+            "caes": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 0,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "usg_ng": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 10
+            },
+            "usg_h2": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 8.5
+            },
+            "usg_p2g": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 0.5,
+                "profundidade": 0.5,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9
+            }
+          }
+        },
+        "distance": 0.22097927965004854,
+        "similarity": 0.8190147176671299
+      },
+      {
+        "interval": {
+          "id": "r35",
+          "linha": 35,
+          "campo": "Lagoa Verde",
+          "poco": "7-LV-4-BA",
+          "intervalo": "1371,0-1378,0",
+          "entradas": {
+            "seloLitologia": "Conglomerate",
+            "formacao": "Fm Salvador/Mb Morro do Barro",
+            "reservatorioLitologia": "Sandstone",
+            "seloEspessuraM": 5.0,
+            "informacaoCriticaSelo": "No",
+            "falhas": "Unfaulted",
+            "fraturas": "No fracture",
+            "profundidadeM": 1371.0,
+            "espessuraReservatorioM": 6.3,
+            "fluido": "gas",
+            "grauApi": 63.9,
+            "viscosidadeCp": 0.0212,
+            "porosidadePct": 20.0,
+            "permeabilidadeMd": 12.2
+          },
+          "planilha": {
+            "eor_co2": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 0
+              },
+              "descartado": true,
+              "total": 9
+            },
+            "ccs": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 8.5
+            },
+            "caes": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 0,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "usg_ng": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 0.5,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 10.5
+            },
+            "usg_h2": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 8.5
+            },
+            "usg_p2g": {
+              "notas": {
+                "seloLitologia": 0,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 0.5,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            }
+          }
+        },
+        "distance": 0.268448880905787,
+        "similarity": 0.7883644465718711
+      },
+      {
+        "interval": {
+          "id": "r27",
+          "linha": 27,
+          "campo": "Lagoa Verde",
+          "poco": "1-LV-1-BA",
+          "intervalo": "1440,0-1443,0",
+          "entradas": {
+            "seloLitologia": "Shale",
+            "formacao": "Fm Salvador/Mb Morro do Barro",
+            "reservatorioLitologia": "Sandstone",
+            "seloEspessuraM": 3.0,
+            "informacaoCriticaSelo": "No",
+            "falhas": "Unfaulted",
+            "fraturas": "No fracture",
+            "profundidadeM": 1440.0,
+            "espessuraReservatorioM": 3.4,
+            "fluido": "gas",
+            "grauApi": 63.9,
+            "viscosidadeCp": 0.0212,
+            "porosidadePct": 20.0,
+            "permeabilidadeMd": 33.0
+          },
+          "planilha": {
+            "eor_co2": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 0
+              },
+              "descartado": true,
+              "total": 10
+            },
+            "ccs": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "caes": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 0,
+                "porosidade": 0,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "usg_ng": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 0.5,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": false,
+              "total": 11.5
+            },
+            "usg_h2": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 0,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "usg_p2g": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 0.5,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": false,
+              "total": 10.5
+            }
+          }
+        },
+        "distance": 0.4112617700759416,
+        "similarity": 0.7085857643165583
+      },
+      {
+        "interval": {
+          "id": "r20",
+          "linha": 20,
+          "campo": "Beija Flor",
+          "poco": "4-MP-12-BA",
+          "intervalo": "2285 - 2307",
+          "entradas": {
+            "seloLitologia": "Shale",
+            "formacao": "Fm Maracangalha",
+            "reservatorioLitologia": "Sandstone",
+            "seloEspessuraM": 10.0,
+            "informacaoCriticaSelo": "No",
+            "falhas": "Unfaulted",
+            "fraturas": "No fracture",
+            "profundidadeM": 2285.0,
+            "espessuraReservatorioM": 10.0,
+            "fluido": "gas",
+            "grauApi": 37.0,
+            "viscosidadeCp": 1.25,
+            "porosidadePct": 18.0,
+            "permeabilidadeMd": 2.0
+          },
+          "planilha": {
+            "eor_co2": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 0
+              },
+              "descartado": true,
+              "total": 11
+            },
+            "ccs": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0,
+                "espessuraReservatorio": 1,
+                "porosidade": 0.5,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 9.5
+            },
+            "caes": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 1,
+                "porosidade": 0,
+                "profundidade": 0,
+                "permeabilidade": 1,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 10
+            },
+            "usg_ng": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 1,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 0.5,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 10.5
+            },
+            "usg_h2": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 1,
+                "profundidade": 1,
+                "permeabilidade": 0,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": true,
+              "total": 10.5
+            },
+            "usg_p2g": {
+              "notas": {
+                "seloLitologia": 1,
+                "reservatorioLitologia": 1,
+                "falhas": 1,
+                "fraturas": 1,
+                "seloEspessura": 0.5,
+                "espessuraReservatorio": 1,
+                "porosidade": 0.5,
+                "profundidade": 0.5,
+                "permeabilidade": 0.5,
+                "viscosidade": 1,
+                "grauApi": 1,
+                "fluido": 1
+              },
+              "descartado": false,
+              "total": 10
+            }
+          }
+        },
+        "distance": 0.5442218414611287,
+        "similarity": 0.6475753503485024
+      }
+    ],
+    "pGo": {
+      "eor_co2": 0.0,
+      "ccs": 0.0,
+      "caes": 0.0,
+      "usg_ng": 0.40605318746884606,
+      "usg_h2": 0.0,
+      "usg_p2g": 0.5766221779850904
+    },
+    "usedKeys": ["profundidadeM", "porosidadePct", "espessuraReservatorioM", "fluido"]
+  },
+  "ess": 3000.0,
+  "cenarios": 3000,
+  "semente": 20220715,
+  "conhecidos": 4,
+  "curvaPermeabilidade": [
+    { "p": 0.0, "mu": 0.6863194381884574, "sigma": 1.014199493555657 },
+    { "p": 2.5, "mu": 0.7776072368688238, "sigma": 0.9394062819118691 },
+    { "p": 5.0, "mu": 0.8688950355491902, "sigma": 0.8725929350563383 },
+    { "p": 7.5, "mu": 0.9601828342295565, "sigma": 0.8157226343389092 },
+    { "p": 10.0, "mu": 1.051470632909923, "sigma": 0.7709987808571463 },
+    { "p": 12.5, "mu": 1.1427584315902894, "sigma": 0.7406251022220512 },
+    { "p": 15.0, "mu": 1.2340462302706556, "sigma": 0.7264039386233142 },
+    { "p": 17.5, "mu": 1.325334028951022, "sigma": 0.7292808376073823 },
+    { "p": 20.0, "mu": 1.4166218276313884, "sigma": 0.7490588202557983 },
+    { "p": 22.5, "mu": 1.5079096263117548, "sigma": 0.784460585595295 },
+    { "p": 25.0, "mu": 1.5991974249921213, "sigma": 0.8334977039859437 },
+    { "p": 27.5, "mu": 1.6904852236724877, "sigma": 0.8939290535579365 },
+    { "p": 30.0, "mu": 1.781773022352854, "sigma": 0.9636133047483093 },
+    { "p": 32.5, "mu": 1.8730608210332207, "sigma": 1.0406934070266565 },
+    { "p": 35.0, "mu": 1.9643486197135869, "sigma": 1.123648366624258 }
+  ],
+  "leitura": [
+    "O caso tem 4 de 13 dados geológicos. Os 9 restantes foram estimados em 3.000 cenários, com o modelo aprendido de 120 intervalos do Recôncavo.",
+    "A tecnologia mais indicada é USG P2G. Ela passa no Go/No-Go de geologia em 63% dos cenários, com nota mediana de 10 em 12.",
+    "Descartadas em praticamente todos os cenários: EOR-CO2 (tipo de fluido); CCS (espessura do reservatório); CAES (porosidade); USG H2 (espessura do reservatório).",
+    "Para USG P2G, o dado que mais decide é litologia do selo: sozinho, ele explica 67% da incerteza sobre passar ou não. É o primeiro dado a medir.",
+    "Entre os intervalos reais mais parecidos (Lagoa Verde, Beija Flor), 58% passam em USG P2G. Os análogos confirmam a estimativa.",
+    "Sem informação de falhas e fraturas, o agente usa a frequência da bacia, onde quase todos os intervalos estudados são intactos."
+  ]
+}

@@ -22,6 +22,7 @@ urlpatterns = [
     path("api/", include("apps.conteudo.api.urls")),
     path("api/", include("apps.cadastros.api.urls")),
     path("api/", include("apps.assistente.api.urls")),
+    path("api/", include("apps.geoagent.api.urls")),
 ]
 
 if settings.DEBUG:
