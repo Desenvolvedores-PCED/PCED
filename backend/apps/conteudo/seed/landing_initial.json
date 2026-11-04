@@ -1,0 +1,117 @@
+[
+  {
+    "model": "conteudo.researchmember",
+    "pk": 2,
+    "fields": {
+      "ordem": 0,
+      "slug": "doc-2",
+      "nome": "George Augusto Batista Camara",
+      "cargo": "Docente / Orientador",
+      "instituicao": "Universidade SENAI CIMATEC",
+      "bio": "Docente do SENAI CIMATEC e orientador do projeto Campo Escola Digital, atuando na coordenação científica, engenharia aplicada e modelagem.",
+      "area": "Orientação & Pesquisa"
+    }
+  },
+  {
+    "model": "conteudo.researchmember",
+    "pk": 1,
+    "fields": {
+      "ordem": 1,
+      "slug": "doc-1",
+      "nome": "Ana Lydia Durval",
+      "cargo": "Docente / Co-orientadora",
+      "instituicao": "Universidade SENAI CIMATEC",
+      "bio": "Docente do SENAI CIMATEC e co-orientadora do projeto, com atuação em projetos de inovação, tecnologias de subsolo e transição energética.",
+      "area": "Co-orientação & Pesquisa"
+    }
+  },
+  {
+    "model": "conteudo.researchmember",
+    "pk": 3,
+    "fields": {
+      "ordem": 2,
+      "slug": "doc-3",
+      "nome": "Márcio Renê Brandão Soussa",
+      "cargo": "Docente / Co-orientador",
+      "instituicao": "Universidade SENAI CIMATEC",
+      "bio": "Docente do SENAI CIMATEC e co-orientador do projeto, com atuação em projetos de inovação, tecnologias de subsolo e transição energética.",
+      "area": "Co-orientação & Pesquisa"
+    }
+  },
+  {
+    "model": "conteudo.researchmember",
+    "pk": 4,
+    "fields": {
+      "ordem": 3,
+      "slug": "alu-4",
+      "nome": "Israel Gabriel Gonçalves Almeida dos Santos",
+      "cargo": "Aluno Bolsista",
+      "instituicao": "Universidade SENAI CIMATEC",
+      "bio": "Aluno bolsista do SENAI CIMATEC atuando na pesquisa e desenvolvimento das ferramentas do Campo Escola Digital.",
+      "area": "Pesquisa Discente"
+    }
+  },
+  {
+    "model": "conteudo.researchmember",
+    "pk": 5,
+    "fields": {
+      "ordem": 4,
+      "slug": "alu-5",
+      "nome": "Samara Souza Pinto",
+      "cargo": "Aluna Bolsista",
+      "instituicao": "Universidade SENAI CIMATEC",
+      "bio": "Aluna bolsista do SENAI CIMATEC atuando na pesquisa e desenvolvimento das ferramentas do Campo Escola Digital.",
+      "area": "Pesquisa Discente"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 1,
+    "fields": {
+      "ordem": 0,
+      "nome": "Universidade SENAI CIMATEC",
+      "descricao": "Universidade SENAI CIMATEC — Iniciativa e realização",
+      "tag": "Iniciativa"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 2,
+    "fields": {
+      "ordem": 1,
+      "nome": "UFRB",
+      "descricao": "Universidade Federal do Recôncavo da Bahia — Cooperação Acadêmica",
+      "tag": "Academia"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 3,
+    "fields": {
+      "ordem": 2,
+      "nome": "Austral Energy Consulting",
+      "descricao": "Consultoria em Energia & Soluções Especializadas",
+      "tag": "Consultoria"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 4,
+    "fields": {
+      "ordem": 3,
+      "nome": "ETEP Oilfield Equipment",
+      "descricao": "Equipamentos e Serviços para Operações Onshore",
+      "tag": "Indústria"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 7,
+    "fields": {
+      "ordem": 4,
+      "nome": "PRH-ANP",
+      "descricao": "Programa de Recursos Humanos da ANP — Formação e Capacitação",
+      "tag": "Fomento & Capacitação"
+    }
+  }
+]
