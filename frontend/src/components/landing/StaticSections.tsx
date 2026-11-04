@@ -92,7 +92,7 @@ export function AboutSection() {
       <div className="container about-grid">
         <div className="about-text reveal">
           <span className="section-tag tag-amber">Quem somos</span>
-          <h2 className="landing-title">Um campo-escola sem cercas, aberto a quem quer aprender</h2>
+          <h2 className="landing-title">Um campo escola sem cercas, aberto a quem quer aprender</h2>
           <p className="landing-lead">
             O Campo Escola Digital é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne instituições de
             ensino, centros de pesquisa e operadoras da indústria para transformar dados reais, modelos
