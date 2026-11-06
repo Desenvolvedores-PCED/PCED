@@ -164,6 +164,11 @@ Você vai precisar de **dois terminais** abertos na pasta do projeto.
 **Antes:** garanta que o banco está no ar. Com Docker, abra o Docker Desktop e rode
 `docker compose up -d`. O PostgreSQL instalado já inicia sozinho com o Windows.
 
+> Puxou mudanças da equipe (`git pull`)? Se os ganchos da seção 2.5 estão ativos, as
+> dependências novas já foram instaladas. Se não estão, rode `git config core.hooksPath .githooks`
+> uma vez, ou instale à mão: `pip install -r requirements.txt` em `backend` e `npm install`
+> em `frontend`.
+
 **Terminal 1 — back-end (Django)**
 
 ```powershell
@@ -391,6 +396,7 @@ python manage.py index_knowledge
 | Site abre, mas sem membros, campos ou módulos | Banco vazio | `python manage.py seed_pced` |
 | Mudança feita no admin não aparece no site | Cache de conteúdo do Next (60 s) | Espere 1 minuto e recarregue a página |
 | `No module named 'django'` | Ambiente virtual não ativado | `.venv\Scripts\Activate.ps1` dentro de `backend` |
+| `ModuleNotFoundError: No module named '…'` (ex.: `whitenoise`) logo depois de um `git pull`, ou o Agente Geológico e o resto do site param de carregar | Pacote novo no `requirements.txt` ainda não instalado | Em `backend`, com o ambiente ativado: `pip install -r requirements.txt` e reinicie o Django. Para não acontecer de novo, ative os ganchos uma vez: `git config core.hooksPath .githooks` (seção 2.5) |
 | `'next' não é reconhecido…` | Dependências do front-end não instaladas | `npm install` dentro de `frontend` |
 | `Port 3000 is already in use` | Outro `npm run dev` aberto | Feche o outro terminal |
 | Site abre, mas o chat ou o cadastro dão erro de conexão | Django parado ou `BACKEND_URL` errado | Inicie o Terminal 1; confira `frontend/.env.local` (veja `frontend/.env.example`) |
