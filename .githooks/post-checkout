@@ -1,0 +1,4 @@
+#!/bin/sh
+# git checkout / git switch de branch ($3 = 1); checkout de arquivo ($3 = 0) não conta.
+[ "$3" = "1" ] || exit 0
+exec "$(dirname "$0")/sync-deps" "$1" "$2"

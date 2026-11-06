@@ -1,0 +1,4 @@
+#!/bin/sh
+# git pull --rebase (o git commit --amend também chama este gancho, com $1 = amend).
+[ "$1" = "rebase" ] || exit 0
+exec "$(dirname "$0")/sync-deps" ORIG_HEAD HEAD

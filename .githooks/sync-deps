@@ -1,0 +1,41 @@
+#!/bin/sh
+# Instala as dependências que mudaram entre dois commits ($1 = antes, $2 = depois).
+#
+# Chamado pelos ganchos post-merge (git pull), post-rewrite (git pull --rebase) e
+# post-checkout (troca de branch). Só age se o arquivo de dependências mudou:
+#   backend/requirements.txt    -> pip install no backend/.venv
+#   frontend/package-lock.json  -> npm install no frontend
+# Uma falha aqui só avisa; nunca desfaz o pull nem o checkout.
+
+old="$1"
+new="$2"
+[ -n "$old" ] && [ -n "$new" ] && [ "$old" != "$new" ] || exit 0
+
+root="$(git rev-parse --show-toplevel)" || exit 0
+changed="$(git diff --name-only "$old" "$new" 2>/dev/null)" || exit 0
+
+if printf '%s\n' "$changed" | grep -qx 'backend/requirements.txt'; then
+  py=""
+  for candidate in "$root/backend/.venv/bin/python" "$root/backend/.venv/Scripts/python.exe"; do
+    [ -x "$candidate" ] && py="$candidate" && break
+  done
+  if [ -n "$py" ]; then
+    echo "[deps] backend/requirements.txt mudou: instalando dependências do Python..."
+    "$py" -m pip install -q -r "$root/backend/requirements.txt" \
+      || echo "[deps] AVISO: pip install falhou. Rode manualmente: cd backend && pip install -r requirements.txt"
+  else
+    echo "[deps] backend/requirements.txt mudou, mas backend/.venv não existe. Veja o README (seção 2.3)."
+  fi
+fi
+
+if printf '%s\n' "$changed" | grep -qx 'frontend/package-lock.json'; then
+  if command -v npm >/dev/null 2>&1; then
+    echo "[deps] frontend/package-lock.json mudou: instalando dependências do Node..."
+    (cd "$root/frontend" && npm install --no-audit --no-fund --loglevel=error) \
+      || echo "[deps] AVISO: npm install falhou. Rode manualmente: cd frontend && npm install"
+  else
+    echo "[deps] frontend/package-lock.json mudou, mas o npm não foi encontrado."
+  fi
+fi
+
+exit 0

@@ -1,0 +1,3 @@
+#!/bin/sh
+# git pull / git merge: compara com o commit anterior ao merge.
+exec "$(dirname "$0")/sync-deps" ORIG_HEAD HEAD

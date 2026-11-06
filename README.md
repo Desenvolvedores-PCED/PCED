@@ -142,6 +142,19 @@ cd ..
 O front-end já procura o Django em `http://127.0.0.1:8000`. Só se ele estiver em outro
 endereço, copie `frontend/.env.example` para `frontend/.env.local` e ajuste `BACKEND_URL`.
 
+### 2.5 Dependências sempre em dia (recomendado)
+
+Ative os ganchos do git do projeto (uma vez em cada clone):
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+A partir daí, depois de `git pull`, `git pull --rebase` ou da troca de branch, o git confere se
+`backend/requirements.txt` ou `frontend/package-lock.json` mudaram e, só nesse caso, roda
+sozinho o `pip install` (no `backend/.venv`) ou o `npm install`. Sem isso, um pacote novo no
+`requirements.txt` derruba o Django com `ModuleNotFoundError` até alguém instalar à mão.
+
 ---
 
 ## 3. Rodando o site (todo dia)
