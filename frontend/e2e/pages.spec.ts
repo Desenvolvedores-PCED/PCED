@@ -155,16 +155,18 @@ test.describe("simulador", () => {
     await page.goto("/simulador?campo=mamoeiro");
     await expect(page.locator(".sim-asset-title")).toHaveText(/Fazenda Mamoeiro/);
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/PSI$/);
+    await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
 
     await page.getByLabel("Campo base simulado").selectOption("quiambina");
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/lbs$/);
+    await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
     await page.getByRole("button", { name: "Cenário: Haste Partida" }).click();
     await expect(page.locator(".hud-metric-val").first()).toHaveText("2200 lbs");
 
-    // O laço de animação desenha no canvas
+    // A carta dinamométrica é desenhada ao vivo
     await expect
       .poll(() =>
-        page.locator(".sim-canvas").evaluate((canvas: HTMLCanvasElement) => {
+        page.locator(".dynamometer-canvas").evaluate((canvas: HTMLCanvasElement) => {
           const data = canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data ?? [];
           return data.some((value, i) => i % 4 === 3 && value > 0);
         }),

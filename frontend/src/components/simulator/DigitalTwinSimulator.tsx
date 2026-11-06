@@ -1,16 +1,14 @@
 "use client";
 
 /**
- * Simulador RV dos campos base: controles, HUD e o ciclo de vida do canvas.
+ * Simulador RV dos campos base: campo simulado em 3D, controles e HUD.
  *
- *   Scene ............. canvas + laço de animação (src/simulator)
- *   BeamPumpModel ..... bombeio mecânico de Quiambina
- *   GasStationModel ... estação de gás de Fazenda Mamoeiro
+ *   Unity WebGL ....... campo simulado em 3D (iframe do Unity Play, lib/unity.ts)
  *   DynamometerChart .. carta dinamométrica ao vivo (só no bombeio)
  *   Telemetry ......... cálculos do HUD (src/domain/simulator)
  *
- * O React cuida do estado dos controles e do texto do HUD; o laço de animação lê os valores
- * atuais por uma ref, sem reiniciar a cada mudança. O laço para ao desmontar.
+ * O React cuida do estado dos controles e do texto do HUD; o laço de animação da carta lê
+ * os valores atuais por uma ref, sem reiniciar a cada mudança. O laço para ao desmontar.
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -19,8 +17,6 @@ import { AuthButton } from "@/components/platform/PlatformButtons";
 import {
   ASSETS,
   type AssetId,
-  CAMERA_VIEWS,
-  type CameraView,
   SCENARIOS,
   SPM_RANGE,
   STROKE_RANGE,
@@ -28,10 +24,8 @@ import {
   toAssetId,
 } from "@/domain/simulator/assets";
 import { Telemetry } from "@/domain/simulator/Telemetry";
-import { BeamPumpModel } from "@/simulator/BeamPumpModel";
 import { DynamometerChart } from "@/simulator/DynamometerChart";
-import { GasStationModel } from "@/simulator/GasStationModel";
-import { Scene } from "@/simulator/Scene";
+import { UNITY_GAME_URL } from "@/lib/unity";
 
 interface ButtonGroupProps<T extends string> {
   items: readonly { id: T; label: string; icon?: string }[];
@@ -72,7 +66,6 @@ export function DigitalTwinSimulator({ initialAsset }: { initialAsset: AssetId }
   const [spm, setSpm] = useState<number>(SPM_RANGE.initial);
   const [strokeLength, setStrokeLength] = useState<number>(STROKE_RANGE.initial);
   const [scenario, setScenario] = useState<Scenario>("normal");
-  const [camera, setCamera] = useState<CameraView>("perspective");
 
   const telemetry = useMemo(
     () => Telemetry.for({ asset, spm, strokeLength, scenario }),
@@ -81,53 +74,43 @@ export function DigitalTwinSimulator({ initialAsset }: { initialAsset: AssetId }
   const hud = telemetry.format(asset);
   const info = ASSETS[asset];
 
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const gameRef = useRef<HTMLIFrameElement>(null);
   const dynamometerRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<DynamometerChart | null>(null);
   // Valores lidos a cada quadro pelo laço de animação
-  const live = useRef({ asset, spm, strokeLength, scenario, camera, telemetry });
+  const live = useRef({ asset, spm, scenario, telemetry });
   useEffect(() => {
-    live.current = { asset, spm, strokeLength, scenario, camera, telemetry };
-  }, [asset, spm, strokeLength, scenario, camera, telemetry]);
+    live.current = { asset, spm, scenario, telemetry };
+  }, [asset, spm, scenario, telemetry]);
 
-  // Cria a cena uma vez e mantém o laço de animação enquanto o componente existir
+  // Laço de animação da carta dinamométrica enquanto o componente existir
   useEffect(() => {
-    const canvas = canvasRef.current;
     const dynCanvas = dynamometerRef.current;
-    if (!canvas || !dynCanvas) return;
+    if (!dynCanvas) return;
 
-    const scene = new Scene(canvas);
     const chart = new DynamometerChart(dynCanvas);
     chartRef.current = chart;
-    const pump = new BeamPumpModel();
-    const gasStation = new GasStationModel();
     let crankAngle = 0;
+    let last = performance.now();
+    let frame = 0;
 
-    const resize = () => {
-      scene.resize();
-      chart.resize();
-    };
+    const resize = () => chart.resize();
     resize();
     window.addEventListener("resize", resize);
 
-    scene.start((dt) => {
+    const tick = (now: number) => {
       const state = live.current;
+      const dt = (now - last) / 1000;
+      last = now;
       // Velocidade angular = SPM × 2π / 60
       crankAngle += ((state.spm * 2 * Math.PI) / 60) * dt;
-      if (state.asset === "mamoeiro") {
-        gasStation.draw(scene.ctx, scene.width, scene.height, { crankAngle });
-      } else {
-        pump.draw(scene.ctx, scene.width, scene.height, {
-          crankAngle,
-          strokeLength: state.strokeLength,
-          cameraAngle: state.camera,
-        });
-        chart.record(crankAngle, state.scenario, state.telemetry);
-      }
-    });
+      if (state.asset === "quiambina") chart.record(crankAngle, state.scenario, state.telemetry);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
 
     return () => {
-      scene.stop();
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       chartRef.current = null;
     };
@@ -145,7 +128,7 @@ export function DigitalTwinSimulator({ initialAsset }: { initialAsset: AssetId }
 
   return (
     <div className="sim-container">
-      {/* Viewport do canvas */}
+      {/* Viewport do campo simulado */}
       <div className="sim-viewport-wrapper">
         <div className="sim-hud-top">
           <div className="sim-asset-badge">
@@ -161,22 +144,26 @@ export function DigitalTwinSimulator({ initialAsset }: { initialAsset: AssetId }
             </div>
           </div>
 
-          <div className="sim-camera-tools" role="group" aria-label="Câmera">
-            <ButtonGroup
-              items={CAMERA_VIEWS}
-              selected={camera}
-              onSelect={setCamera}
+          <div className="sim-camera-tools">
+            <button
+              type="button"
               className="sim-tool-btn"
-              label="Câmera"
-            />
+              onClick={() => void gameRef.current?.requestFullscreen?.()}
+            >
+              <span aria-hidden="true">⛶ </span>Tela cheia
+            </button>
           </div>
         </div>
 
-        <canvas
-          ref={canvasRef}
-          className="sim-canvas"
-          role="img"
-          aria-label={`Animação do ativo: ${info.title}`}
+        {/* Mesmo iframe nos dois campos: trocar o campo não recarrega o jogo */}
+        <iframe
+          ref={gameRef}
+          className="sim-game-frame"
+          src={UNITY_GAME_URL}
+          title={`Campo simulado em 3D — ${info.title}`}
+          allow="fullscreen; autoplay; gamepad"
+          allowFullScreen
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups"
         />
 
         {/* HUD inferior com a telemetria */}

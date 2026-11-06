@@ -10,6 +10,8 @@
  * estilos inline (recarga a quente); em produção nada disso é liberado.
  */
 
+import { UNITY_FRAME_ORIGINS } from "@/lib/unity";
+
 /** Origem do CAPTCHA (Cloudflare Turnstile), carregado sob demanda pelo chat. */
 export const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
@@ -44,7 +46,7 @@ export function buildCsp(nonce: string, dev = false): string {
     "img-src": ["'self'", "data:", "blob:", ...MAP_TILE_ORIGINS],
     "font-src": ["'self'"],
     "connect-src": ["'self'", TURNSTILE_ORIGIN, ...(dev ? ["ws:"] : [])],
-    "frame-src": [TURNSTILE_ORIGIN],
+    "frame-src": [TURNSTILE_ORIGIN, ...UNITY_FRAME_ORIGINS],
     "worker-src": ["'self'", "blob:"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
