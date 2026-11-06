@@ -661,7 +661,7 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
     : null;
 
   return (
-    <div className="geo-agent" id="agente-geologico">
+    <div className="geo-agent">
       <div className="geo-header">
         <span className="section-tag tag-cyan">Machine learning · Tema Geologia</span>
         <h3 className="geo-title">Agente Geológico de Screening</h3>
