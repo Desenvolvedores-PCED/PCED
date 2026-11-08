@@ -42,6 +42,8 @@ import type {
 } from "@/domain/geoagent/types";
 import { ApiError } from "@/lib/api/ApiClient";
 import type { Field } from "@/types/api";
+import { useSessionUser } from "@/hooks/useSessionUser";
+import { usePlatform } from "@/components/platform/PlatformContext";
 
 import {
   ParameterHeatmap,
@@ -564,6 +566,8 @@ function ReportButton({ meta, analysis, option, edited }: ReportButtonProps) {
 /* ------------------------------------------------------------------------------------ */
 
 export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
+  const user = useSessionUser();
+  const { openAuth } = usePlatform();
   const [meta, setMeta] = useState<GeoAgentMeta | null>(null);
   const [metaError, setMetaError] = useState<string | null>(null);
   const cases = useMemo(() => buildCases(fields, meta?.intervalos ?? []), [fields, meta]);
@@ -583,6 +587,12 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
   const selectCase = (id: string) => {
     const option = cases.byId.get(id);
     if (!option) return;
+    // A simulação com dados próprios é restrita a usuários cadastrados.
+    // O acervo público e os casos existentes continuam disponíveis sem autenticação.
+    if (id === HYPOTHETICAL && !user) {
+      openAuth();
+      return;
+    }
     setCaseId(id);
     setInputs(option.inputs);
     setTexts(textsOf(option.inputs));
