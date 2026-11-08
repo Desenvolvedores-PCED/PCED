@@ -7,6 +7,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
 import { GeoAgentDashboard } from "@/components/geoagent/GeoAgentDashboard";
+import { PlatformProvider } from "@/components/platform/PlatformContext";
 
 import { XSS, makeField } from "../support/fixtures";
 import { mockGeoAgentApi } from "../support/geoagent";
@@ -16,7 +17,11 @@ afterEach(() => vi.unstubAllGlobals());
 /** Renderiza e espera a primeira análise chegar. */
 async function renderLoaded(fields = [] as Parameters<typeof GeoAgentDashboard>[0]["fields"]) {
   const fetchMock = mockGeoAgentApi();
-  render(<GeoAgentDashboard fields={fields} />);
+  render(
+    <PlatformProvider origin="pced">
+      <GeoAgentDashboard fields={fields} />
+    </PlatformProvider>,
+  );
   await screen.findByText("Mais indicada");
   return fetchMock;
 }
@@ -106,7 +111,11 @@ describe("GeoAgentDashboard", () => {
 
   it("mostra a mensagem da API quando a análise falha", async () => {
     mockGeoAgentApi({ analysisStatus: 429 });
-    render(<GeoAgentDashboard fields={[]} />);
+    render(
+      <PlatformProvider origin="pced">
+        <GeoAgentDashboard fields={[]} />
+      </PlatformProvider>,
+    );
     expect((await screen.findByRole("alert")).textContent).toContain("limite");
   });
 });

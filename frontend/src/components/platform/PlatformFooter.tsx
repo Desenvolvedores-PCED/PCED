@@ -13,7 +13,7 @@ import { AuthButton, LegalButton } from "./PlatformButtons";
 
 export function PlatformFooter() {
   return (
-    <footer className="site-footer">
+    <footer id="rodape" className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div className="footer-col">

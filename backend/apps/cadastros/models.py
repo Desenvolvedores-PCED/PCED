@@ -19,6 +19,29 @@ class RVAccessRegistration(models.Model):
         FORNECEDOR = "Fornecedor", "Fornecedor de Bens e Serviços"
         REGULADOR = "Regulador", "Órgão Público / Regulador (ANP)"
 
+    class TipoConta(models.TextChoices):
+        INDIVIDUAL = "individual", "Pessoa física"
+        INSTITUCIONAL = "institucional", "Empresa ou instituição"
+
+    class Categoria(models.TextChoices):
+        ESTUDANTE = "estudante", "Estudante"
+        DOCENTE = "docente", "Docente"
+        PESQUISADOR = "pesquisador", "Pesquisador(a)"
+        PROFISSIONAL = "profissional", "Profissional da indústria"
+        EMPRESA = "empresa", "Representante de empresa"
+        ORGAO_PUBLICO = "orgao_publico", "Representante de órgão ou instituição pública"
+        OUTRO = "outro", "Outro"
+
+    class NivelFormacao(models.TextChoices):
+        TECNICO = "tecnico", "Técnico"
+        GRADUACAO = "graduacao", "Graduação"
+        ESPECIALIZACAO = "especializacao", "Especialização"
+        MESTRADO = "mestrado", "Mestrado"
+        DOUTORADO = "doutorado", "Doutorado"
+
+    # Categorias que representam uma organização (cadastro institucional)
+    CATEGORIAS_INSTITUCIONAIS = (Categoria.EMPRESA, Categoria.ORGAO_PUBLICO)
+
     class Origem(models.TextChoices):
         PLATAFORMA = "pced", "Página da plataforma"
         SIMULADOR = "rv", "Página do simulador"
@@ -31,6 +54,27 @@ class RVAccessRegistration(models.Model):
     origem = models.CharField(
         max_length=50, blank=True, choices=Origem.choices, help_text="Página onde o cadastro foi feito"
     )
+    # Cadastro unificado (Etapa 6). Campos opcionais para manter os registros antigos válidos.
+    tipo_conta = models.CharField(
+        max_length=20,
+        choices=TipoConta.choices,
+        default=TipoConta.INDIVIDUAL,
+        help_text="Conta individual ou de representante de organização (sempre ligada a uma pessoa)",
+    )
+    categoria = models.CharField(max_length=30, blank=True, choices=Categoria.choices)
+    cargo = models.CharField("cargo ou função", max_length=150, blank=True)
+    area_atuacao = models.CharField("área de atuação", max_length=150, blank=True)
+    curso = models.CharField("curso ou formação", max_length=150, blank=True)
+    nivel_formacao = models.CharField(max_length=20, blank=True, choices=NivelFormacao.choices)
+    pais = models.CharField("país", max_length=80, blank=True)
+    estado = models.CharField(max_length=80, blank=True)
+    termo_versao = models.CharField(
+        "versão do termo aceito",
+        max_length=100,
+        blank=True,
+        help_text="Versão do termo de uso ativo no momento do aceite (registrada pelo servidor)",
+    )
+    termo_aceito_em = models.DateTimeField("aceite do termo em", null=True, blank=True)
     criado_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:

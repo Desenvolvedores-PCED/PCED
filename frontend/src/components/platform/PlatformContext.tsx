@@ -2,7 +2,7 @@
 
 /**
  * Ações compartilhadas da página (substitui o antigo ActionRouter com data-action):
- * abrir o termo jurídico, abrir o cadastro RV e fazer uma pergunta ao assistente de IA.
+ * abrir o termo jurídico, abrir o cadastro unificado e fazer uma pergunta ao assistente de IA.
  *
  * O provedor desenha os modais e o chat uma vez só; qualquer botão da página (cabeçalho,
  * seções, gaveta do campo, rodapé) usa usePlatform() para acioná-los.
@@ -40,27 +40,32 @@ interface PlatformProviderProps {
   children: ReactNode;
 }
 
-type Dialog = "legal" | "auth" | null;
-
 export function PlatformProvider({ origin, legal, assistant = false, children }: PlatformProviderProps) {
-  const [dialog, setDialog] = useState<Dialog>(null);
+  // Estados separados: o termo pode abrir por cima do cadastro (link "termo de uso" do formulário)
+  const [authOpen, setAuthOpen] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
   const chat = useRef<AssistantChatHandle>(null);
 
   const actions = useMemo<PlatformActions>(
     () => ({
-      openLegal: () => setDialog("legal"),
-      openAuth: () => setDialog("auth"),
+      openLegal: () => setLegalOpen(true),
+      openAuth: () => setAuthOpen(true),
       askAssistant: (question) => chat.current?.ask(question),
     }),
     [],
   );
-  const close = () => setDialog(null);
-
   return (
     <PlatformContext value={actions}>
       {children}
-      {legal !== undefined && <LegalModal open={dialog === "legal"} onClose={close} instrument={legal} />}
-      <AuthModal open={dialog === "auth"} onClose={close} origin={origin} />
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        origin={origin}
+        onReadTerms={legal !== undefined ? () => setLegalOpen(true) : undefined}
+      />
+      {legal !== undefined && (
+        <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} instrument={legal} />
+      )}
       {assistant && <AssistantChat ref={chat} />}
     </PlatformContext>
   );

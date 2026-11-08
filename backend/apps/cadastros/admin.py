@@ -12,8 +12,17 @@ from .models import RVAccessRegistration
 
 @admin.register(RVAccessRegistration)
 class RVAccessRegistrationAdmin(admin.ModelAdmin):
-    list_display = ["nome", "email", "instituicao", "perfil", "origem", "criado_em"]
-    list_filter = ["perfil", "origem"]
+    list_display = [
+        "nome",
+        "email",
+        "instituicao",
+        "tipo_conta",
+        "categoria",
+        "termo_versao",
+        "origem",
+        "criado_em",
+    ]
+    list_filter = ["tipo_conta", "categoria", "perfil", "origem", "termo_versao"]
     search_fields = ["nome", "email", "instituicao"]
     date_hierarchy = "criado_em"
 

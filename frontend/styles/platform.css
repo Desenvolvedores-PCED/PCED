@@ -492,6 +492,111 @@ button.field-quick-item {
   margin-top: 12px;
 }
 
+/* Cadastro unificado (Etapa 6) */
+.auth-account-type {
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+  min-width: 0;
+}
+
+.auth-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-overlay);
+}
+
+.auth-segment {
+  position: relative;
+  cursor: pointer;
+}
+
+.auth-segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-segment span {
+  display: block;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: background 0.2s, color 0.2s;
+}
+
+.auth-segment input:checked + span {
+  background: var(--color-primary);
+  color: #0a0e17;
+}
+
+.auth-segment input:focus-visible + span {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.auth-hint {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.auth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-optional {
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+}
+
+.auth-optional summary {
+  cursor: pointer;
+  color: var(--text-soft);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.auth-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-bottom: 12px;
+}
+
+.auth-consent input {
+  margin-top: 3px;
+  accent-color: var(--color-primary);
+}
+
+.auth-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .auth-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 .form-error {
   margin-top: 4px;
   padding: 10px 12px;

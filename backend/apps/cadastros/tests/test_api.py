@@ -9,7 +9,14 @@ from apps.cadastros.models import RVAccessRegistration
 from apps.conteudo.models import CollaborationDemand
 from apps.conteudo.testing import SeededTestCase
 
-VALID = {"nome": "Ana Teste", "email": "Ana@Exemplo.com", "instituicao": "UFBA", "perfil": "Pesquisador P&D"}
+VALID = {
+    "nome": "Ana Teste",
+    "email": "Ana@Exemplo.com",
+    "instituicao": "UFBA",
+    "perfil": "Pesquisador P&D",
+    "categoria": "pesquisador",
+    "aceite_termos": True,
+}
 
 
 class RVAccessApiTests(SeededTestCase):
@@ -30,10 +37,45 @@ class RVAccessApiTests(SeededTestCase):
         self.assertEqual(registration.email, "ana@exemplo.com")
 
     def test_perfil_defaults_when_missing(self):
-        response = self.post({"nome": "Ana", "email": "ana@exemplo.com", "instituicao": "UFBA"})
+        payload = {k: v for k, v in VALID.items() if k != "perfil"}
+        response = self.post(payload)
 
         self.assertEqual(response.status_code, 201)
         self.assertEqual(RVAccessRegistration.objects.get().perfil, "Estudante/Docente")
+
+    def test_records_terms_acceptance(self):
+        response = self.post(VALID)
+
+        self.assertEqual(response.status_code, 201)
+        registration = RVAccessRegistration.objects.get()
+        self.assertIsNotNone(registration.termo_aceito_em)
+        self.assertEqual(registration.tipo_conta, "individual")
+        self.assertEqual(response.json()["perfil"], "Pesquisador(a)")
+
+    def test_requires_terms_acceptance(self):
+        response = self.post({**VALID, "aceite_termos": False})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("aceite_termos", response.json()["errors"])
+        self.assertFalse(RVAccessRegistration.objects.exists())
+
+    def test_requires_category(self):
+        response = self.post({**VALID, "categoria": ""})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("categoria", response.json()["errors"])
+
+    def test_institutional_account_rules(self):
+        org = {**VALID, "tipo_conta": "institucional", "categoria": "empresa"}
+        # Representante sem cargo e perfil individual em conta institucional são recusados
+        self.assertEqual(self.post(org).status_code, 400)
+        self.assertEqual(self.post({**org, "categoria": "estudante", "cargo": "Gerente"}).status_code, 400)
+        # Perfil de empresa em conta individual também
+        self.assertEqual(self.post({**VALID, "categoria": "empresa"}).status_code, 400)
+
+        response = self.post({**org, "cargo": "Gerente de Reservatórios"})
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()["tipoConta"], "institucional")
 
     def test_rejects_invalid_email(self):
         response = self.post({**VALID, "email": "invalido"})
