@@ -610,6 +610,31 @@
   transform: translateX(4px);
 }
 
+.feature-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.feature-card-tag {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.feature-card-summary {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.reconcavo-actions {
+  margin-top: 24px;
+}
+
+
 /* Equipe */
 .team-grid {
   display: grid;

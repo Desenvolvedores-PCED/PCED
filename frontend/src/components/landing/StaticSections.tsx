@@ -1,6 +1,6 @@
 /**
- * Seções de texto fixo da landing (componentes de servidor): Sobre, Tecnologias do subsolo,
- * Plataforma e a chamada final.
+ * Seções de texto fixo da landing (componentes de servidor): Sobre, Bacia do Recôncavo,
+ * Tecnologias e Ferramentas e a chamada final.
  */
 
 /* eslint-disable @next/next/no-img-element -- next/image usa estilo inline, bloqueado pela CSP */
@@ -13,17 +13,82 @@ const VALUES = [
   {
     icon: "🎓",
     title: "Formação prática",
-    text: "Trilhas técnicas e simuladores que encurtam a curva de aprendizagem.",
+    text: "Trilhas técnicas, dados reais e simuladores que encurtam a curva de aprendizagem no setor de óleo, gás e energias.",
   },
   {
     icon: "🔬",
     title: "Pesquisa aplicada",
-    text: "Projetos de P&D voltados aos desafios reais dos operadores terrestres.",
+    text: "Projetos de P&D voltados aos desafios reais dos operadores terrestres e à modelagem geológica de reservatórios.",
   },
   {
     icon: "🌱",
     title: "Transição energética",
-    text: "Novos usos do subsolo: CCUS, hidrogênio, armazenamento de gás e CAES.",
+    text: "Novos usos do subsolo: CCUS, hidrogênio, armazenamento de gás natural e ar comprimido (CAES).",
+  },
+];
+
+const RECONCAVO_TOPICS = [
+  {
+    icon: "🏛️",
+    title: "Pioneirismo na história do petróleo",
+    text: "Berço da indústria nacional de hidrocarbonetos desde as descobertas pioneiras na década de 1940, formando a base técnica e operacional do país.",
+  },
+  {
+    icon: "🛢️",
+    title: "Campos maduros e revitalização onshore",
+    text: "Campos terrestres com expressivo volume remanescente, ampla infraestrutura instalada e protagonismo na revitalização por operadoras independentes.",
+  },
+  {
+    icon: "🗺️",
+    title: "Território, dados e modelos integrados",
+    text: "Organização sistemática de dados abertos da ANP, litologias e parâmetros de reservatório espacializados em ambiente interativo para pesquisa e formação.",
+  },
+];
+
+const TECH_CARDS = [
+  {
+    href: "/plataforma#screening",
+    icon: "🧪",
+    tag: "Decisão & Transição",
+    tagClass: "tag-emerald",
+    title: "Screening e Novos Usos",
+    summary: "Avaliação multicritério (MCDA) para novos usos sustentáveis de reservatórios.",
+    description:
+      "Avalia a aptidão de reservatórios maduros para CCUS, estocagem de gás natural, hidrogênio (H₂) e CAES. Pondera critérios geológicos, técnicos e filtros Go/No-Go em 8 reservatórios confirmados nos dados da bacia.",
+    cta: "Explorar o screening",
+  },
+  {
+    href: "/simulador",
+    icon: "🥽",
+    tag: "Ambientes Virtuais",
+    tagClass: "tag-cyan",
+    title: "Realidade Virtual (RV)",
+    summary: "Gêmeos digitais 3D interativos para formação prática e simulação operacional.",
+    description:
+      "Ambientes virtuais fidedignos dos campos terrestres de Quiambina (Bombeio Mecânico com Carta Dinamométrica ao vivo) e Fazenda Mamoeiro (Estação de Gás de alta pressão), permitindo treinar e injetar falhas sem risco físico.",
+    cta: "Abrir simuladores RV",
+  },
+  {
+    href: "/plataforma#agente-geologico",
+    icon: "🤖",
+    tag: "Inteligência Artificial",
+    tagClass: "tag-cyan",
+    title: "Agentes Inteligentes e Análise",
+    summary: "Apoio de IA na exploração técnica de dados e predição de propriedades.",
+    description:
+      "Agente Geológico com modelos de machine learning para previsão de parâmetros e identificação de análogos, além de assistente técnico interativo. Diferencia consultas introdutórias abertas de análises avançadas com dados próprios.",
+    cta: "Conhecer os agentes",
+  },
+  {
+    href: "/plataforma#regulacao",
+    icon: "⚖️",
+    tag: "Governança & Ritos ANP",
+    tagClass: "tag-amber",
+    title: "Regulação e Ritos do Setor",
+    summary: "Compreensão didática e visual de todo o ciclo regulatório de E&P no Brasil.",
+    description:
+      "Apresenta a cadeia regulatória oficial: Rodadas de Licitação e Oferta Permanente (OPC), celebração de contratos, exploração, perfuração, reabilitação de campos maduros, declaração de comercialidade e descomissionamento.",
+    cta: "Ver fluxo regulatório",
   },
 ];
 
@@ -55,37 +120,6 @@ const RESEARCH = [
   },
 ];
 
-const FEATURES = [
-  {
-    href: "/plataforma#mapa-bacia",
-    icon: "🗺️",
-    title: "Mapa da Bacia",
-    text: "Campos, dutos, falhas e áreas de proteção com dados oficiais do BI da ANP.",
-    cta: "Abrir mapa",
-  },
-  {
-    href: "/simulador",
-    icon: "🥽",
-    title: "Simuladores em RV",
-    text: "Gêmeos digitais de bombeio mecânico e estação de gás com telemetria em tempo real.",
-    cta: "Abrir simulador",
-  },
-  {
-    href: "/plataforma#modulos",
-    icon: "📘",
-    title: "Módulos de formação",
-    text: "Onze eixos temáticos, da operação de poço ao inventário de gases de efeito estufa.",
-    cta: "Ver módulos",
-  },
-  {
-    href: "/plataforma#screening",
-    icon: "🧪",
-    title: "Screening de novos usos",
-    text: "Compare CCUS, hidrogênio, gás e CAES com pesos que você mesmo define.",
-    cta: "Simular",
-  },
-];
-
 export function AboutSection() {
   return (
     <section id="sobre" className="landing-section">
@@ -94,10 +128,10 @@ export function AboutSection() {
           <span className="section-tag tag-amber">Quem somos</span>
           <h2 className="landing-title">Um campo escola sem cercas, aberto a quem quer aprender</h2>
           <p className="landing-lead">
-            O Campo Escola Digital é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne instituições de
+            O Campo Escola Digital (PCED) é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne instituições de
             ensino, centros de pesquisa e operadoras da indústria para transformar dados reais, modelos
             computacionais e experiência de campo em conhecimento acessível sobre os campos maduros terrestres
-            (onshore) da Bacia do Recôncavo, impulsionando a inovação e a formação técnica de excelência.
+            (onshore) da Bacia do Recôncavo, impulsionando a inovação, a formação técnica de excelência e a transição energética.
           </p>
           <ul className="value-list">
             {VALUES.map((value) => (
@@ -126,6 +160,90 @@ export function AboutSection() {
   );
 }
 
+export function ReconcavoSection() {
+  return (
+    <section id="reconcavo" className="landing-section landing-section-alt">
+      <div className="container about-grid">
+        <div className="about-text reveal">
+          <span className="section-tag tag-cyan">Território &amp; Bacia</span>
+          <h2 className="landing-title">Bacia do Recôncavo: tradição terrestre e novas oportunidades</h2>
+          <p className="landing-lead">
+            A Bacia do Recôncavo concentra a história pioneira e as oportunidades estratégicas da produção terrestre de óleo e gás no país.
+            O PCED conecta o legado dos campos maduros às novas tecnologias de aproveitamento do subsolo,
+            estruturando dados verificáveis de produção, geologia e infraestrutura em um ambiente público de exploração.
+          </p>
+          <ul className="value-list">
+            {RECONCAVO_TOPICS.map((topic) => (
+              <li key={topic.title}>
+                <span className="value-icon" aria-hidden="true">
+                  {topic.icon}
+                </span>
+                <div>
+                  <strong>{topic.title}</strong>
+                  <p>{topic.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="reconcavo-actions">
+            <Link href="/plataforma#mapa-bacia" className="btn btn-primary">
+              Explorar campos no Mapa da Bacia <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+        <figure className="about-media reveal">
+          <img
+            src="/assets/images/hero_reconcavo.jpg"
+            alt="Vista panorâmica da Bacia do Recôncavo destacando relevo e contexto dos campos petrolíferos terrestres"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+export function TechnologiesSection() {
+  return (
+    <section id="tecnologias" className="landing-section">
+      <span id="plataforma" className="page-top-anchor" aria-hidden="true" />
+      <div className="container">
+        <header className="landing-section-header reveal">
+          <span className="section-tag tag-amber">Frentes Tecnológicas</span>
+          <h2 className="landing-title">Tecnologias e ferramentas do PCED</h2>
+          <p className="landing-lead">
+            Recursos computacionais, simuladores e ferramentas didáticas desenvolvidos para apoiar a aprendizagem,
+            a pesquisa aplicada e a tomada de decisão no setor de óleo, gás e transição energética.
+          </p>
+        </header>
+        <div className="feature-grid">
+          {TECH_CARDS.map((card, i) => (
+            <Link key={card.href} className={`feature-card ${staggerClass(i)}`} href={card.href}>
+              <div className="feature-card-header">
+                <span className="feature-icon" aria-hidden="true">
+                  {card.icon}
+                </span>
+                <span className={`section-tag feature-card-tag ${card.tagClass}`}>
+                  {card.tag}
+                </span>
+              </div>
+              <h3>{card.title}</h3>
+              <p className="feature-card-summary">{card.summary}</p>
+              <p>{card.description}</p>
+              <span className="feature-link">
+                {card.cta} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export const PlatformFeatures = TechnologiesSection;
+
 export function ResearchSection() {
   return (
     <section id="pesquisa" className="landing-section landing-section-alt">
@@ -147,36 +265,6 @@ export function ResearchSection() {
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function PlatformFeatures() {
-  return (
-    <section id="plataforma" className="landing-section">
-      <div className="container">
-        <header className="landing-section-header reveal">
-          <span className="section-tag tag-amber">A plataforma</span>
-          <h2 className="landing-title">Tudo o que você encontra lá dentro</h2>
-          <p className="landing-lead">
-            Ferramentas públicas para estudar, simular e decidir com base em dados.
-          </p>
-        </header>
-        <div className="feature-grid">
-          {FEATURES.map((feature, i) => (
-            <Link key={feature.href} className={`feature-card ${staggerClass(i)}`} href={feature.href}>
-              <span className="feature-icon" aria-hidden="true">
-                {feature.icon}
-              </span>
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-              <span className="feature-link">
-                {feature.cta} <span aria-hidden="true">→</span>
-              </span>
-            </Link>
           ))}
         </div>
       </div>

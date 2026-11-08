@@ -1,9 +1,14 @@
 /**
  * Landing page do Campo Escola Digital ("/").
  *
- * Só compõe as seções: o conteúdo da API (equipe, publicações, parceiros, números) é buscado
- * no servidor e já chega no HTML. Se o Django estiver fora do ar, a página abre mesmo assim,
- * com um aviso e as seções de dados indisponíveis.
+ * Estruturada conforme as diretrizes do projeto:
+ * 1. Apresentação Institucional (Quem somos, Equipe, Apoiadores/Parceiros)
+ * 2. Bacia do Recôncavo (História, campos terrestres maduros e território)
+ * 3. Tecnologias e Ferramentas (Screening, RV, Agentes inteligentes, Regulação)
+ * 4. Produção acadêmica recente
+ * 5. Chamada de ação para a plataforma
+ *
+ * O conteúdo da API é buscado no servidor e já chega no HTML.
  */
 
 import Link from "next/link";
@@ -15,8 +20,8 @@ import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
 import {
   AboutSection,
   FinalCta,
-  PlatformFeatures,
-  ResearchSection,
+  ReconcavoSection,
+  TechnologiesSection,
 } from "@/components/landing/StaticSections";
 import { StatsCounter } from "@/components/landing/StatsCounter";
 import { computeStats } from "@/domain/content/stats";
@@ -27,11 +32,11 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { loadSiteContent } from "@/lib/api/server";
 
 const NAV: NavLink[] = [
-  { href: "#parceiros", label: "Parceiros" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#pesquisa", label: "Tecnologias do Subsolo" },
-  { href: "#plataforma", label: "Plataforma" },
+  { href: "#sobre", label: "Quem somos" },
   { href: "#equipe", label: "Equipe" },
+  { href: "#parceiros", label: "Apoiadores" },
+  { href: "#reconcavo", label: "Bacia do Recôncavo" },
+  { href: "#tecnologias", label: "Tecnologias" },
   { href: "#publicacoes", label: "Publicações" },
 ];
 
@@ -68,18 +73,9 @@ export default async function LandingPage() {
       <main id="conteudo">
         <HeroCarousel interval={6000} />
         <StatsCounter stats={data ? computeStats(data) : null} />
-        <section id="parceiros" className="landing-section landing-section-alt partners-section">
-          <div className="container">
-            <header className="landing-section-header reveal">
-              <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
-              <h2 className="landing-title">Parceiros que tornam isso possível</h2>
-            </header>
-          </div>
-          {data && <PartnersMarquee sponsors={data.sponsors} />}
-        </section>
+
+        {/* 1. Apresentação Institucional — Quem somos */}
         <AboutSection />
-        <ResearchSection />
-        <PlatformFeatures />
 
         <section id="equipe" className="landing-section landing-section-alt">
           <div className="container">
@@ -87,20 +83,40 @@ export default async function LandingPage() {
               <span className="section-tag tag-amber">Equipe</span>
               <h2 className="landing-title">Quem faz o Campo Escola Digital</h2>
               <p className="landing-lead">
-                Docentes, pesquisadores e bolsistas responsáveis pelas investigações e pelos ativos da rede.
+                Docentes, orientadores, pesquisadores e bolsistas responsáveis pelas investigações científicas e pelo desenvolvimento da plataforma.
               </p>
             </header>
             <TeamGrid team={data?.researchTeam ?? null} />
           </div>
         </section>
 
-        <section id="publicacoes" className="landing-section">
+        <section id="parceiros" className="landing-section partners-section">
+          <div className="container">
+            <header className="landing-section-header reveal">
+              <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
+              <h2 className="landing-title">Instituições e apoiadores</h2>
+              <p className="landing-lead">
+                Cooperação estratégica reunindo academia, centros de tecnologia aplicada, operadoras onshore e agências de fomento.
+              </p>
+            </header>
+          </div>
+          {data && <PartnersMarquee sponsors={data.sponsors} />}
+        </section>
+
+        {/* 2. Bacia do Recôncavo */}
+        <ReconcavoSection />
+
+        {/* 3. Tecnologias e ferramentas (Screening, RV, Agentes, Regulação) */}
+        <TechnologiesSection />
+
+        {/* 4. Produção acadêmica */}
+        <section id="publicacoes" className="landing-section landing-section-alt">
           <div className="container">
             <header className="landing-section-header reveal">
               <span className="section-tag tag-cyan">Produção acadêmica</span>
               <h2 className="landing-title">Publicações recentes</h2>
               <p className="landing-lead">
-                Artigos, dissertações e TCCs produzidos a partir dos campos da bacia.
+                Artigos, dissertações e TCCs produzidos a partir dos campos da Bacia do Recôncavo.
               </p>
             </header>
             <PublicationsList fields={data?.fields ?? null} />
@@ -112,6 +128,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
+        {/* 5. Chamada de ação final */}
         <FinalCta />
       </main>
 
