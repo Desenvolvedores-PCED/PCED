@@ -18,6 +18,71 @@
   gap: 10px;
 }
 
+/* Painel de Exploração (Hub da Plataforma) */
+.platform-hub {
+  margin-bottom: 40px;
+}
+
+.platform-hub-header {
+  margin-bottom: 16px;
+}
+
+.platform-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 14px;
+}
+
+.platform-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.platform-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-card-hover);
+}
+
+.platform-hub-icon {
+  font-size: 1.4rem;
+}
+
+.platform-hub-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.25;
+}
+
+.platform-hub-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.platform-hub-link {
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary-light);
+}
+
+.regulatory-timeline-cta {
+  margin-top: 24px;
+  text-align: center;
+}
+
+
 /* Mapa (SIG) */
 .filter-group-grow {
   flex: 1;

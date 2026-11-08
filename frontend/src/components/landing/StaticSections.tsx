@@ -162,7 +162,7 @@ export function AboutSection() {
 
 export function ReconcavoSection() {
   return (
-    <section id="reconcavo" className="landing-section landing-section-alt">
+    <section id="reconcavo" className="landing-section">
       <div className="container about-grid">
         <div className="about-text reveal">
           <span className="section-tag tag-cyan">Território &amp; Bacia</span>
@@ -206,7 +206,7 @@ export function ReconcavoSection() {
 
 export function TechnologiesSection() {
   return (
-    <section id="tecnologias" className="landing-section">
+    <section id="tecnologias" className="landing-section landing-section-alt">
       <span id="plataforma" className="page-top-anchor" aria-hidden="true" />
       <div className="container">
         <header className="landing-section-header reveal">

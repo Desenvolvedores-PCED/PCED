@@ -8,7 +8,7 @@
 
 import Link from "next/link";
 
-import { simulatorUrl } from "@/lib/routes";
+import { ROUTES, simulatorUrl } from "@/lib/routes";
 import type { RegulatoryMilestone, ThematicModule } from "@/types/api";
 
 import { AuthButton, RoadmapButton } from "./PlatformButtons";
@@ -194,6 +194,12 @@ export function RegulatoryTimeline({ milestones }: { milestones: RegulatoryMiles
           </div>
         ))
       )}
+
+      <div className="regulatory-timeline-cta">
+        <Link href={ROUTES.regulatory} className="btn btn-primary btn-link-plain">
+          Abrir Área Completa de Regulação de E&amp;P (8 Módulos &amp; Fluxogramas) →
+        </Link>
+      </div>
     </section>
   );
 }

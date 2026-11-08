@@ -32,9 +32,9 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { loadSiteContent } from "@/lib/api/server";
 
 const NAV: NavLink[] = [
+  { href: "#parceiros", label: "Apoiadores" },
   { href: "#sobre", label: "Quem somos" },
   { href: "#equipe", label: "Equipe" },
-  { href: "#parceiros", label: "Apoiadores" },
   { href: "#reconcavo", label: "Bacia do Recôncavo" },
   { href: "#tecnologias", label: "Tecnologias" },
   { href: "#publicacoes", label: "Publicações" },
@@ -74,6 +74,20 @@ export default async function LandingPage() {
         <HeroCarousel interval={6000} />
         <StatsCounter stats={data ? computeStats(data) : null} />
 
+        {/* Instituições e apoiadores */}
+        <section id="parceiros" className="landing-section landing-section-alt partners-section">
+          <div className="container">
+            <header className="landing-section-header reveal">
+              <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
+              <h2 className="landing-title">Instituições e apoiadores</h2>
+              <p className="landing-lead">
+                Cooperação estratégica reunindo academia, centros de tecnologia aplicada, operadoras onshore e agências de fomento.
+              </p>
+            </header>
+          </div>
+          {data && <PartnersMarquee sponsors={data.sponsors} />}
+        </section>
+
         {/* 1. Apresentação Institucional — Quem somos */}
         <AboutSection />
 
@@ -90,19 +104,6 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section id="parceiros" className="landing-section partners-section">
-          <div className="container">
-            <header className="landing-section-header reveal">
-              <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
-              <h2 className="landing-title">Instituições e apoiadores</h2>
-              <p className="landing-lead">
-                Cooperação estratégica reunindo academia, centros de tecnologia aplicada, operadoras onshore e agências de fomento.
-              </p>
-            </header>
-          </div>
-          {data && <PartnersMarquee sponsors={data.sponsors} />}
-        </section>
-
         {/* 2. Bacia do Recôncavo */}
         <ReconcavoSection />
 
@@ -110,7 +111,7 @@ export default async function LandingPage() {
         <TechnologiesSection />
 
         {/* 4. Produção acadêmica */}
-        <section id="publicacoes" className="landing-section landing-section-alt">
+        <section id="publicacoes" className="landing-section">
           <div className="container">
             <header className="landing-section-header reveal">
               <span className="section-tag tag-cyan">Produção acadêmica</span>

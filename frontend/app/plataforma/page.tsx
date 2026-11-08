@@ -40,6 +40,45 @@ const NAV: NavLink[] = [
   { href: "#agente-geologico", label: "Agente Geo" },
 ];
 
+const HUB_ITEMS = [
+  {
+    href: "#mapa-bacia",
+    icon: "🗺️",
+    title: "Mapa da Bacia",
+    desc: "Campos terrestres, fluidos, métodos de elevação e dados do BI da ANP.",
+  },
+  {
+    href: "#portais-rv",
+    icon: "🥽",
+    title: "Ambientes em RV",
+    desc: "Gêmeos digitais 3D interativos com telemetria e carta dinamométrica.",
+  },
+  {
+    href: "#modulos",
+    icon: "📘",
+    title: "Módulos Didáticos",
+    desc: "11 eixos temáticos, da operação de poço ao inventário de GEE.",
+  },
+  {
+    href: ROUTES.regulatory,
+    icon: "⚖️",
+    title: "Regulação ANP",
+    desc: "8 módulos do rito regulatório, fluxogramas, prazos e relatórios oficiais.",
+  },
+  {
+    href: "#screening",
+    icon: "🧪",
+    title: "Screening Multicritério",
+    desc: "Ponderação de novos usos do subsolo: CCUS, gás, hidrogênio e CAES.",
+  },
+  {
+    href: "#agente-geologico",
+    icon: "🤖",
+    title: "Agente Geológico",
+    desc: "Inteligência artificial para predição de propriedades e relatório técnico.",
+  },
+];
+
 function Unavailable({ id, title }: { id: string; title: string }) {
   return (
     <section id={id} className="platform-section">
@@ -93,6 +132,25 @@ export default async function PlatformPage() {
       <main id="conteudo" className="platform-main">
         <div className="container">
           <h1 className="visually-hidden">Plataforma Campo Escola Digital</h1>
+
+          <section className="platform-hub" aria-label="Painel de exploração das frentes do PCED">
+            <div className="platform-hub-header">
+              <span className="section-tag tag-cyan">Painel de Exploração Integrado</span>
+              <h2 className="section-title">Frentes Tecnológicas &amp; Ferramentas da Plataforma</h2>
+            </div>
+            <div className="platform-hub-grid">
+              {HUB_ITEMS.map((item) => (
+                <Link key={item.title} href={item.href} className="platform-hub-card">
+                  <span className="platform-hub-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <h3 className="platform-hub-title">{item.title}</h3>
+                  <p className="platform-hub-desc">{item.desc}</p>
+                  <span className="platform-hub-link">Explorar frente →</span>
+                </Link>
+              ))}
+            </div>
+          </section>
 
           {data ? (
             <MapExplorer fields={data.fields} />
