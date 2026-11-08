@@ -587,8 +587,9 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
   const selectCase = (id: string) => {
     const option = cases.byId.get(id);
     if (!option) return;
-    // A simulação com dados próprios é restrita a usuários cadastrados.
-    // O acervo público e os casos existentes continuam disponíveis sem autenticação.
+    // Barreira de interface provisória: o cadastro atual é guardado apenas na sessão do navegador.
+    // Isso não é autenticação nem protege a API; a autorização real depende da Etapa 6 no backend.
+    // O acervo público e os casos existentes continuam disponíveis sem cadastro.
     if (id === HYPOTHETICAL && !user) {
       openAuth();
       return;
