@@ -17,3 +17,7 @@ frontend/dist/
 
 # Documentos enviados pelo admin (base de conhecimento da IA)
 backend/media/
+
+# Backups locais de banco de dados (manter fora do versionamento)
+backend/*.dump
+backend/*.backup
