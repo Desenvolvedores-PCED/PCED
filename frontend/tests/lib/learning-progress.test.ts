@@ -48,5 +48,23 @@ test("descarta valores guardados inválidos", () => {
   const storage = memoryStorage();
   storage.setItem(progressKey("Ana"), JSON.stringify({ completedModules: "x", accessDays: [1] }));
 
-  expect(new LearningProgressStore(storage).get("Ana")).toEqual({ completedModules: [], accessDays: [] });
+  expect(new LearningProgressStore(storage).get("Ana")).toEqual({
+    completedModules: [],
+    accessDays: [],
+    activities: [],
+  });
+});
+
+test("registra cada atividade uma vez por dia e conta o dia como acesso", () => {
+  const store = new LearningProgressStore(memoryStorage());
+
+  store.recordActivity("Ana", "simulador-rv", "2026-11-08");
+  store.recordActivity("Ana", "simulador-rv", "2026-11-08");
+  store.recordActivity("Ana", "relatorio-agente", "2026-11-08");
+
+  expect(store.get("Ana").activities).toEqual([
+    { type: "relatorio-agente", day: "2026-11-08" },
+    { type: "simulador-rv", day: "2026-11-08" },
+  ]);
+  expect(store.get("Ana").accessDays).toEqual(["2026-11-08"]);
 });

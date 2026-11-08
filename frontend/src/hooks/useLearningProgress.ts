@@ -7,9 +7,11 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-import { type LearningProgress, learningProgressStore } from "@/services/LearningProgressStore";
-
-const EMPTY: LearningProgress = { completedModules: [], accessDays: [] };
+import {
+  EMPTY_PROGRESS as EMPTY,
+  type LearningProgress,
+  learningProgressStore,
+} from "@/services/LearningProgressStore";
 const subscribe = (onChange: () => void) => learningProgressStore().subscribe(onChange);
 
 export function useLearningProgress(userName: string | null): LearningProgress {

@@ -26,6 +26,7 @@ import {
 import { Telemetry } from "@/domain/simulator/Telemetry";
 import { DynamometerChart } from "@/simulator/DynamometerChart";
 import { UNITY_GAME_URL } from "@/lib/unity";
+import { trackActivity } from "@/services/activityTracker";
 
 interface ButtonGroupProps<T extends string> {
   items: readonly { id: T; label: string; icon?: string }[];
@@ -66,6 +67,11 @@ export function DigitalTwinSimulator({ initialAsset }: { initialAsset: AssetId }
   const [spm, setSpm] = useState<number>(SPM_RANGE.initial);
   const [strokeLength, setStrokeLength] = useState<number>(STROKE_RANGE.initial);
   const [scenario, setScenario] = useState<Scenario>("normal");
+
+  // Abrir o simulador conta como atividade prática da Área do aluno (só com cadastro)
+  useEffect(() => {
+    trackActivity("simulador-rv");
+  }, []);
 
   const telemetry = useMemo(
     () => Telemetry.for({ asset, spm, strokeLength, scenario }),

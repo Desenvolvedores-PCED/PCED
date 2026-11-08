@@ -22,6 +22,7 @@ import {
 } from "@/domain/screening/ScreeningModel";
 import { useCssVars } from "@/hooks/useCssVars";
 import { safeCssColor } from "@/lib/security/html";
+import { trackActivity } from "@/services/activityTracker";
 import type {
   CriterionKey,
   Field,
@@ -233,7 +234,10 @@ export function ScreeningSimulator({
   const field = model.field(fieldId);
   const dataSource = field?.reservatorio?.fonte;
 
-  const openReport = () => new ReportGenerator().open({ field, results, references: model.references });
+  const openReport = () => {
+    new ReportGenerator().open({ field, results, references: model.references });
+    trackActivity("relatorio-screening");
+  };
 
   return (
     <div className="screening-grid">

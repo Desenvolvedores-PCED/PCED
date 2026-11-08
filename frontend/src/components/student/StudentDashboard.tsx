@@ -1,30 +1,40 @@
 "use client";
 
 /**
- * Painel pessoal da Área do aluno (Etapa 7 do documento orientador).
+ * Painel pessoal da Área do aluno (Etapas 7 e 8 do documento orientador).
  *
- * Modular, em abas, para não concentrar tudo numa tela: visão geral, módulos, ferramentas e
- * histórico. Só mostra o que existe de fato: o perfil da sessão, os módulos temáticos vindos
- * da API e o progresso que a própria pessoa marcou neste navegador. Atividades, fóruns e
- * conquistas aparecem como próximas etapas, sem dados simulados.
+ * Modular, em abas, para não concentrar tudo numa tela: visão geral, módulos, conquistas,
+ * ferramentas e histórico. Só mostra o que existe de fato: o perfil da sessão, os módulos
+ * temáticos vindos da API e o progresso registrado neste navegador (módulos marcados, dias de
+ * acesso e atividades práticas feitas nas ferramentas). Desafios e fóruns aparecem como
+ * próximas etapas, sem dados simulados.
  */
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { usePlatform } from "@/components/platform/PlatformContext";
+import {
+  ACTIVITY_LABELS,
+  POINTS,
+  achievements,
+  bestStreak,
+  currentStreak,
+  score,
+} from "@/domain/learning/gamification";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
 import { useSessionUser } from "@/hooks/useSessionUser";
 import { ROUTES } from "@/lib/routes";
 import { initials } from "@/lib/text";
-import { learningProgressStore } from "@/services/LearningProgressStore";
+import { learningProgressStore, localDay } from "@/services/LearningProgressStore";
 import type { ThematicModule } from "@/types/api";
 
-type Tab = "geral" | "modulos" | "ferramentas" | "historico";
+type Tab = "geral" | "modulos" | "conquistas" | "ferramentas" | "historico";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "geral", label: "Visão geral" },
   { id: "modulos", label: "Módulos" },
+  { id: "conquistas", label: "Conquistas" },
   { id: "ferramentas", label: "Ferramentas" },
   { id: "historico", label: "Histórico" },
 ];
@@ -62,7 +72,7 @@ const TOOLS = [
   },
 ];
 
-const UPCOMING = ["Atividades e exercícios", "Fóruns e participação", "Conquistas e desafios"];
+const UPCOMING = ["Exercícios e questões", "Desafios propostos", "Fóruns e colaboração"];
 
 const DAY_FORMAT = new Intl.DateTimeFormat("pt-BR", {
   weekday: "long",
@@ -119,6 +129,12 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
   const completed = progress.completedModules.filter((id) => known.has(id)).length;
   const total = modules?.length ?? 0;
   const percent = total ? Math.round((completed / total) * 100) : 0;
+  const today = localDay();
+  const streak = currentStreak(progress.accessDays, today);
+  const best = bestStreak(progress.accessDays);
+  const points = score(progress, known);
+  const badges = achievements(progress, known, today);
+  const unlocked = badges.filter((badge) => badge.unlocked).length;
 
   return (
     <>
@@ -171,10 +187,26 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
               )}
             </div>
             <div className="card-glass student-card">
-              <h3 className="student-card-title">Acessos recentes</h3>
+              <h3 className="student-card-title">Pontuação</h3>
               <p className="student-metric">
-                <strong>{progress.accessDays.length}</strong>{" "}
+                <strong>{points.total}</strong> pontos
+              </p>
+              <p className="student-card-detail">
+                {unlocked} de {badges.length} conquistas
+              </p>
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => setTab("conquistas")}>
+                Ver conquistas
+              </button>
+            </div>
+            <div className="card-glass student-card">
+              <h3 className="student-card-title">Continuidade</h3>
+              <p className="student-metric">
+                <strong>{streak}</strong> {streak === 1 ? "dia seguido" : "dias seguidos"}
+              </p>
+              <p className="student-card-detail">
+                {progress.accessDays.length}{" "}
                 {progress.accessDays.length === 1 ? "dia de acesso registrado" : "dias de acesso registrados"}
+                {best > 1 && ` · recorde de ${best} dias`}
               </p>
               <button type="button" className="btn btn-outline btn-sm" onClick={() => setTab("historico")}>
                 Ver histórico
@@ -219,6 +251,42 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
             <p className="empty-state">Módulos indisponíveis no momento.</p>
           ))}
 
+        {tab === "conquistas" && (
+          <>
+            <div className="card-glass student-score">
+              <h3 className="student-card-title">Como a pontuação é calculada</h3>
+              <ul className="student-score-rules">
+                <li>
+                  Módulo estudado: <strong>{POINTS.module} pontos</strong> ({points.modules})
+                </li>
+                <li>
+                  Atividade prática nas ferramentas (uma por tipo e por dia):{" "}
+                  <strong>{POINTS.activity} pontos</strong> ({points.activities})
+                </li>
+                <li>
+                  Dia de acesso: <strong>{POINTS.accessDay} ponto</strong> ({points.access})
+                </li>
+              </ul>
+            </div>
+            <ul className="student-badges">
+              {badges.map((badge) => (
+                <li key={badge.id} className={`card-glass student-badge${badge.unlocked ? " unlocked" : ""}`}>
+                  <span className="student-badge-icon" aria-hidden="true">
+                    {badge.icon}
+                  </span>
+                  <div>
+                    <h4 className="student-badge-title">{badge.title}</h4>
+                    <p className="student-badge-desc">{badge.description}</p>
+                    <span className="student-badge-status">
+                      {badge.unlocked ? "Conquistada" : "Bloqueada"}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
         {tab === "ferramentas" && (
           <div className="platform-hub-grid">
             {TOOLS.map((tool) => (
@@ -237,9 +305,21 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
         {tab === "historico" &&
           (progress.accessDays.length ? (
             <ol className="card-glass student-history">
-              {progress.accessDays.map((day) => (
-                <li key={day}>{formatDay(day)}</li>
-              ))}
+              {progress.accessDays.map((day) => {
+                const done = progress.activities.filter((activity) => activity.day === day);
+                return (
+                  <li key={day}>
+                    {formatDay(day)}
+                    {done.length > 0 && (
+                      <ul className="student-history-activities">
+                        {done.map((activity) => (
+                          <li key={activity.type}>{ACTIVITY_LABELS[activity.type]}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           ) : (
             <p className="empty-state">Nenhum acesso registrado ainda.</p>

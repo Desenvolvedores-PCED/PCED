@@ -1,24 +1,43 @@
 /**
- * Progresso de aprendizagem da Área do aluno (Etapa 7).
+ * Progresso de aprendizagem da Área do aluno (Etapas 7 e 8).
  *
  * Enquanto a plataforma não tem login com senha, o progresso fica no localStorage deste
  * navegador, separado por pessoa cadastrada (chave derivada do nome da sessão). Guarda só o
- * que a própria pessoa marcou: módulos estudados e os dias em que abriu a área. Nada é
- * inventado nem enviado ao servidor.
+ * que aconteceu de fato: módulos marcados como estudados, dias de acesso e atividades
+ * práticas concluídas nas ferramentas. Nada é inventado nem enviado ao servidor.
  */
+
+/** Atividades práticas registradas automaticamente pelas ferramentas da plataforma. */
+export type ActivityType = "simulador-rv" | "relatorio-screening" | "relatorio-agente";
+
+export interface ActivityRecord {
+  type: ActivityType;
+  /** Dia em que aconteceu (AAAA-MM-DD). */
+  day: string;
+}
 
 export interface LearningProgress {
   /** ids dos módulos temáticos marcados como estudados. */
   completedModules: string[];
-  /** Dias de acesso à área (AAAA-MM-DD), do mais recente ao mais antigo. */
+  /** Dias de acesso à plataforma (AAAA-MM-DD), do mais recente ao mais antigo. */
   accessDays: string[];
+  /** Atividades práticas, uma por tipo e por dia, da mais recente à mais antiga. */
+  activities: ActivityRecord[];
 }
 
 const PREFIX = "pced_progress:";
 /** Quantos dias de acesso guardar no histórico. */
-const MAX_DAYS = 30;
+const MAX_DAYS = 60;
+/** Quantas atividades guardar. */
+const MAX_ACTIVITIES = 200;
 
-const EMPTY: LearningProgress = { completedModules: [], accessDays: [] };
+const ACTIVITY_TYPES: ReadonlySet<string> = new Set<ActivityType>([
+  "simulador-rv",
+  "relatorio-screening",
+  "relatorio-agente",
+]);
+
+export const EMPTY_PROGRESS: LearningProgress = { completedModules: [], accessDays: [], activities: [] };
 
 function safeLocalStorage(): Storage | null {
   try {
@@ -42,6 +61,12 @@ export function localDay(date: Date = new Date()): string {
 
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
+
+function isActivity(value: unknown): value is ActivityRecord {
+  if (!value || typeof value !== "object") return false;
+  const { type, day } = value as Record<string, unknown>;
+  return typeof type === "string" && ACTIVITY_TYPES.has(type) && typeof day === "string";
+}
 
 export class LearningProgressStore {
   private readonly listeners = new Set<() => void>();
@@ -80,6 +105,15 @@ export class LearningProgressStore {
     this.write(userName, { ...current, accessDays: days });
   }
 
+  /** Registra uma atividade prática (uma vez por tipo e por dia); também conta como acesso. */
+  recordActivity(userName: string, type: ActivityType, day: string = localDay()): void {
+    this.recordAccess(userName, day);
+    const current = this.get(userName);
+    if (current.activities.some((a) => a.type === type && a.day === day)) return;
+    const activities = [{ type, day }, ...current.activities].slice(0, MAX_ACTIVITIES);
+    this.write(userName, { ...current, activities });
+  }
+
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
     return () => {
@@ -102,14 +136,15 @@ export class LearningProgressStore {
   private read(key: string): LearningProgress {
     try {
       const parsed: unknown = JSON.parse(this.storage?.getItem(key) ?? "null");
-      if (!parsed || typeof parsed !== "object") return EMPTY;
-      const { completedModules, accessDays } = parsed as Record<string, unknown>;
+      if (!parsed || typeof parsed !== "object") return EMPTY_PROGRESS;
+      const { completedModules, accessDays, activities } = parsed as Record<string, unknown>;
       return {
         completedModules: isStringArray(completedModules) ? completedModules : [],
         accessDays: isStringArray(accessDays) ? accessDays.slice(0, MAX_DAYS) : [],
+        activities: Array.isArray(activities) ? activities.filter(isActivity).slice(0, MAX_ACTIVITIES) : [],
       };
     } catch {
-      return EMPTY;
+      return EMPTY_PROGRESS;
     }
   }
 }

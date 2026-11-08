@@ -213,3 +213,85 @@
     flex-wrap: wrap;
   }
 }
+
+/* Gamificação (Etapa 8) */
+.student-card-detail {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.student-score {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.student-score-rules {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.8;
+}
+
+.student-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.student-badge {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  opacity: 0.55;
+}
+
+.student-badge.unlocked {
+  opacity: 1;
+  border-color: var(--color-primary);
+}
+
+.student-badge-icon {
+  font-size: 1.6rem;
+  filter: grayscale(1);
+}
+
+.student-badge.unlocked .student-badge-icon {
+  filter: none;
+}
+
+.student-badge-title {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-strong);
+}
+
+.student-badge-desc {
+  margin: 2px 0 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.student-badge-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.student-badge.unlocked .student-badge-status {
+  color: var(--color-primary);
+}
+
+.student-history-activities {
+  margin: 2px 0 6px;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}

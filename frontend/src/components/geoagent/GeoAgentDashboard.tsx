@@ -45,6 +45,7 @@ import type { Field } from "@/types/api";
 import { useSessionUser } from "@/hooks/useSessionUser";
 import { usePlatform } from "@/components/platform/PlatformContext";
 import { CloseButton, Modal } from "@/components/modals/Modal";
+import { trackActivity } from "@/services/activityTracker";
 
 import {
   ParameterHeatmap,
@@ -534,6 +535,7 @@ function ReportButton({ meta, analysis, option, edited }: ReportButtonProps) {
           edited,
         });
         downloadFile(bytes, reportFileName(title), "application/pdf");
+        trackActivity("relatorio-agente");
         setStatus("done");
       } catch {
         setStatus("error");
@@ -862,14 +864,16 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
           </div>
           <div className="modal-body">
             <p className="auth-intro">
-              O Agente Geológico permite testar um reservatório hipotético, informar propriedades próprias
-              e gerar uma análise individual. Para liberar essa etapa, precisamos identificar seu perfil
+              O Agente Geológico permite testar um reservatório hipotético, informar propriedades próprias e
+              gerar uma análise individual. Para liberar essa etapa, precisamos identificar seu perfil
               acadêmico ou profissional.
             </p>
             <ul className="geo-reading">
               <li>Os casos e resultados públicos continuam disponíveis sem cadastro.</li>
               <li>O cadastro identifica sua vinculação institucional e o contexto de uso da ferramenta.</li>
-              <li>Após preencher seus dados, você poderá voltar à análise e experimentar valores próprios.</li>
+              <li>
+                Após preencher seus dados, você poderá voltar à análise e experimentar valores próprios.
+              </li>
             </ul>
             <div className="geo-report-actions">
               <button
