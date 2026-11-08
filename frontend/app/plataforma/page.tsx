@@ -15,7 +15,7 @@ import { ApiErrorNotice } from "@/components/layout/ApiErrorNotice";
 import { BrandName, LogoMark } from "@/components/layout/BrandLogo";
 import { type NavLink, SiteHeader } from "@/components/layout/SiteHeader";
 import { MapExplorer } from "@/components/map/MapExplorer";
-import { AuthButton, HeaderAuthButton, LegalButton } from "@/components/platform/PlatformButtons";
+import { HeaderAuthButton } from "@/components/platform/PlatformButtons";
 import { PlatformProvider } from "@/components/platform/PlatformContext";
 import { PlatformFooter } from "@/components/platform/PlatformFooter";
 import { RegulatoryTimeline, RvPortals, ThematicModules } from "@/components/platform/PlatformSections";
@@ -117,15 +117,7 @@ export default async function PlatformPage() {
           </Link>
         }
         actions={
-          <>
-            <LegalButton
-              className="btn-legal-pill btn-open-legal header-legal"
-              title="Termo de Autorização e Isenção de Responsabilidade Técnica"
-            >
-              Termo
-            </LegalButton>
-            <HeaderAuthButton />
-          </>
+          <HeaderAuthButton />
         }
       />
 
@@ -231,48 +223,6 @@ export default async function PlatformPage() {
                 Apoio inteligente para exploração e análise de dados geológicos, predição de propriedades
                 em reservatórios com dados incompletos e identificação de análogos na Bacia do Recôncavo.
               </p>
-            </div>
-
-            {/* Diferenciação entre Demonstração Aberta e Ferramentas Avançadas */}
-            <div className="agent-levels-panel">
-              <div className="agent-level-card">
-                <div className="agent-level-head">
-                  <h3 className="agent-level-title">Consulta Introdutória &amp; Demonstração</h3>
-                  <span className="badge badge-opc">Acesso Aberto</span>
-                </div>
-                <p className="agent-level-desc">
-                  Ambiente público de exploração baseado no acervo confirmado da Bacia do Recôncavo.
-                </p>
-                <ul className="agent-level-features">
-                  <li>Seleção entre 120 intervalos reais da planilha com dados oficiais da ANP</li>
-                  <li>Predição de porosidade, permeabilidade e espessura com modelos ML (scikit-learn)</li>
-                  <li>Gráficos de dispersão, sensibilidade e histogramas de probabilidade</li>
-                  <li>Emissão e download de Relatório Técnico Preliminar em PDF</li>
-                </ul>
-                <div className="agent-level-footer">
-                  <span className="sim-access-tag sim-access-open">Disponível abaixo</span>
-                </div>
-              </div>
-
-              <div className="agent-level-card is-pro">
-                <div className="agent-level-head">
-                  <h3 className="agent-level-title">Ferramentas Avançadas de Análise</h3>
-                  <span className="badge badge-transition">Perfil Técnico</span>
-                </div>
-                <p className="agent-level-desc">
-                  Funcionalidades avançadas para pesquisadores, docentes e operadoras da indústria.
-                </p>
-                <ul className="agent-level-features">
-                  <li>Inserção e simulação de dados confidenciais de poços próprios</li>
-                  <li>Armazenamento de histórico individual e pareceres de reservatório na nuvem</li>
-                  <li>Calibração fina com novos análogos geológicos e exportação estruturada</li>
-                  <li>Interação com Assistente RAG de inteligência artificial com teto dedicado</li>
-                </ul>
-                <div className="agent-level-footer">
-                  <span className="sim-access-tag sim-access-auth">Exige Autenticação</span>
-                  <AuthButton className="btn btn-outline btn-sm">Cadastrar Perfil</AuthButton>
-                </div>
-              </div>
             </div>
 
             {/* O agente mantém o fluxo de seleção, edição de parâmetros e geração do relatório. */}
