@@ -25,6 +25,7 @@ import "../styles/utilities.css";
 import "../styles/platform.css";
 import "../styles/geoagent.css";
 import "../styles/regulatory.css";
+import "../styles/student.css";
 
 export const metadata: Metadata = {
   title: {

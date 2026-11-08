@@ -77,6 +77,12 @@ const HUB_ITEMS = [
     title: "Agente Geológico",
     desc: "Inteligência artificial para predição de propriedades e relatório técnico.",
   },
+  {
+    href: ROUTES.studentArea,
+    icon: "🎓",
+    title: "Minha Área",
+    desc: "Seu perfil, progresso nos módulos e histórico de acessos.",
+  },
 ];
 
 function Unavailable({ id, title }: { id: string; title: string }) {
@@ -116,9 +122,7 @@ export default async function PlatformPage() {
             <span className="brand-context">Plataforma</span>
           </Link>
         }
-        actions={
-          <HeaderAuthButton />
-        }
+        actions={<HeaderAuthButton />}
       />
 
       <main id="conteudo" className="platform-main">
@@ -159,39 +163,56 @@ export default async function PlatformPage() {
               <span className="section-tag tag-emerald">Transição Energética &amp; Uso do Subsolo</span>
               <h2 className="section-title">Simulador de Screening Multicritério</h2>
               <p className="section-subtitle">
-                Metodologia multicritério de apoio à decisão (MCDA) para ranquear o melhor destino
-                dos reservatórios da Bacia do Recôncavo (CCS, EOR-CO2, Hidrogênio, Power-to-Gas, Gás Natural, CAES ou EOR).
-                Tecnologias que não atendem aos critérios eliminatórios (Go/No-Go) da literatura são descartadas,
-                conforme metodologia de Câmara &amp; Gálvez-Martos (2022).
+                Metodologia multicritério de apoio à decisão (MCDA) para ranquear o melhor destino dos
+                reservatórios da Bacia do Recôncavo (CCS, EOR-CO2, Hidrogênio, Power-to-Gas, Gás Natural, CAES
+                ou EOR). Tecnologias que não atendem aos critérios eliminatórios (Go/No-Go) da literatura são
+                descartadas, conforme metodologia de Câmara &amp; Gálvez-Martos (2022).
               </p>
             </div>
 
             <div className="screening-methodology-note">
-              <span className="screening-methodology-icon" aria-hidden="true">💡</span>
+              <span className="screening-methodology-icon" aria-hidden="true">
+                💡
+              </span>
               <div className="screening-methodology-copy">
                 <strong>Estrutura didática da análise de screening:</strong>
                 <ol className="screening-steps-list">
-                  <li><strong>Etapa 1 — Visão geral dos campos analisados:</strong> consulte as pontuações consolidadas para os 8 reservatórios confirmados da bacia antes de alterar parâmetros.</li>
-                  <li><strong>Etapa 2 — Personalização de pesos e análise individual:</strong> selecione um campo, configure os pesos dos 8 critérios e visualize o ranking com filtros Go/No-Go e radar.</li>
-                  <li><strong>Etapa 3 — Relatório preliminar:</strong> emita o documento técnico com as justificativas e referências bibliográficas do método.</li>
+                  <li>
+                    <strong>Etapa 1 — Visão geral dos campos analisados:</strong> consulte as pontuações
+                    consolidadas para os 8 reservatórios confirmados da bacia antes de alterar parâmetros.
+                  </li>
+                  <li>
+                    <strong>Etapa 2 — Personalização de pesos e análise individual:</strong> selecione um
+                    campo, configure os pesos dos 8 critérios e visualize o ranking com filtros Go/No-Go e
+                    radar.
+                  </li>
+                  <li>
+                    <strong>Etapa 3 — Relatório preliminar:</strong> emita o documento técnico com as
+                    justificativas e referências bibliográficas do método.
+                  </li>
                 </ol>
               </div>
             </div>
 
             <div className="screening-overview-intro">
-              <h3 id="screening-overview-heading" className="screening-overview-heading">1. Visão geral dos campos analisados (8 reservatórios da bacia)</h3>
+              <h3 id="screening-overview-heading" className="screening-overview-heading">
+                1. Visão geral dos campos analisados (8 reservatórios da bacia)
+              </h3>
               <p className="screening-overview-copy">
-                Consulte as pontuações consolidadas para cada reservatório e compare as alternativas de uso do subsolo.
-                Selecione um campo para atualizar o painel comparativo.
+                Consulte as pontuações consolidadas para cada reservatório e compare as alternativas de uso do
+                subsolo. Selecione um campo para atualizar o painel comparativo.
               </p>
             </div>
             <ScreeningOverviewDashboard />
 
             <div className="screening-config-intro">
-              <h3 className="screening-overview-heading">2. Personalização da análise multicritério (Pesos &amp; Go/No-Go)</h3>
+              <h3 className="screening-overview-heading">
+                2. Personalização da análise multicritério (Pesos &amp; Go/No-Go)
+              </h3>
               <p className="screening-overview-copy">
-                Ajuste os pesos dos critérios geológicos, técnicos e de superfície, selecione um campo cadastrado na plataforma e observe
-                como o ranking e o radar comparativo respondem às mudanças em tempo real.
+                Ajuste os pesos dos critérios geológicos, técnicos e de superfície, selecione um campo
+                cadastrado na plataforma e observe como o ranking e o radar comparativo respondem às mudanças
+                em tempo real.
               </p>
             </div>
             {data ? (
@@ -209,9 +230,14 @@ export default async function PlatformPage() {
               <div>
                 <span className="section-tag tag-cyan">Análise individual</span>
                 <h3>Quer analisar propriedades ou estimar dados faltantes?</h3>
-                <p>Avance para o Agente Geológico, ajuste as propriedades petrofísicas e gere relatórios técnicos com apoio de inteligência artificial.</p>
+                <p>
+                  Avance para o Agente Geológico, ajuste as propriedades petrofísicas e gere relatórios
+                  técnicos com apoio de inteligência artificial.
+                </p>
               </div>
-              <a className="btn btn-primary" href="#agente-geologico">Analisar com Agente Geológico <span aria-hidden="true">→</span></a>
+              <a className="btn btn-primary" href="#agente-geologico">
+                Analisar com Agente Geológico <span aria-hidden="true">→</span>
+              </a>
             </div>
           </section>
 
@@ -220,8 +246,8 @@ export default async function PlatformPage() {
               <span className="section-tag tag-cyan">Machine learning · Tema Geologia</span>
               <h2 className="section-title">Agente Geológico</h2>
               <p className="section-subtitle">
-                Apoio inteligente para exploração e análise de dados geológicos, predição de propriedades
-                em reservatórios com dados incompletos e identificação de análogos na Bacia do Recôncavo.
+                Apoio inteligente para exploração e análise de dados geológicos, predição de propriedades em
+                reservatórios com dados incompletos e identificação de análogos na Bacia do Recôncavo.
               </p>
             </div>
 

@@ -268,7 +268,7 @@ export function AuthModal({ open, onClose, origin, onReadTerms }: AuthModalProps
                 type="text"
                 name="instituicao"
                 className="form-control"
-                placeholder="UFBA, SENAI CIMATEC, Operadora..."
+                placeholder="SENAI CIMATEC, universidade, operadora..."
                 autoComplete="organization"
                 maxLength={200}
                 required

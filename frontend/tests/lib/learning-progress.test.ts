@@ -1,0 +1,52 @@
+/**
+ * Progresso da Área do aluno: separado por pessoa, um acesso por dia e valores validados.
+ */
+
+import { LearningProgressStore, progressKey } from "@/services/LearningProgressStore";
+
+function memoryStorage(): Storage {
+  const data = new Map<string, string>();
+  return {
+    get length() {
+      return data.size;
+    },
+    clear: () => data.clear(),
+    getItem: (key) => data.get(key) ?? null,
+    key: (index) => [...data.keys()][index] ?? null,
+    removeItem: (key) => void data.delete(key),
+    setItem: (key, value) => void data.set(key, value),
+  };
+}
+
+test("a chave ignora acentos, maiúsculas e espaços extras", () => {
+  expect(progressKey("  Anna Lýdia ")).toBe(progressKey("anna lydia"));
+});
+
+test("marca e desmarca módulos por pessoa", () => {
+  const store = new LearningProgressStore(memoryStorage());
+
+  store.toggleModule("Ana", "m1");
+  expect(store.get("Ana").completedModules).toEqual(["m1"]);
+  expect(store.get("Bruno").completedModules).toEqual([]);
+
+  store.toggleModule("Ana", "m1");
+  expect(store.get("Ana").completedModules).toEqual([]);
+});
+
+test("registra um acesso por dia, do mais recente ao mais antigo", () => {
+  const storage = memoryStorage();
+  const store = new LearningProgressStore(storage);
+
+  store.recordAccess("Ana", "2026-11-07");
+  store.recordAccess("Ana", "2026-11-08");
+  store.recordAccess("Ana", "2026-11-08");
+
+  expect(new LearningProgressStore(storage).get("Ana").accessDays).toEqual(["2026-11-08", "2026-11-07"]);
+});
+
+test("descarta valores guardados inválidos", () => {
+  const storage = memoryStorage();
+  storage.setItem(progressKey("Ana"), JSON.stringify({ completedModules: "x", accessDays: [1] }));
+
+  expect(new LearningProgressStore(storage).get("Ana")).toEqual({ completedModules: [], accessDays: [] });
+});

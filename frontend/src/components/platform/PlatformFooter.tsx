@@ -52,19 +52,22 @@ export function PlatformFooter() {
             <h4>Plataforma PCED</h4>
             <ul>
               <li>
-                <a href="#mapa-bacia">Mapa da Bacia (SIG)</a>
+                <a href={`${ROUTES.platform}#mapa-bacia`}>Mapa da Bacia (SIG)</a>
               </li>
               <li>
-                <a href="#portais-rv">Portais para Campos em RV</a>
+                <a href={`${ROUTES.platform}#portais-rv`}>Portais para Campos em RV</a>
               </li>
               <li>
-                <a href="#modulos">11 Módulos Temáticos</a>
+                <a href={`${ROUTES.platform}#modulos`}>11 Módulos Temáticos</a>
               </li>
               <li>
-                <a href="#regulacao">Regulação ANP &amp; PD</a>
+                <a href={`${ROUTES.platform}#regulacao`}>Regulação ANP &amp; PD</a>
               </li>
               <li>
-                <a href="#screening">Screening de Novos Usos</a>
+                <a href={`${ROUTES.platform}#screening`}>Screening de Novos Usos</a>
+              </li>
+              <li>
+                <Link href={ROUTES.studentArea}>Minha Área</Link>
               </li>
             </ul>
           </div>

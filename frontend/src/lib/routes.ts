@@ -7,6 +7,7 @@ export const ROUTES = {
   platform: "/plataforma",
   simulator: "/simulador",
   regulatory: "/regulacao",
+  studentArea: "/minha-area",
 } as const;
 
 /** Simulador RV já aberto num campo (ex.: /simulador?campo=quiambina). */

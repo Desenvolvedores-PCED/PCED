@@ -1,0 +1,215 @@
+/* ==========================================================================
+   ÁREA DO ALUNO (/minha-area) — Etapa 7
+   ========================================================================== */
+.student-area {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.student-gate {
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.student-gate-icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.student-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.student-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.student-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0a0e17;
+  background: linear-gradient(135deg, var(--color-primary), #d97706);
+}
+
+.student-name {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--text-strong);
+}
+
+.student-role {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.student-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
+}
+
+.student-tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.student-tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.student-tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+
+.student-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.student-card-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-strong);
+}
+
+.student-metric {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.student-metric strong {
+  font-size: 1.4rem;
+  color: var(--text-strong);
+}
+
+.student-progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--surface-overlay);
+}
+
+.student-progress::-webkit-progress-bar {
+  background: var(--surface-overlay);
+}
+
+.student-progress::-webkit-progress-value {
+  background: var(--color-primary);
+}
+
+.student-progress::-moz-progress-bar {
+  background: var(--color-primary);
+}
+
+.student-upcoming {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.student-modules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.student-module {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.student-module.done {
+  border-color: var(--color-primary);
+}
+
+.student-module-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-module-copy .module-summary-text {
+  margin: 4px 0 0;
+}
+
+.student-module-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.student-module-check input {
+  accent-color: var(--color-primary);
+}
+
+.student-history {
+  margin: 0;
+  padding: 18px 18px 18px 40px;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  line-height: 1.9;
+}
+
+.student-note {
+  margin-top: 24px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .student-module {
+    flex-wrap: wrap;
+  }
+}

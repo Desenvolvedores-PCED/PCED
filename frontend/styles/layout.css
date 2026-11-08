@@ -470,6 +470,7 @@ img.logo-on-light {
   padding: 8px 18px;
   border-radius: var(--radius-full);
   border: none;
+  text-decoration: none;
   cursor: pointer;
   display: flex;
   align-items: center;
