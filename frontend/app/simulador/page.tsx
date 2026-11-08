@@ -15,6 +15,7 @@ import { HeaderAuthButton } from "@/components/platform/PlatformButtons";
 import { PlatformProvider } from "@/components/platform/PlatformContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { DigitalTwinSimulator } from "@/components/simulator/DigitalTwinSimulator";
+import { SimulationCatalog } from "@/components/simulator/SimulationCatalog";
 import { toAssetId } from "@/domain/simulator/assets";
 import { ROUTES } from "@/lib/routes";
 
@@ -100,6 +101,9 @@ export default async function SimulatorPage({ searchParams }: PageProps<"/simula
 
           {/* key: ao navegar para outro ?campo=, o simulador recomeça no ativo pedido */}
           <DigitalTwinSimulator key={initialAsset} initialAsset={initialAsset} />
+
+          {/* Catálogo de simulações e ficha técnica do ativo (ETAPA 4) */}
+          <SimulationCatalog currentAsset={initialAsset} />
         </div>
       </main>
     </PlatformProvider>
