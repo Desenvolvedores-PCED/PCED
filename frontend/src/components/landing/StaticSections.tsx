@@ -80,7 +80,7 @@ const TECH_CARDS = [
     cta: "Conhecer os agentes",
   },
   {
-    href: "/plataforma#regulacao",
+    href: "/regulacao",
     icon: "⚖️",
     tag: "Governança & Ritos ANP",
     tagClass: "tag-amber",
