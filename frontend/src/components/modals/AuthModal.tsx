@@ -103,7 +103,11 @@ interface AuthModalProps {
 
 /** Mensagem legível de um erro do cadastro. */
 function errorMessage(err: unknown): string {
-  if (err instanceof ApiError) return firstErrorMessage(err.body) ?? err.message;
+  if (err instanceof ApiError) {
+    if (err.status >= 500)
+      return "O servidor não conseguiu concluir o cadastro agora. Tente novamente em instantes.";
+    return firstErrorMessage(err.body) ?? err.message;
+  }
   return "Não foi possível concluir o cadastro. Tente novamente.";
 }
 

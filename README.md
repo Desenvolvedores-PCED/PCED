@@ -393,6 +393,7 @@ python manage.py index_knowledge
 | Login do admin responde "Account locked" / erro 429 | Bloqueio após 5 senhas erradas | Espere 1 hora ou rode `python manage.py axes_reset` |
 | Site mostra "Você atingiu o limite…" | Limites de uso das rotas públicas (proteção contra spam) | Espere o período indicado; os valores ficam no `.env` |
 | `relation "portal_field" does not exist` | Tabelas não criadas | `python manage.py migrate` e depois `python manage.py seed_pced` |
+| Cadastro da plataforma responde "Erro 500" e o Django mostra `column "tipo_conta" … does not exist` (ou outra coluna que não existe) | Migração nova ainda não aplicada no seu banco depois de um `git pull` | Em `backend`, com o ambiente ativado: `python manage.py migrate` e reinicie o Django |
 | Site abre, mas sem membros, campos ou módulos | Banco vazio | `python manage.py seed_pced` |
 | Mudança feita no admin não aparece no site | Cache de conteúdo do Next (60 s) | Espere 1 minuto e recarregue a página |
 | `No module named 'django'` | Ambiente virtual não ativado | `.venv\Scripts\Activate.ps1` dentro de `backend` |
