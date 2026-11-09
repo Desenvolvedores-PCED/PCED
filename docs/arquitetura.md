@@ -6,7 +6,7 @@
  Navegador
     │  páginas, /api/... (mesma origem)
     ▼
- Next.js (servidor Node: SSR + CSP com nonce)   Firebase App Hosting / next dev
+ Next.js (servidor Node: SSR + CSP com nonce)   atrás do Caddy (AWS Lightsail) / next dev
     │  conteúdo no servidor (fetch com cache de 60 s) e repasse de /api (rewrites)
     ▼
  Django (monólito modular) ──────────────► API da Anthropic (Claude)

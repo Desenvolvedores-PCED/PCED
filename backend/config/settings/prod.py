@@ -29,7 +29,7 @@ ADMIN_REQUIRE_2FA = True
 
 # HTTPS em tudo -----------------------------------------------------------------
 SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
-# Atrás de um proxy que termina o HTTPS (nginx, Cloud Run, Render), ele informa o protocolo
+# Atrás de um proxy que termina o HTTPS (nginx, Caddy, balanceador), ele informa o protocolo
 # original neste cabeçalho. Só ligue se o proxy SEMPRE sobrescrever o cabeçalho.
 if env_bool("SECURE_BEHIND_PROXY", False):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

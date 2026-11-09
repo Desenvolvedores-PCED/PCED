@@ -1,9 +1,0 @@
-{
-  "apphosting": [
-    {
-      "backendId": "campo-escola-digital",
-      "rootDir": "frontend",
-      "ignore": ["node_modules", ".next", ".git", "test-results", "playwright-report"]
-    }
-  ]
-}

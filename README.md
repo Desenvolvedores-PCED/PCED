@@ -453,41 +453,27 @@ npm run build
 npm start          # confere o build localmente em http://localhost:3000 (Django no ar)
 ```
 
-**Caminho recomendado: um servidor com Docker Compose** (ex.: AWS Lightsail). O
-`docker-compose.prod.yml` sobe Caddy (HTTPS automático), Next.js, Django e PostgreSQL, e já
-aplica as migrações. Passo a passo em [docs/deploy-aws-lightsail.md](docs/deploy-aws-lightsail.md).
-O restante desta seção descreve a publicação em serviços separados.
+A produção roda num **servidor único com Docker Compose na AWS (Lightsail)**: o
+`docker-compose.prod.yml` sobe Caddy (HTTPS automático), Next.js, Django e PostgreSQL, e
+aplica as migrações (`migrate` + `createcachetable`) a cada atualização. Passo a passo,
+backups e atualização em [docs/deploy-aws-lightsail.md](docs/deploy-aws-lightsail.md).
 
-O site roda num **servidor Node** (o Next renderiza as páginas e gera a CSP com um nonce novo
-a cada requisição). A publicação prevista é o **Firebase App Hosting**: crie o back-end no
-console do Firebase ligado a este repositório, com diretório raiz `frontend`; as variáveis
-ficam em `frontend/apphosting.yaml` (`BACKEND_URL` e `SITE_URL`, lidas também no build).
-Qualquer outro host de Node.js serve (Cloud Run, Render, VPS com `npm start`).
+No servidor, o `.env` precisa de `DOMAIN`, `DJANGO_SECRET_KEY` (nova), `POSTGRES_PASSWORD`
+(forte) e `ADMIN_URL` (caminho difícil de adivinhar); recomenda-se também
+`TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` e `ANTHROPIC_API_KEY`. O compose deriva o resto
+(hosts, origens, proxy). O Django usa `config.settings.prod`, que liga HTTPS obrigatório,
+HSTS, cookies seguros e 2FA no admin; confira com:
 
-O Django precisa de um servidor próprio (ex.: Cloud Run, Render, Railway ou VPS). Em
-produção ele usa `config.settings.prod` (já é o padrão do `wsgi.py`/`asgi.py`), que liga
-HTTPS obrigatório, HSTS, cookies seguros e 2FA no admin. Antes de publicar:
-
-1. Defina no servidor: `DJANGO_SECRET_KEY` (nova, gerada com o comando do `.env.example`),
-   `DJANGO_ALLOWED_HOSTS`, `POSTGRES_PASSWORD` (forte), `ADMIN_URL` (caminho difícil de
-   adivinhar), `CSRF_TRUSTED_ORIGINS`, `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` e, se houver
-   proxy reverso na frente, `TRUSTED_PROXY_COUNT` e `SECURE_BEHIND_PROXY=true`.
-2. Rode, com essas variáveis:
-
-   ```bash
-   python manage.py migrate
-   python manage.py createcachetable
-   python manage.py check --deploy
-   ```
-
-   `createcachetable` cria a tabela usada pelos limites de uso; `check --deploy` deve
-   terminar sem avisos.
+```bash
+docker compose -f docker-compose.prod.yml exec backend python manage.py check --deploy
+```
 
 Os cabeçalhos de segurança do site (CSP com nonce, HSTS, `X-Frame-Options`…) saem do próprio
 Next (`frontend/proxy.ts` e `frontend/next.config.ts`). O navegador chama `/api` na mesma
 origem e o Next repassa ao Django em `BACKEND_URL`, então o CORS do Django fica vazio.
 
-**Atenção ao `TRUSTED_PROXY_COUNT`**: o Django recebe as chamadas da API pelo servidor Next.
+**Atenção ao `TRUSTED_PROXY_COUNT`** (o compose de produção já usa `1`, o valor certo atrás do
+Caddy): o Django recebe as chamadas da API pelo servidor Next.
 O Next mantém o `X-Forwarded-For` que receber (só o cria quando falta), então conte apenas os
 proxies na frente do Next que acrescentam o IP do visitante. Veja `SECURITY.md`.
 
@@ -522,8 +508,10 @@ frontend/                   Next.js + TypeScript (detalhes em frontend/README.md
   src/lib, src/services     cliente da API, SSE, markdown seguro, tema, cadastro
   styles/                   CSS global
   tests/, e2e/              Vitest e Playwright
-  apphosting.yaml           Firebase App Hosting
+  Dockerfile                imagem de produção (saída standalone)
 docker-compose.yml          PostgreSQL de desenvolvimento (só em 127.0.0.1)
+docker-compose.prod.yml     produção: Caddy + Next + Django + PostgreSQL (docs/deploy-aws-lightsail.md)
+deploy/                     Caddyfile e script de backup
 .env.example                variáveis do Django e do banco (frontend/.env.example: do Next)
 .github/                    CI (testes, lint, auditoria) e Dependabot
 docs/                       arquitetura e decisões (ADRs)
