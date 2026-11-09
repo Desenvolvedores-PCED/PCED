@@ -157,7 +157,7 @@ test.describe("simulador", () => {
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/PSI$/);
     await expect(page.locator(".sim-game-frame")).toHaveAttribute(
       "src",
-      /8f1c639a-ae51-4b29-96eb-a56da572faad/,
+      /84557ca0-28a0-4003-8cc1-89d971a633c8/,
     );
 
     await page.getByLabel("Campo base simulado").selectOption("quiambina");
