@@ -170,6 +170,11 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
                 Fóruns
               </Link>
             </li>
+            <li>
+              <Link href={ROUTES.challenges} className="student-menu-item">
+                Desafios
+              </Link>
+            </li>
           </ul>
         </nav>
 

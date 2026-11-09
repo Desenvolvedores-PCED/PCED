@@ -5,14 +5,17 @@
  * 1. Apresentação Institucional (Quem somos, Equipe, Apoiadores/Parceiros)
  * 2. Bacia do Recôncavo (História, campos terrestres maduros e território)
  * 3. Tecnologias e Ferramentas (Screening, RV, Agentes inteligentes, Regulação)
- * 4. Produção acadêmica recente
- * 5. Chamada de ação para a plataforma
+ * 4. Metodologia (gamificação: pontuação, conquistas e desafios)
+ * 5. Painel dos desafios lançados por empresas e instituições
+ * 6. Produção acadêmica recente
+ * 7. Chamada de ação para a plataforma
  *
  * O conteúdo da API é buscado no servidor e já chega no HTML.
  */
 
 import Link from "next/link";
 
+import { ChallengesPanel } from "@/components/landing/ChallengesPanel";
 import { PublicationsList, TeamGrid } from "@/components/landing/ContentSections";
 import { HeroCarousel } from "@/components/landing/HeroCarousel";
 import { PartnersMarquee } from "@/components/landing/PartnersMarquee";
@@ -20,6 +23,7 @@ import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
 import {
   AboutSection,
   FinalCta,
+  MethodologySection,
   ReconcavoSection,
   TechnologiesSection,
 } from "@/components/landing/StaticSections";
@@ -29,7 +33,7 @@ import { ApiErrorNotice } from "@/components/layout/ApiErrorNotice";
 import { BrandName, LogoMark } from "@/components/layout/BrandLogo";
 import { MOBILE_QUERY, type NavLink, SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { loadSiteContent } from "@/lib/api/server";
+import { loadChallengePanel, loadSiteContent } from "@/lib/api/server";
 
 const NAV: NavLink[] = [
   { href: "#parceiros", label: "Apoiadores" },
@@ -41,7 +45,7 @@ const NAV: NavLink[] = [
 ];
 
 export default async function LandingPage() {
-  const content = await loadSiteContent();
+  const [content, challenges] = await Promise.all([loadSiteContent(), loadChallengePanel()]);
   const data = content.ok ? content.data : null;
 
   return (
@@ -81,7 +85,8 @@ export default async function LandingPage() {
               <span className="section-tag tag-emerald">Cooperação &amp; fomento</span>
               <h2 className="landing-title">Instituições e apoiadores</h2>
               <p className="landing-lead">
-                Cooperação estratégica reunindo academia, centros de tecnologia aplicada, operadoras onshore e agências de fomento.
+                Cooperação estratégica reunindo academia, centros de tecnologia aplicada, operadoras onshore e
+                agências de fomento.
               </p>
             </header>
           </div>
@@ -97,7 +102,8 @@ export default async function LandingPage() {
               <span className="section-tag tag-amber">Equipe</span>
               <h2 className="landing-title">Quem faz o Campo Escola Digital</h2>
               <p className="landing-lead">
-                Docentes, orientadores, pesquisadores e bolsistas responsáveis pelas investigações científicas e pelo desenvolvimento da plataforma.
+                Docentes, orientadores, pesquisadores e bolsistas responsáveis pelas investigações científicas
+                e pelo desenvolvimento da plataforma.
               </p>
             </header>
             <TeamGrid team={data?.researchTeam ?? null} />
@@ -110,7 +116,13 @@ export default async function LandingPage() {
         {/* 3. Tecnologias e ferramentas (Screening, RV, Agentes, Regulação) */}
         <TechnologiesSection />
 
-        {/* 4. Produção acadêmica */}
+        {/* 4. Metodologia (gamificação) */}
+        <MethodologySection />
+
+        {/* 5. Painel dos desafios */}
+        <ChallengesPanel panel={challenges} />
+
+        {/* 6. Produção acadêmica */}
         <section id="publicacoes" className="landing-section">
           <div className="container">
             <header className="landing-section-header reveal">
@@ -129,7 +141,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* 5. Chamada de ação final */}
+        {/* 7. Chamada de ação final */}
         <FinalCta />
       </main>
 

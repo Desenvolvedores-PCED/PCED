@@ -84,6 +84,12 @@ const HUB_ITEMS = [
     desc: "Dúvidas, discussões e propostas de solução, com mediação.",
   },
   {
+    href: ROUTES.challenges,
+    icon: "🎯",
+    title: "Desafios",
+    desc: "Desafios de empresas e instituições, com etapas, prazos e envio de resoluções.",
+  },
+  {
     href: ROUTES.studentArea,
     icon: "🎓",
     title: "Minha Área",

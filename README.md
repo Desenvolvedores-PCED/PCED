@@ -245,6 +245,20 @@ fica público depois de aprovado no admin em **Fóruns e colaboração** (ação
 publicar"; ao recusar, preencha o motivo, que aparece para quem escreveu). A mediação pode
 fixar tópicos e destacar respostas. O texto enviado não é editável pela equipe.
 
+### Desafios (fórum das empresas)
+
+Em `/desafios`, empresas e instituições publicam **desafios** (proposta, data de entrega,
+forma de envio da resolução e etapas com prazos) e **publicações** (avisos, oportunidades).
+Só contas do tipo "Empresa ou instituição" veem o botão de nova publicação, e tudo passa
+pela moderação em **Desafios e publicações das empresas** no admin. A equipe também pode
+cadastrar um desafio direto pelo admin, já com status "Publicado".
+
+Quem tem conta confirma participação e, quando a forma de envio é "pela plataforma", envia o
+link da resolução até a data de entrega. Nos envios por e-mail ou formulário externo, a
+página mostra o destino. A proponente vê, na página do desafio, quem participa (nome,
+instituição e resolução, sem e-mail). A página inicial mostra o **Painel dos desafios**:
+os mais recentes primeiro, aberto/encerrado e o total já lançado.
+
 ### Perfis da equipe (permissões por função)
 
 `python manage.py configurar_perfis` cria (ou atualiza) quatro perfis de acesso, cada um
@@ -252,7 +266,7 @@ só com as permissões da sua função. O comando roda sozinho em cada deploy do
 
 | Perfil | O que pode fazer no admin |
 |---|---|
-| **Moderador** | Moderar os fóruns e as demandas de colaboração; ler o conteúdo |
+| **Moderador** | Moderar os fóruns, os desafios das empresas e as demandas de colaboração; ler o conteúdo |
 | **Pesquisador** | Incluir e editar conteúdo científico, módulos e a base de conhecimento do assistente |
 | **Desenvolvedor** | Ler tudo, inclusive uso do assistente, cadastros e registro de ações (suporte) |
 | **Administrador** | Gerenciar conteúdo, termos e contas da equipe; ler cadastros e registro de ações |

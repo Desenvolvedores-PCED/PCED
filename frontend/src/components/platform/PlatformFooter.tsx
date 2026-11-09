@@ -72,6 +72,9 @@ export function PlatformFooter() {
               <li>
                 <Link href={ROUTES.forum}>Fóruns</Link>
               </li>
+              <li>
+                <Link href={ROUTES.challenges}>Desafios</Link>
+              </li>
             </ul>
           </div>
 
