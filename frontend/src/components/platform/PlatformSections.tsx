@@ -72,18 +72,18 @@ export function RvPortals() {
           <RvCard
             variant="oil"
             image="/assets/images/quiambina_field.jpg"
-            imageAlt="Campo de Quiambina Bombeio Mecânico"
+            imageAlt="Simulador de bombeio mecânico em campo terrestre"
             badge="RV ÓLEO • BM"
-            title="Campo de Quiambina — Bombeio Mecânico"
+            title="Bombeio Mecânico"
             text="Unidade convencional C-456D em 3D, controle de SPM, traçado da Carta Dinamométrica de superfície e fundo, e logística de escoamento por carretas."
             fieldId="quiambina"
           />
           <RvCard
             variant="gas"
             image="/assets/images/fazenda_mamoeiro.jpg"
-            imageAlt="Fazenda Mamoeiro Gás Natural"
+            imageAlt="Simulador de estação de gás natural"
             badge="RV GÁS • COMPRESSÃO"
-            title="Fazenda Mamoeiro — Estação de Gás"
+            title="Estação de Gás"
             text="Manifold de alta pressão, separadores verticais bifásicos, compressores de gás natural e integração com gasoduto de escoamento da Bahiagás."
             fieldId="mamoeiro"
           />

@@ -65,7 +65,7 @@ const TECH_CARDS = [
     title: "Realidade Virtual (RV)",
     summary: "Gêmeos digitais 3D interativos para formação prática e simulação operacional.",
     description:
-      "Ambientes virtuais fidedignos dos campos terrestres de Quiambina (Bombeio Mecânico com Carta Dinamométrica ao vivo) e Fazenda Mamoeiro (Estação de Gás de alta pressão), permitindo treinar e injetar falhas sem risco físico.",
+      "Ambientes virtuais fidedignos de campos terrestres, com Bombeio Mecânico (Carta Dinamométrica ao vivo) e Estação de Gás de alta pressão, permitindo treinar e injetar falhas sem risco físico.",
     cta: "Abrir simuladores RV",
   },
   {
@@ -128,11 +128,11 @@ export function AboutSection() {
           <span className="section-tag tag-amber">Quem somos</span>
           <h2 className="landing-title">Um campo escola sem cercas, aberto a quem quer aprender</h2>
           <p className="landing-lead">
-            O Campo Escola Digital (PCED) é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne
-            instituições de ensino, centros de pesquisa e operadoras da indústria para transformar dados
-            reais, modelos computacionais e experiência de campo em conhecimento acessível sobre os campos
-            maduros terrestres (onshore) da Bacia do Recôncavo, impulsionando a inovação, a formação técnica
-            de excelência e a transição energética.
+            O Campo Escola Digital (PCED) é uma iniciativa de <strong>George Camara</strong>, docente do SENAI
+            CIMATEC, e reúne instituições de ensino, centros de pesquisa e operadoras da indústria para
+            transformar dados reais, modelos computacionais e experiência de campo em conhecimento acessível
+            sobre os campos maduros terrestres (onshore) da Bacia do Recôncavo, impulsionando a inovação, a
+            formação técnica de excelência e a transição energética.
           </p>
           <ul className="value-list">
             {VALUES.map((value) => (

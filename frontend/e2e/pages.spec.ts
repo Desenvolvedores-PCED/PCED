@@ -142,7 +142,7 @@ test.describe("plataforma", () => {
 
   test("assistente responde (IA ou trechos da base) em streaming", async ({ page }) => {
     await page.getByRole("button", { name: "Assistente IA" }).click();
-    await page.getByRole("button", { name: "Qual o BSW médio de Quiambina?" }).click();
+    await page.getByRole("button", { name: "Como funciona o bombeio mecânico?" }).click();
     const answer = page.locator("#aiChatDrawer .ai-msg-bot").nth(-1);
     await expect(answer.locator(".ai-typing")).toHaveCount(0, { timeout: 30_000 });
     await expect(answer).not.toHaveClass(/ai-msg-error/);
@@ -153,7 +153,7 @@ test.describe("plataforma", () => {
 test.describe("simulador", () => {
   test("abre no ativo da URL e troca de cenário", async ({ page, problems }) => {
     await page.goto("/simulador?campo=mamoeiro");
-    await expect(page.locator(".sim-asset-title")).toHaveText(/Fazenda Mamoeiro/);
+    await expect(page.locator(".sim-asset-title")).toHaveText(/Estação de Gás Natural/);
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/PSI$/);
     await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
 

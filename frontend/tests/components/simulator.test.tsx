@@ -50,7 +50,7 @@ const hud = (container: HTMLElement) =>
 describe("<DigitalTwinSimulator>", () => {
   it("abre no ativo pedido; a carta dinamométrica só aparece no bombeio", () => {
     const { container } = renderSimulator("mamoeiro");
-    expect(screen.getByText("Fazenda Mamoeiro — Estação de Gás Natural")).toBeTruthy();
+    expect(screen.getByText("Estação de Gás Natural")).toBeTruthy();
     expect(hud(container)[0]).toBe("1150 PSI");
     expect(
       screen
@@ -60,7 +60,7 @@ describe("<DigitalTwinSimulator>", () => {
     ).toBe(true);
 
     fireEvent.change(screen.getByLabelText("Campo base simulado"), { target: { value: "quiambina" } });
-    expect(screen.getByText("Quiambina — Bombeio Mecânico C-456D")).toBeTruthy();
+    expect(screen.getByText("Bombeio Mecânico C-456D")).toBeTruthy();
     expect(hud(container)[0]).toMatch(/lbs$/);
     expect(
       screen

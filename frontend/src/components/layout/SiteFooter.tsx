@@ -29,8 +29,8 @@ export function SiteFooter() {
               loading="lazy"
             />
             <p className="footer-text footer-text-spaced">
-              Iniciativa de pesquisa, inovação e capacitação tecnológica do SENAI CIMATEC na Bacia do
-              Recôncavo.
+              Iniciativa de pesquisa, inovação e capacitação tecnológica de George Camara, docente do SENAI
+              CIMATEC, na Bacia do Recôncavo.
             </p>
             <Link href="/plataforma" className="btn btn-primary btn-sm">
               Acessar Plataforma →

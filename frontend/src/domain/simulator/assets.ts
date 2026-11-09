@@ -17,14 +17,14 @@ export interface AssetInfo {
 export const ASSETS: Readonly<Record<AssetId, AssetInfo>> = Object.freeze({
   quiambina: {
     id: "quiambina",
-    option: "Quiambina (Óleo — Bombeio Mecânico BM)",
-    title: "Quiambina — Bombeio Mecânico C-456D",
+    option: "Óleo — Bombeio Mecânico (BM)",
+    title: "Bombeio Mecânico C-456D",
     description: "Unidade de bombeio convencional com balancim oscilante, contrapesos e haste polida.",
   },
   mamoeiro: {
     id: "mamoeiro",
-    option: "Fazenda Mamoeiro (Gás Natural — Separação)",
-    title: "Fazenda Mamoeiro — Estação de Gás Natural",
+    option: "Gás Natural — Separação e Compressão",
+    title: "Estação de Gás Natural",
     description:
       "Estação coletora de gás: manifold de alta pressão, separador bifásico e compressor alternativo.",
   },
@@ -108,7 +108,7 @@ export const SIMULATION_CATALOG: readonly CatalogItem[] = [
   {
     id: "quiambina-bm",
     targetAsset: "quiambina",
-    title: "Campo de Quiambina — Bombeio Mecânico C-456D",
+    title: "Bombeio Mecânico C-456D",
     badge: "RV ÓLEO • BM",
     badgeClass: "badge-oil",
     image: "/assets/images/quiambina_field.jpg",
@@ -123,7 +123,7 @@ export const SIMULATION_CATALOG: readonly CatalogItem[] = [
   {
     id: "mamoeiro-gas",
     targetAsset: "mamoeiro",
-    title: "Fazenda Mamoeiro — Estação de Gás Natural",
+    title: "Estação de Gás Natural",
     badge: "RV GÁS • COMPRESSÃO",
     badgeClass: "badge-gas",
     image: "/assets/images/fazenda_mamoeiro.jpg",

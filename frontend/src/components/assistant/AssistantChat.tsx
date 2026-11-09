@@ -35,8 +35,8 @@ import { Markdown } from "./Markdown";
 const MAX_HISTORY_MESSAGES = 12;
 
 const QUICK_PROMPTS = [
-  "Qual o BSW médio de Quiambina?",
-  "Como o gás de Fazenda Mamoeiro é escoado?",
+  "Como funciona o bombeio mecânico?",
+  "Como o gás natural da bacia é escoado?",
   "O que exige o Plano de Desenvolvimento da ANP?",
   "Onde armazenar CO2 no Recôncavo?",
 ];
