@@ -31,7 +31,7 @@ _CONTENT = [
     "conteudo.screeningparameter",
     "conteudo.regulatorymilestone",
 ]
-_COLLABORATION = ["conteudo.collaborationdemand", "conteudo.demandresponse"]
+_COLLABORATION = ["conteudo.collaborationdemand", "conteudo.demandresponse", "forum.topic", "forum.reply"]
 _LEGAL = ["conteudo.legalinstrument", "conteudo.legalarticle"]
 _KNOWLEDGE = ["assistente.knowledgedocument", "assistente.knowledgechunk"]
 _ASSISTANT_USAGE = ["assistente.assistantusage", "assistente.assistantcachedanswer"]

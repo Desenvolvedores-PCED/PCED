@@ -59,7 +59,7 @@ const ACCOUNT_SECTIONS: SectionLink[] = [
 
 const SECTIONS = [...MAIN_SECTIONS, ...ACCOUNT_SECTIONS];
 
-const UPCOMING = ["Exercícios e questões", "Desafios propostos", "Fóruns e colaboração"];
+const UPCOMING = ["Exercícios e questões", "Desafios propostos", "Perfil público com contribuições"];
 
 const DAY_FORMAT = new Intl.DateTimeFormat("pt-BR", {
   weekday: "long",
@@ -165,6 +165,11 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
                 <MenuButton item={item} active={tab === item.id} onSelect={setTab} />
               </li>
             ))}
+            <li>
+              <Link href={ROUTES.forum} className="student-menu-item">
+                Fóruns
+              </Link>
+            </li>
           </ul>
         </nav>
 

@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.cadastros",
     "apps.assistente",
     "apps.geoagent",
+    "apps.forum",
     # Histórico de migrações do app antigo (as tabelas vieram dele); sem código próprio
     "portal",
 ]
@@ -200,6 +201,8 @@ RATE_LIMITS = {
     "rv_access": env_str("RATE_LIMIT_RV_ACCESS", "5/h"),
     # Criação de contas: só conta cadastros concluídos (erros de digitação não gastam o limite)
     "account_register": env_str("RATE_LIMIT_ACCOUNT_REGISTER", "20/h"),
+    # Fóruns: novos tópicos e respostas por conexão (todos passam pela moderação)
+    "forum_post": env_str("RATE_LIMIT_FORUM_POST", "10/h"),
     "demand_interest": env_str("RATE_LIMIT_DEMAND_INTEREST", "20/h"),
     # 1 manifestação por pessoa por demanda por dia (evita inflar o contador)
     "demand_interest_same": "1/d",

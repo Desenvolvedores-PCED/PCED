@@ -78,6 +78,12 @@ const HUB_ITEMS = [
     desc: "Inteligência artificial para predição de propriedades e relatório técnico.",
   },
   {
+    href: ROUTES.forum,
+    icon: "💬",
+    title: "Fóruns",
+    desc: "Dúvidas, discussões e propostas de solução, com mediação.",
+  },
+  {
     href: ROUTES.studentArea,
     icon: "🎓",
     title: "Minha Área",

@@ -226,3 +226,14 @@ class DeployChecksTests(SimpleTestCase):
     @override_settings(ADMIN_URL="admin/", ADMIN_REQUIRE_2FA=False, CORS_ALLOWED_ORIGINS=["*"])
     def test_risky_configuration_is_reported(self):
         self.assertEqual(self.ids(), {"core.W001", "core.W002", "core.W003", "core.W004"})
+
+
+class DevSettingsTests(SimpleTestCase):
+    """Os limites do ambiente de desenvolvimento precisam estar num formato válido."""
+
+    def test_dev_rate_limits_parse(self):
+        import importlib
+
+        dev = importlib.import_module("config.settings.dev")
+        for spec in dev.RATE_LIMITS.values():
+            RateLimit.parse(spec)

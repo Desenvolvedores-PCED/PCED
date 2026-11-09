@@ -80,6 +80,11 @@ export class AccountService {
     return progresso;
   }
 
+  /** POST autenticado em outra rota da plataforma (ex.: fóruns), com o mesmo CSRF. */
+  post<T>(path: string, body: unknown): Promise<T> {
+    return this.send<T>(path, body);
+  }
+
   private async csrf(): Promise<string> {
     if (!this.token) {
       const { csrfToken } = await this.client.get<{ csrfToken: string }>("/conta/csrf/");

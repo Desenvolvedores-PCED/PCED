@@ -69,6 +69,9 @@ export function PlatformFooter() {
               <li>
                 <Link href={ROUTES.studentArea}>Minha Área</Link>
               </li>
+              <li>
+                <Link href={ROUTES.forum}>Fóruns</Link>
+              </li>
             </ul>
           </div>
 

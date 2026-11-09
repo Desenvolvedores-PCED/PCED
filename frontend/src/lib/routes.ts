@@ -8,9 +8,15 @@ export const ROUTES = {
   simulator: "/simulador",
   regulatory: "/regulacao",
   studentArea: "/minha-area",
+  forum: "/forum",
 } as const;
 
 /** Simulador RV já aberto num campo (ex.: /simulador?campo=quiambina). */
 export function simulatorUrl(fieldId: string): string {
   return `${ROUTES.simulator}?campo=${encodeURIComponent(fieldId)}`;
+}
+
+/** Página de um tópico do fórum. */
+export function forumTopicUrl(id: number): string {
+  return `${ROUTES.forum}/${id}`;
 }
