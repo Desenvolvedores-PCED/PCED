@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "apps.assistente",
     "apps.geoagent",
     "apps.forum",
+    "apps.desafios",
     # Histórico de migrações do app antigo (as tabelas vieram dele); sem código próprio
     "portal",
 ]
@@ -203,6 +204,9 @@ RATE_LIMITS = {
     "account_register": env_str("RATE_LIMIT_ACCOUNT_REGISTER", "20/h"),
     # Fóruns: novos tópicos e respostas por conexão (todos passam pela moderação)
     "forum_post": env_str("RATE_LIMIT_FORUM_POST", "10/h"),
+    # Fórum das empresas: novas publicações (moderadas) e participação/envio de resolução
+    "desafio_post": env_str("RATE_LIMIT_DESAFIO_POST", "10/h"),
+    "desafio_participacao": env_str("RATE_LIMIT_DESAFIO_PARTICIPACAO", "30/h"),
     "demand_interest": env_str("RATE_LIMIT_DEMAND_INTEREST", "20/h"),
     # 1 manifestação por pessoa por demanda por dia (evita inflar o contador)
     "demand_interest_same": "1/d",

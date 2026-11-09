@@ -31,11 +31,19 @@ _CONTENT = [
     "conteudo.screeningparameter",
     "conteudo.regulatorymilestone",
 ]
-_COLLABORATION = ["conteudo.collaborationdemand", "conteudo.demandresponse", "forum.topic", "forum.reply"]
+_COLLABORATION = [
+    "conteudo.collaborationdemand",
+    "conteudo.demandresponse",
+    "forum.topic",
+    "forum.reply",
+    "desafios.publicacao",
+    "desafios.etapa",
+]
 _LEGAL = ["conteudo.legalinstrument", "conteudo.legalarticle"]
 _KNOWLEDGE = ["assistente.knowledgedocument", "assistente.knowledgechunk"]
 _ASSISTANT_USAGE = ["assistente.assistantusage", "assistente.assistantcachedanswer"]
-_REGISTRATIONS = ["cadastros.rvaccessregistration"]
+# Dados pessoais de quem se cadastra ou participa de desafios (LGPD): só leitura
+_REGISTRATIONS = ["cadastros.rvaccessregistration", "desafios.participacao"]
 _AUDIT = ["admin.logentry"]
 _TEAM = ["auth.user", "auth.group"]
 
