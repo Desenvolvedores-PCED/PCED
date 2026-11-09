@@ -1,0 +1,23 @@
+# Proxy de borda do docker-compose.prod.yml.
+# O Caddy obtém e renova sozinho o certificado HTTPS (Let's Encrypt) para {$DOMAIN}
+# e redireciona HTTP → HTTPS. O DNS do domínio precisa apontar para o servidor antes.
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Admin do Django e seus arquivos estáticos vão direto ao Django
+	@django path /{$ADMIN_URL}* /static/*
+	handle @django {
+		reverse_proxy backend:8000
+	}
+
+	# Todo o resto (páginas e /api) passa pelo Next, que repassa /api ao Django
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -453,6 +453,11 @@ npm run build
 npm start          # confere o build localmente em http://localhost:3000 (Django no ar)
 ```
 
+**Caminho recomendado: um servidor com Docker Compose** (ex.: AWS Lightsail). O
+`docker-compose.prod.yml` sobe Caddy (HTTPS automático), Next.js, Django e PostgreSQL, e já
+aplica as migrações. Passo a passo em [docs/deploy-aws-lightsail.md](docs/deploy-aws-lightsail.md).
+O restante desta seção descreve a publicação em serviços separados.
+
 O site roda num **servidor Node** (o Next renderiza as páginas e gera a CSP com um nonce novo
 a cada requisição). A publicação prevista é o **Firebase App Hosting**: crie o back-end no
 console do Firebase ligado a este repositório, com diretório raiz `frontend`; as variáveis

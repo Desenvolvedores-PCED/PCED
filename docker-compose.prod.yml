@@ -1,0 +1,104 @@
+# Produção num servidor único (ex.: AWS Lightsail). Guia: docs/deploy-aws-lightsail.md
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Internet → Caddy (HTTPS automático, portas 80/443) → Next.js → Django → PostgreSQL.
+# Só o Caddy publica portas; os demais conversam pela rede interna do Docker.
+# As variáveis vêm do arquivo .env na raiz (modelo em .env.example e no guia).
+
+x-backend-env: &backend-env
+  DJANGO_SETTINGS_MODULE: config.settings.prod
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?defina DJANGO_SECRET_KEY no .env}
+  DJANGO_ALLOWED_HOSTS: ${DOMAIN:?defina DOMAIN no .env},backend
+  CSRF_TRUSTED_ORIGINS: https://${DOMAIN}
+  FRONTEND_URL: https://${DOMAIN}
+  ADMIN_URL: ${ADMIN_URL:?defina ADMIN_URL no .env (diferente de admin/)}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: ${POSTGRES_DB:-pced}
+  POSTGRES_USER: ${POSTGRES_USER:-pced}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+  # O Caddy termina o HTTPS e sempre envia X-Forwarded-Proto: https (o Next o repassa)
+  SECURE_BEHIND_PROXY: "true"
+  # O Caddy troca o X-Forwarded-For pelo IP real do visitante e o Next o repassa intacto:
+  # o Django lê o último endereço da lista (ver SECURITY.md)
+  TRUSTED_PROXY_COUNT: "1"
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+      ADMIN_URL: ${ADMIN_URL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+        SITE_URL: https://${DOMAIN}
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      SITE_URL: https://${DOMAIN}
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    image: pced-backend
+    restart: unless-stopped
+    env_file: .env
+    environment: *backend-env
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  # Roda a cada "up": aplica migrações e garante a tabela de cache dos limites de uso
+  migrate:
+    build: ./backend
+    image: pced-backend
+    env_file: .env
+    environment: *backend-env
+    command: sh -c "python manage.py migrate --noinput && python manage.py createcachetable"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pced}
+      POSTGRES_USER: ${POSTGRES_USER:-pced}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:
