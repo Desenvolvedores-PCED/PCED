@@ -88,3 +88,13 @@ def api_errors(view: Callable[..., HttpResponse]) -> Callable[..., HttpResponse]
             return json_error(exc.message, status=exc.status, errors=exc.errors)
 
     return wrapper
+
+
+def csrf_failure(request: HttpRequest, reason: str = "") -> HttpResponse:
+    """Falha de CSRF: JSON nas rotas da API, página padrão do Django no restante (admin)."""
+    if request.path.startswith("/api/"):
+        security_log.info("CSRF recusado: rota=%s motivo=%s", request.path, reason)
+        return json_error("Sua sessão expirou. Recarregue a página e tente novamente.", status=403)
+    from django.views.csrf import csrf_failure as default_failure
+
+    return default_failure(request, reason)

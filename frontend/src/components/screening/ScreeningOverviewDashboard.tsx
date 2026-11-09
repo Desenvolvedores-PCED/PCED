@@ -24,14 +24,53 @@ type FieldScore = {
 };
 
 const FIELD_SCORES: FieldScore[] = [
-  { field: "Araças Leste", utScore: 30.037679, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 0 } },
-  { field: "Fazenda Azevedo Oeste", utScore: 29.52282, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 25.511797, usgH2: 0, usgP2g: 21.096186 } },
-  { field: "Santana", utScore: 27.15653, scores: { eorCo2: 21.77965, ccs: 0, caes: 0, usgNg: 25.616301, usgH2: 0, usgP2g: 0 } },
-  { field: "Beija Flor", utScore: 30.3694, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 22.918401 } },
-  { field: "Camaçari", utScore: 0, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 31.08588, usgH2: 0, usgP2g: 23.692332 } },
-  { field: "Lagoa Verde", utScore: 0, scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 29.745878, usgH2: 0, usgP2g: 22.294608 } },
-  { field: "Bom Lugar / Riacho Quiricó", utScore: 29.336347, scores: { eorCo2: 29.336347, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 0 } },
-  { field: "Pojuca Norte", utScore: 0, scores: { eorCo2: 0, ccs: 21.57045, caes: 22.013554, usgNg: 23.57045, usgH2: 23.569675, usgP2g: 19.616746 } },
+  {
+    field: "Araças Leste",
+    utScore: 30.037679,
+    scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 0 },
+  },
+  {
+    field: "Fazenda Azevedo Oeste",
+    utScore: 29.52282,
+    scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 25.511797, usgH2: 0, usgP2g: 21.096186 },
+  },
+  {
+    field: "Santana",
+    utScore: 27.15653,
+    scores: { eorCo2: 21.77965, ccs: 0, caes: 0, usgNg: 25.616301, usgH2: 0, usgP2g: 0 },
+  },
+  {
+    field: "Beija Flor",
+    utScore: 30.3694,
+    scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 22.918401 },
+  },
+  {
+    field: "Camaçari",
+    utScore: 0,
+    scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 31.08588, usgH2: 0, usgP2g: 23.692332 },
+  },
+  {
+    field: "Lagoa Verde",
+    utScore: 0,
+    scores: { eorCo2: 0, ccs: 0, caes: 0, usgNg: 29.745878, usgH2: 0, usgP2g: 22.294608 },
+  },
+  {
+    field: "Bom Lugar / Riacho Quiricó",
+    utScore: 29.336347,
+    scores: { eorCo2: 29.336347, ccs: 0, caes: 0, usgNg: 0, usgH2: 0, usgP2g: 0 },
+  },
+  {
+    field: "Pojuca Norte",
+    utScore: 0,
+    scores: {
+      eorCo2: 0,
+      ccs: 21.57045,
+      caes: 22.013554,
+      usgNg: 23.57045,
+      usgH2: 23.569675,
+      usgP2g: 19.616746,
+    },
+  },
 ];
 
 const formatScore = (value: number) =>
@@ -40,7 +79,9 @@ const formatScore = (value: number) =>
 export function ScreeningOverviewDashboard() {
   const [selectedField, setSelectedField] = useState(FIELD_SCORES[0]!.field);
   const selected = FIELD_SCORES.find((item) => item.field === selectedField) ?? FIELD_SCORES[0]!;
-  const maxScore = Math.ceil(Math.max(...FIELD_SCORES.flatMap((item) => ALTERNATIVES.map((alt) => item.scores[alt.key]))));
+  const maxScore = Math.ceil(
+    Math.max(...FIELD_SCORES.flatMap((item) => ALTERNATIVES.map((alt) => item.scores[alt.key]))),
+  );
   const rankedFields = [...FIELD_SCORES].sort((a, b) => b.utScore - a.utScore);
 
   return (
@@ -61,7 +102,9 @@ export function ScreeningOverviewDashboard() {
             onChange={(event) => setSelectedField(event.target.value)}
           >
             {FIELD_SCORES.map((item) => (
-              <option key={item.field} value={item.field}>{item.field}</option>
+              <option key={item.field} value={item.field}>
+                {item.field}
+              </option>
             ))}
           </select>
         </div>
@@ -94,7 +137,11 @@ export function ScreeningOverviewDashboard() {
             </div>
             <span className="screening-overview-chart-unit">Escala de pontuação</span>
           </div>
-          <div className="screening-overview-bars" role="img" aria-label={`Pontuações de seis alternativas para ${selected.field}`}>
+          <div
+            className="screening-overview-bars"
+            role="img"
+            aria-label={`Pontuações de seis alternativas para ${selected.field}`}
+          >
             {ALTERNATIVES.map((alternative) => {
               const score = selected.scores[alternative.key];
               const width = maxScore ? (score / maxScore) * 100 : 0;
@@ -106,8 +153,22 @@ export function ScreeningOverviewDashboard() {
                   </div>
                   <div className="screening-overview-track" aria-hidden="true">
                     <svg viewBox="0 0 100 12" preserveAspectRatio="none">
-                      <rect className="screening-overview-track-bg" x="0" y="0" width="100" height="12" rx="6" />
-                      <rect className="screening-overview-fill" x="0" y="0" width={width} height="12" rx="6" />
+                      <rect
+                        className="screening-overview-track-bg"
+                        x="0"
+                        y="0"
+                        width="100"
+                        height="12"
+                        rx="6"
+                      />
+                      <rect
+                        className="screening-overview-fill"
+                        x="0"
+                        y="0"
+                        width={width}
+                        height="12"
+                        rx="6"
+                      />
                     </svg>
                   </div>
                   <div className="screening-overview-value">

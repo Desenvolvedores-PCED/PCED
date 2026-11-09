@@ -12,11 +12,7 @@
 import Link from "next/link";
 
 import { AuthButton } from "@/components/platform/PlatformButtons";
-import {
-  type AssetId,
-  FIELD_TECHNICAL_INFO,
-  SIMULATION_CATALOG,
-} from "@/domain/simulator/assets";
+import { type AssetId, FIELD_TECHNICAL_INFO, SIMULATION_CATALOG } from "@/domain/simulator/assets";
 import { simulatorUrl } from "@/lib/routes";
 
 interface SimulationCatalogProps {
@@ -106,18 +102,9 @@ export function SimulationCatalog({ currentAsset }: SimulationCatalogProps) {
             const isCurrent = item.isAvailable && item.targetAsset === currentAsset;
 
             return (
-              <article
-                key={item.id}
-                className={`sim-catalog-card${isCurrent ? " is-current" : ""}`}
-              >
+              <article key={item.id} className={`sim-catalog-card${isCurrent ? " is-current" : ""}`}>
                 <div className="sim-catalog-media">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    width={480}
-                    height={270}
-                    loading="lazy"
-                  />
+                  <img src={item.image} alt={item.title} width={480} height={270} loading="lazy" />
                   <div className="sim-catalog-badge-pos">
                     <span className={`badge ${item.badgeClass}`}>{item.badge}</span>
                   </div>
@@ -158,9 +145,7 @@ export function SimulationCatalog({ currentAsset }: SimulationCatalogProps) {
                         </Link>
                       )
                     ) : (
-                      <AuthButton className="btn btn-outline btn-sm">
-                        Solicitar Acesso
-                      </AuthButton>
+                      <AuthButton className="btn btn-outline btn-sm">Solicitar Acesso</AuthButton>
                     )}
                   </div>
                 </div>
@@ -172,4 +157,3 @@ export function SimulationCatalog({ currentAsset }: SimulationCatalogProps) {
     </div>
   );
 }
-

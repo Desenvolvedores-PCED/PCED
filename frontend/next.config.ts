@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
   // As rotas do Django terminam em "/" (ex.: /api/rv-access/). Sem isto, o Next tiraria a
   // barra com um redirect antes do repasse — e um POST redirecionado se perde.
   skipTrailingSlashRedirect: true,
+  // Em desenvolvimento, o site também funciona aberto por http://127.0.0.1:3000 (sem isto, o
+  // Next bloqueia os scripts de desenvolvimento e os botões param de responder)
+  allowedDevOrigins: ["127.0.0.1"],
 
   async headers() {
     return [

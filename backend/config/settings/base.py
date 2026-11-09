@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.cadastros",
     "apps.assistente",
     "apps.geoagent",
+    "apps.forum",
     # Histórico de migrações do app antigo (as tabelas vieram dele); sem código próprio
     "portal",
 ]
@@ -59,7 +60,8 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
-    "django.middleware.csrf.CsrfViewMiddleware",
+    # CSRF padrão + aceita a origem do próprio site quando ele repassa /api (proxy do Next)
+    "apps.core.security.csrf.SiteProxyCsrfMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django_otp.middleware.OTPMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -155,6 +157,8 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+# Erro de CSRF nas rotas /api/ responde em JSON (o site mostra a mensagem); no admin, a página padrão
+CSRF_FAILURE_VIEW = "apps.core.http.csrf_failure"
 
 # ---------------------------------------------------------------------------
 # Cabeçalhos de segurança (valem em todos os ambientes)
@@ -195,6 +199,10 @@ API_MAX_JSON_BYTES = env_int("API_MAX_JSON_BYTES", 64 * 1024)
 # Limites de uso das rotas públicas de escrita: "quantidade/período" (s, m, h, d)
 RATE_LIMITS = {
     "rv_access": env_str("RATE_LIMIT_RV_ACCESS", "5/h"),
+    # Criação de contas: só conta cadastros concluídos (erros de digitação não gastam o limite)
+    "account_register": env_str("RATE_LIMIT_ACCOUNT_REGISTER", "20/h"),
+    # Fóruns: novos tópicos e respostas por conexão (todos passam pela moderação)
+    "forum_post": env_str("RATE_LIMIT_FORUM_POST", "10/h"),
     "demand_interest": env_str("RATE_LIMIT_DEMAND_INTEREST", "20/h"),
     # 1 manifestação por pessoa por demanda por dia (evita inflar o contador)
     "demand_interest_same": "1/d",
@@ -236,6 +244,10 @@ CORS_ALLOW_CREDENTIALS = False
 
 # Endereço do site; a raiz do Django redireciona para ele
 FRONTEND_URL = env_str("FRONTEND_URL", "http://localhost:3000")
+# O site (Next) repassa /api ao Django: os envios das contas chegam com a origem do site,
+# que precisa ser confiável para o CSRF aceitar o login e o cadastro.
+if FRONTEND_URL and FRONTEND_URL not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS = [*CSRF_TRUSTED_ORIGINS, FRONTEND_URL]
 
 # ---------------------------------------------------------------------------
 # Assistente de IA (RAG com Claude)

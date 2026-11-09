@@ -106,6 +106,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py configurar_perfis
 python manage.py seed_pced
 python manage.py createsuperuser
 python manage.py configurar_2fa SEU_USUARIO
@@ -154,6 +155,8 @@ A partir daí, depois de `git pull`, `git pull --rebase` ou da troca de branch, 
 `backend/requirements.txt` ou `frontend/package-lock.json` mudaram e, só nesse caso, roda
 sozinho o `pip install` (no `backend/.venv`) ou o `npm install`. Sem isso, um pacote novo no
 `requirements.txt` derruba o Django com `ModuleNotFoundError` até alguém instalar à mão.
+Se o pull trouxer migrações novas do banco, o gancho também roda `python manage.py migrate`
+(com o PostgreSQL ligado). Sem isso, as telas que usam tabelas novas respondem "Erro 500".
 
 ---
 
@@ -223,6 +226,42 @@ módulos, ritos regulatórios, tecnologias de screening e o termo jurídico, e v
 **cadastros de acesso RV** feitos pelo site. As mudanças aparecem no site em até
 **1 minuto** (o Next guarda o conteúdo em cache por 60 segundos para não consultar o
 Django a cada visita); depois disso, basta recarregar a página.
+
+### Contas da plataforma (login com senha)
+
+Quem usa o site cria uma conta com e-mail e senha (mínimo de 12 caracteres) em **Entrar →
+Criar conta**. O progresso da Minha Área (módulos, conquistas, histórico, perfil complementar)
+fica salvo na conta e aparece em qualquer navegador. Essas contas nunca entram no admin
+(não são "membros da equipe"). Erros de senha repetidos bloqueiam o login por 1 hora, como
+no admin.
+
+Em produção, o endereço do site (Vercel) precisa estar em `CSRF_TRUSTED_ORIGINS` (ou em
+`FRONTEND_URL`) no Render; sem isso, o login e o cadastro respondem "Sua sessão expirou".
+
+### Fóruns (com mediação)
+
+Em `/forum`, quem tem conta abre tópicos e responde. Tudo nasce **aguardando moderação** e só
+fica público depois de aprovado no admin em **Fóruns e colaboração** (ação "Aprovar e
+publicar"; ao recusar, preencha o motivo, que aparece para quem escreveu). A mediação pode
+fixar tópicos e destacar respostas. O texto enviado não é editável pela equipe.
+
+### Perfis da equipe (permissões por função)
+
+`python manage.py configurar_perfis` cria (ou atualiza) quatro perfis de acesso, cada um
+só com as permissões da sua função. O comando roda sozinho em cada deploy do Render.
+
+| Perfil | O que pode fazer no admin |
+|---|---|
+| **Moderador** | Moderar os fóruns e as demandas de colaboração; ler o conteúdo |
+| **Pesquisador** | Incluir e editar conteúdo científico, módulos e a base de conhecimento do assistente |
+| **Desenvolvedor** | Ler tudo, inclusive uso do assistente, cadastros e registro de ações (suporte) |
+| **Administrador** | Gerenciar conteúdo, termos e contas da equipe; ler cadastros e registro de ações |
+
+Para dar um perfil a alguém: **Usuários → (pessoa)**, marque **Membro da equipe** e escolha
+o grupo. Ninguém altera ou apaga cadastros de visitantes nem o **Registro de ações** (tudo
+que a equipe faz no admin fica gravado ali). Os **Indicadores da plataforma** (números
+agregados, sem dados pessoais) aparecem no topo do painel para Administrador e
+Desenvolvedor. Use superusuário só para manutenção.
 
 ### Screening de novos usos do subsolo
 
@@ -393,6 +432,7 @@ python manage.py index_knowledge
 | Login do admin responde "Account locked" / erro 429 | Bloqueio após 5 senhas erradas | Espere 1 hora ou rode `python manage.py axes_reset` |
 | Site mostra "Você atingiu o limite…" | Limites de uso das rotas públicas (proteção contra spam) | Espere o período indicado; os valores ficam no `.env` |
 | `relation "portal_field" does not exist` | Tabelas não criadas | `python manage.py migrate` e depois `python manage.py seed_pced` |
+| Cadastro da plataforma responde "Erro 500" e o Django mostra `column "tipo_conta" … does not exist` (ou outra coluna que não existe) | Migração nova ainda não aplicada no seu banco depois de um `git pull` | Em `backend`, com o ambiente ativado: `python manage.py migrate` e reinicie o Django |
 | Site abre, mas sem membros, campos ou módulos | Banco vazio | `python manage.py seed_pced` |
 | Mudança feita no admin não aparece no site | Cache de conteúdo do Next (60 s) | Espere 1 minuto e recarregue a página |
 | `No module named 'django'` | Ambiente virtual não ativado | `.venv\Scripts\Activate.ps1` dentro de `backend` |

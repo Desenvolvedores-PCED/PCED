@@ -222,18 +222,42 @@ export interface PcedData {
 export type RvProfile =
   "Estudante/Docente" | "Operador Independente" | "Pesquisador P&D" | "Fornecedor" | "Regulador";
 
+/** Tipo de conta do cadastro unificado: pessoa física ou representante de organização. */
+export type AccountType = "individual" | "institucional";
+
+/** Categorias de perfil do cadastro unificado (valores do back-end). */
+export type ProfileCategory =
+  "estudante" | "docente" | "pesquisador" | "profissional" | "empresa" | "orgao_publico" | "outro";
+
+export type EducationLevel = "tecnico" | "graduacao" | "especializacao" | "mestrado" | "doutorado";
+
 export interface RvAccessPayload {
   nome: string;
   email: string;
   instituicao: string;
   perfil?: RvProfile | "";
+  tipo_conta?: AccountType;
+  categoria?: ProfileCategory | "";
+  cargo?: string;
+  area_atuacao?: string;
+  curso?: string;
+  nivel_formacao?: EducationLevel | "";
+  pais?: string;
+  estado?: string;
+  /** Aceite do termo de uso e da política de privacidade (obrigatório). */
+  aceite_termos?: boolean;
   origem?: "pced" | "rv" | "index" | "";
 }
 
 export interface RvAccessResponse {
   id: number;
   nome: string;
-  perfil: RvProfile;
+  /** Rótulo da categoria escolhida (ou o perfil legado). */
+  perfil: string;
+  categoria?: ProfileCategory | "";
+  tipoConta?: AccountType;
+  /** Versão do termo aceito, registrada pelo servidor. */
+  termoVersao?: string;
 }
 
 export interface DemandInterestResponse {

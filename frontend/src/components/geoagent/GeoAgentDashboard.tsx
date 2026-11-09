@@ -44,6 +44,8 @@ import { ApiError } from "@/lib/api/ApiClient";
 import type { Field } from "@/types/api";
 import { useSessionUser } from "@/hooks/useSessionUser";
 import { usePlatform } from "@/components/platform/PlatformContext";
+import { CloseButton, Modal } from "@/components/modals/Modal";
+import { trackActivity } from "@/services/activityTracker";
 
 import {
   ParameterHeatmap,
@@ -533,6 +535,7 @@ function ReportButton({ meta, analysis, option, edited }: ReportButtonProps) {
           edited,
         });
         downloadFile(bytes, reportFileName(title), "application/pdf");
+        trackActivity("relatorio-agente");
         setStatus("done");
       } catch {
         setStatus("error");
@@ -568,6 +571,7 @@ function ReportButton({ meta, analysis, option, edited }: ReportButtonProps) {
 export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
   const user = useSessionUser();
   const { openAuth } = usePlatform();
+  const [showRegistrationInfo, setShowRegistrationInfo] = useState(false);
   const [meta, setMeta] = useState<GeoAgentMeta | null>(null);
   const [metaError, setMetaError] = useState<string | null>(null);
   const cases = useMemo(() => buildCases(fields, meta?.intervalos ?? []), [fields, meta]);
@@ -587,11 +591,10 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
   const selectCase = (id: string) => {
     const option = cases.byId.get(id);
     if (!option) return;
-    // Barreira de interface provisória: o cadastro atual é guardado apenas na sessão do navegador.
-    // Isso não é autenticação nem protege a API; a autorização real depende da Etapa 6 no backend.
+    // Antes de abrir o cadastro, explica por que a ferramenta avançada solicita identificação.
     // O acervo público e os casos existentes continuam disponíveis sem cadastro.
     if (id === HYPOTHETICAL && !user) {
-      openAuth();
+      setShowRegistrationInfo(true);
       return;
     }
     setCaseId(id);
@@ -848,6 +851,52 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
           <ReportButton meta={meta} analysis={analysis} option={selected} edited={edited} />
         </>
       )}
+
+      <Modal
+        open={showRegistrationInfo}
+        onClose={() => setShowRegistrationInfo(false)}
+        labelledBy="geo-registration-info-title"
+      >
+        <div className="modal-container modal-container-narrow">
+          <div className="modal-header">
+            <h3 id="geo-registration-info-title">Personalize sua análise geológica</h3>
+            <CloseButton onClick={() => setShowRegistrationInfo(false)} />
+          </div>
+          <div className="modal-body">
+            <p className="auth-intro">
+              O Agente Geológico permite testar um reservatório hipotético, informar propriedades próprias e
+              gerar uma análise individual. Para liberar essa etapa, precisamos identificar seu perfil
+              acadêmico ou profissional.
+            </p>
+            <ul className="geo-reading">
+              <li>Os casos e resultados públicos continuam disponíveis sem cadastro.</li>
+              <li>O cadastro identifica sua vinculação institucional e o contexto de uso da ferramenta.</li>
+              <li>
+                Após preencher seus dados, você poderá voltar à análise e experimentar valores próprios.
+              </li>
+            </ul>
+            <div className="geo-report-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setShowRegistrationInfo(false)}
+              >
+                Continuar explorando
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  setShowRegistrationInfo(false);
+                  window.setTimeout(() => openAuth("criar"), 0);
+                }}
+              >
+                Ir para o cadastro
+              </button>
+            </div>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

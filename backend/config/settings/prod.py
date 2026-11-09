@@ -8,7 +8,7 @@ Tudo aqui parte do princípio de que o site roda atrás de HTTPS. Valide com:
 Variáveis obrigatórias: DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, POSTGRES_PASSWORD.
 """
 
-from config.env import env_bool, env_int, env_list, env_required, env_str
+from config.env import env_bool, env_int, env_list, env_required
 
 from .base import *  # noqa: F403
 

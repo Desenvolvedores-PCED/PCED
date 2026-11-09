@@ -1,0 +1,19 @@
+{% extends "admin/index.html" %}
+{% comment %}
+Página inicial do admin com atalho para os indicadores da plataforma (Etapa 9), visível só
+para quem tem permissão de ver os cadastros.
+{% endcomment %}
+
+{% block content %}
+{% if perms.cadastros.view_rvaccessregistration %}
+<div class="module">
+  <h2>Acompanhamento</h2>
+  <table>
+    <tbody>
+      <tr><th scope="row"><a href="{% url 'admin-indicadores' %}">Indicadores da plataforma</a></th></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

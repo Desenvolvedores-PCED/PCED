@@ -12,17 +12,26 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import RedirectView
 
+from apps.core.indicators import indicators_view
+
 admin.site.site_header = "Administração PCED"
 admin.site.site_title = "PCED"
 
 urlpatterns = [
     # A raiz leva ao site (front-end)
     path("", RedirectView.as_view(url=settings.FRONTEND_URL, permanent=False), name="home"),
+    # Antes de admin.site.urls: a página fica dentro do endereço do admin, com o mesmo login (2FA)
+    path(
+        f"{settings.ADMIN_URL}indicadores/",
+        admin.site.admin_view(indicators_view),
+        name="admin-indicadores",
+    ),
     path(settings.ADMIN_URL, admin.site.urls),
     path("api/", include("apps.conteudo.api.urls")),
     path("api/", include("apps.cadastros.api.urls")),
     path("api/", include("apps.assistente.api.urls")),
     path("api/", include("apps.geoagent.api.urls")),
+    path("api/", include("apps.forum.api.urls")),
 ]
 
 if settings.DEBUG:

@@ -22,11 +22,18 @@ from ..services import DemandInterestService, RegistrationService
 @require_POST
 @api_errors
 def rv_access(request: HttpRequest) -> JsonResponse:
-    """Cadastro de acesso aos ambientes em RV. Devolve 201 com o nome e o perfil cadastrados."""
+    """Cadastro unificado da plataforma. Devolve 201 com o nome, o perfil e a versão do termo aceito."""
     payload = parse_json_body(request)
     registration = RegistrationService().register(payload, client_fingerprint(request))
     return JsonResponse(
-        {"id": registration.id, "nome": registration.nome, "perfil": registration.perfil},
+        {
+            "id": registration.id,
+            "nome": registration.nome,
+            "perfil": registration.get_categoria_display() or registration.perfil,
+            "categoria": registration.categoria,
+            "tipoConta": registration.tipo_conta,
+            "termoVersao": registration.termo_versao,
+        },
         status=201,
     )
 

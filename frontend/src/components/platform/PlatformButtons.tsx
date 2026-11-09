@@ -5,9 +5,11 @@
  * pequenos de cliente para que as seções em volta continuem sendo de servidor.
  */
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { useSessionUser } from "@/hooks/useSessionUser";
+import { ROUTES } from "@/lib/routes";
 import { firstName } from "@/lib/text";
 
 import { usePlatform } from "./PlatformContext";
@@ -32,7 +34,7 @@ export function LegalButton({ className, title, children }: ButtonProps) {
 export function AuthButton({ className, title, children }: ButtonProps) {
   const { openAuth } = usePlatform();
   return (
-    <button type="button" className={className} title={title} onClick={openAuth}>
+    <button type="button" className={className} title={title} onClick={() => openAuth("criar")}>
       {children}
     </button>
   );
@@ -46,18 +48,32 @@ function UserIcon() {
   );
 }
 
-/** Botão "Entrar" do cabeçalho; depois do cadastro, mostra o primeiro nome da pessoa. */
+/**
+ * Botão "Entrar" do cabeçalho. Depois do cadastro, mostra o primeiro nome da pessoa e leva
+ * à Área do aluno.
+ */
 export function HeaderAuthButton({ label = "Entrar" }: { label?: string }) {
   const { openAuth } = usePlatform();
   const user = useSessionUser();
+  if (user) {
+    return (
+      <Link
+        href={ROUTES.studentArea}
+        className="btn-auth-header btn-open-auth btn-cyan"
+        title={`Conectado como ${user.nome} — abrir Minha Área`}
+      >
+        <UserIcon /> <span className="auth-label">{firstName(user.nome)}</span>
+      </Link>
+    );
+  }
   return (
     <button
       type="button"
-      className={`btn-auth-header btn-open-auth${user ? " btn-cyan" : ""}`}
-      title={user ? `Conectado como ${user.nome}` : "Cadastrar ou entrar para acessar os ambientes em RV"}
-      onClick={openAuth}
+      className="btn-auth-header btn-open-auth"
+      title="Entrar ou criar sua conta na plataforma"
+      onClick={() => openAuth("entrar")}
     >
-      <UserIcon /> <span className="auth-label">{user ? firstName(user.nome) : label}</span>
+      <UserIcon /> <span className="auth-label">{label}</span>
     </button>
   );
 }

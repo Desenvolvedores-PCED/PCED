@@ -8,8 +8,10 @@ pontos (ex.: um formulário futuro no simulador 3D).
 
 from django.conf import settings
 from django.db.models import F
+from django.utils import timezone
 
 from apps.conteudo.models import CollaborationDemand
+from apps.conteudo.selectors import active_legal_instrument
 from apps.core.http import ApiError
 from apps.core.security.rate_limit import RateLimit, RateLimiter
 
@@ -18,7 +20,7 @@ from .models import RVAccessRegistration
 
 
 class RegistrationService:
-    """Cadastro de acesso aos ambientes em RV, com limite por visitante contra spam."""
+    """Cadastro unificado da plataforma, com aceite de termo e limite por visitante contra spam."""
 
     def __init__(self):
         self.limiter = RateLimiter("rv_access", RateLimit.parse(settings.RATE_LIMITS["rv_access"]))
@@ -36,7 +38,13 @@ class RegistrationService:
         if not form.is_valid():
             first_error = next(iter(form.errors.values()))[0]
             raise ApiError(first_error, status=400, errors=form.errors)
-        return form.save()
+        registration = form.save(commit=False)
+        # Registro do aceite: versão do termo ativo no servidor e data/hora do aceite
+        instrument = active_legal_instrument()
+        registration.termo_versao = instrument.versao if instrument else ""
+        registration.termo_aceito_em = timezone.now()
+        registration.save()
+        return registration
 
 
 class DemandInterestService:
