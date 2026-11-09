@@ -52,6 +52,7 @@ test("descarta valores guardados inválidos", () => {
     completedModules: [],
     accessDays: [],
     activities: [],
+    profile: { bio: "", interests: "", link: "" },
   });
 });
 
@@ -67,4 +68,23 @@ test("registra cada atividade uma vez por dia e conta o dia como acesso", () => 
     { type: "simulador-rv", day: "2026-11-08" },
   ]);
   expect(store.get("Ana").accessDays).toEqual(["2026-11-08"]);
+});
+
+test("o perfil complementar recusa links que não são https", () => {
+  const store = new LearningProgressStore(memoryStorage());
+
+  store.setProfile("Ana", { bio: "  Geóloga  ", interests: "CCUS", link: "javascript:alert(1)" });
+  expect(store.get("Ana").profile).toEqual({ bio: "Geóloga", interests: "CCUS", link: "" });
+
+  store.setProfile("Ana", { bio: "", interests: "", link: "https://lattes.cnpq.br/123" });
+  expect(store.get("Ana").profile.link).toBe("https://lattes.cnpq.br/123");
+});
+
+test("apagar o progresso volta ao estado inicial", () => {
+  const store = new LearningProgressStore(memoryStorage());
+  store.toggleModule("Ana", "m1");
+
+  store.clear("Ana");
+
+  expect(store.get("Ana").completedModules).toEqual([]);
 });

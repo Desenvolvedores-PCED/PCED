@@ -26,7 +26,7 @@ test("sem cadastro, convida a se cadastrar", () => {
   renderDashboard();
 
   expect(screen.getByRole("button", { name: "Fazer cadastro" })).not.toBeNull();
-  expect(screen.queryByRole("tablist")).toBeNull();
+  expect(screen.queryByRole("navigation")).toBeNull();
 });
 
 test("com cadastro, registra o progresso marcado nos módulos", () => {
@@ -36,10 +36,21 @@ test("com cadastro, registra o progresso marcado nos módulos", () => {
   expect(screen.getByText("Teste Aluno Painel")).not.toBeNull();
   expect(screen.getByText(/de 2 módulos estudados/)).not.toBeNull();
 
-  fireEvent.click(screen.getByRole("tab", { name: "Módulos" }));
+  fireEvent.click(screen.getByRole("button", { name: "Módulos" }));
   fireEvent.click(screen.getAllByRole("checkbox", { name: "Estudado" })[0]!);
-  fireEvent.click(screen.getByRole("tab", { name: "Visão geral" }));
+  fireEvent.click(screen.getByRole("button", { name: "Visão geral" }));
 
   expect(screen.getByText(/de 2 módulos estudados/).textContent).toBe("1 de 2 módulos estudados");
   expect(screen.getByText(/dia de acesso registrado/).textContent).toBe("1 dia de acesso registrado");
+});
+
+test("o menu lateral leva às configurações e permite sair", () => {
+  sessionUserStore().signIn({ nome: "Teste Aluno Config", perfil: "Docente" });
+  renderDashboard();
+
+  fireEvent.click(screen.getByRole("button", { name: "Configurações" }));
+  expect(screen.getByRole("heading", { name: "Perfil complementar (opcional)" })).not.toBeNull();
+
+  fireEvent.click(screen.getAllByRole("button", { name: /Sair/ })[0]!);
+  expect(screen.getByRole("button", { name: "Fazer cadastro" })).not.toBeNull();
 });

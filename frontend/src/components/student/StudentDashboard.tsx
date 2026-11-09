@@ -3,8 +3,8 @@
 /**
  * Painel pessoal da Área do aluno (Etapas 7 e 8 do documento orientador).
  *
- * Modular, em abas, para não concentrar tudo numa tela: visão geral, módulos, conquistas,
- * ferramentas e histórico. Só mostra o que existe de fato: o perfil da sessão, os módulos
+ * Modular, com menu lateral (no celular, uma barra rolável no topo), para não concentrar tudo
+ * numa tela: visão geral, módulos, conquistas, ferramentas, histórico e configurações. Só mostra o que existe de fato: o perfil da sessão, os módulos
  * temáticos vindos da API e o progresso registrado neste navegador (módulos marcados, dias de
  * acesso e atividades práticas feitas nas ferramentas). Desafios e fóruns aparecem como
  * próximas etapas, sem dados simulados.
@@ -27,49 +27,21 @@ import { useSessionUser } from "@/hooks/useSessionUser";
 import { ROUTES } from "@/lib/routes";
 import { initials } from "@/lib/text";
 import { learningProgressStore, localDay } from "@/services/LearningProgressStore";
+import { sessionUserStore } from "@/services/SessionUserStore";
 import type { ThematicModule } from "@/types/api";
 
-type Tab = "geral" | "modulos" | "conquistas" | "ferramentas" | "historico";
+import { StudentSettings } from "./StudentSettings";
+import { StudentTools } from "./StudentTools";
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "geral", label: "Visão geral" },
-  { id: "modulos", label: "Módulos" },
-  { id: "conquistas", label: "Conquistas" },
-  { id: "ferramentas", label: "Ferramentas" },
-  { id: "historico", label: "Histórico" },
-];
+type Section = "geral" | "modulos" | "conquistas" | "ferramentas" | "historico" | "configuracoes";
 
-const TOOLS = [
-  {
-    href: ROUTES.simulator,
-    icon: "🥽",
-    title: "Ambientes em RV",
-    desc: "Gêmeos digitais de Quiambina e Fazenda Mamoeiro.",
-  },
-  {
-    href: `${ROUTES.platform}#screening`,
-    icon: "🧪",
-    title: "Screening Multicritério",
-    desc: "Avalie novos usos do subsolo com pesos e filtros Go/No-Go.",
-  },
-  {
-    href: `${ROUTES.platform}#agente-geologico`,
-    icon: "🤖",
-    title: "Agente Geológico",
-    desc: "Predição de propriedades e relatório técnico preliminar.",
-  },
-  {
-    href: ROUTES.regulatory,
-    icon: "⚖️",
-    title: "Regulação ANP",
-    desc: "Ciclo regulatório de E&P em módulos e fluxogramas.",
-  },
-  {
-    href: `${ROUTES.platform}#mapa-bacia`,
-    icon: "🗺️",
-    title: "Mapa da Bacia",
-    desc: "Campos terrestres da Bacia do Recôncavo.",
-  },
+const SECTIONS: { id: Section; label: string; icon: string }[] = [
+  { id: "geral", label: "Visão geral", icon: "🏠" },
+  { id: "modulos", label: "Módulos", icon: "📘" },
+  { id: "conquistas", label: "Conquistas", icon: "🏅" },
+  { id: "ferramentas", label: "Ferramentas", icon: "🧰" },
+  { id: "historico", label: "Histórico", icon: "🕘" },
+  { id: "configuracoes", label: "Configurações", icon: "⚙️" },
 ];
 
 const UPCOMING = ["Exercícios e questões", "Desafios propostos", "Fóruns e colaboração"];
@@ -96,7 +68,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
   const { openAuth } = usePlatform();
   const user = useSessionUser();
   const progress = useLearningProgress(user?.nome ?? null);
-  const [tab, setTab] = useState<Tab>("geral");
+  const [tab, setTab] = useState<Section>("geral");
 
   useEffect(() => {
     if (user) learningProgressStore().recordAccess(user.nome);
@@ -136,36 +108,54 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
   const badges = achievements(progress, known, today);
   const unlocked = badges.filter((badge) => badge.unlocked).length;
 
+  const current = SECTIONS.find((item) => item.id === tab) ?? SECTIONS[0]!;
+
   return (
-    <>
-      <section className="card-glass student-profile">
-        <div className="student-avatar" aria-hidden="true">
-          {initials(user.nome)}
+    <div className="student-layout">
+      <aside className="card-glass student-sidebar">
+        <div className="student-profile">
+          <div className="student-avatar" aria-hidden="true">
+            {initials(user.nome)}
+          </div>
+          <div className="student-profile-copy">
+            <h2 className="student-name">{user.nome}</h2>
+            {user.perfil && <p className="student-role">{user.perfil}</p>}
+            <span className="student-points-chip">
+              {points.total} {points.total === 1 ? "ponto" : "pontos"}
+            </span>
+          </div>
         </div>
-        <div>
-          <h2 className="student-name">{user.nome}</h2>
-          {user.perfil && <p className="student-role">{user.perfil}</p>}
-        </div>
-      </section>
 
-      <div className="student-tabs" role="tablist" aria-label="Seções da área pessoal">
-        {TABS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={`tab-${item.id}`}
-            aria-selected={tab === item.id}
-            aria-controls={`painel-${item.id}`}
-            className={`student-tab${tab === item.id ? " active" : ""}`}
-            onClick={() => setTab(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+        <nav aria-label="Seções da área pessoal">
+          <ul className="student-menu">
+            {SECTIONS.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={`student-menu-item${tab === item.id ? " active" : ""}`}
+                  aria-current={tab === item.id ? "page" : undefined}
+                  onClick={() => setTab(item.id)}
+                >
+                  <span aria-hidden="true">{item.icon}</span>
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <div role="tabpanel" id={`painel-${tab}`} aria-labelledby={`tab-${tab}`} className="student-panel">
+        <button
+          type="button"
+          className="student-menu-item student-signout"
+          onClick={() => sessionUserStore().signOut()}
+        >
+          <span aria-hidden="true">↩</span>
+          Sair
+        </button>
+      </aside>
+
+      <div className="student-content">
+        <h2 className="student-section-title">{current.label}</h2>
         {tab === "geral" && (
           <div className="student-grid">
             <div className="card-glass student-card">
@@ -189,7 +179,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
             <div className="card-glass student-card">
               <h3 className="student-card-title">Pontuação</h3>
               <p className="student-metric">
-                <strong>{points.total}</strong> pontos
+                <strong>{points.total}</strong> {points.total === 1 ? "ponto" : "pontos"}
               </p>
               <p className="student-card-detail">
                 {unlocked} de {badges.length} conquistas
@@ -287,20 +277,9 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
           </>
         )}
 
-        {tab === "ferramentas" && (
-          <div className="platform-hub-grid">
-            {TOOLS.map((tool) => (
-              <Link key={tool.title} href={tool.href} className="platform-hub-card">
-                <span className="platform-hub-icon" aria-hidden="true">
-                  {tool.icon}
-                </span>
-                <h3 className="platform-hub-title">{tool.title}</h3>
-                <p className="platform-hub-desc">{tool.desc}</p>
-                <span className="platform-hub-link">Abrir →</span>
-              </Link>
-            ))}
-          </div>
-        )}
+        {tab === "ferramentas" && <StudentTools />}
+
+        {tab === "configuracoes" && <StudentSettings user={user} profile={progress.profile} />}
 
         {tab === "historico" &&
           (progress.accessDays.length ? (
@@ -324,12 +303,12 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
           ) : (
             <p className="empty-state">Nenhum acesso registrado ainda.</p>
           ))}
-      </div>
 
-      <p className="student-note">
-        Seu progresso fica salvo neste navegador. Com o login por senha, ele passará a acompanhar sua conta em
-        qualquer dispositivo.
-      </p>
-    </>
+        <p className="student-note">
+          Seu progresso fica salvo neste navegador. Com o login por senha, ele passará a acompanhar sua conta
+          em qualquer dispositivo.
+        </p>
+      </div>
+    </div>
   );
 }

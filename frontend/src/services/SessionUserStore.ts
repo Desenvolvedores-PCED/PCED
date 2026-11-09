@@ -47,6 +47,17 @@ export class SessionUserStore {
     this.listeners.forEach((listener) => listener());
   }
 
+  /** Encerra a sessão deste navegador. */
+  signOut(): void {
+    try {
+      this.storage?.removeItem(STORAGE_KEY);
+    } catch {
+      // Sem armazenamento: basta limpar a memória
+    }
+    this.cached = null;
+    this.listeners.forEach((listener) => listener());
+  }
+
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
     return () => {

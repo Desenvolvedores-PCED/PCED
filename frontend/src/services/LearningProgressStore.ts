@@ -16,6 +16,14 @@ export interface ActivityRecord {
   day: string;
 }
 
+/** Informações complementares e opcionais do perfil, editadas em Configurações. */
+export interface ProfileDetails {
+  bio: string;
+  interests: string;
+  /** Link profissional (LinkedIn, Lattes, página institucional); só https. */
+  link: string;
+}
+
 export interface LearningProgress {
   /** ids dos módulos temáticos marcados como estudados. */
   completedModules: string[];
@@ -23,6 +31,7 @@ export interface LearningProgress {
   accessDays: string[];
   /** Atividades práticas, uma por tipo e por dia, da mais recente à mais antiga. */
   activities: ActivityRecord[];
+  profile: ProfileDetails;
 }
 
 const PREFIX = "pced_progress:";
@@ -37,7 +46,36 @@ const ACTIVITY_TYPES: ReadonlySet<string> = new Set<ActivityType>([
   "relatorio-agente",
 ]);
 
-export const EMPTY_PROGRESS: LearningProgress = { completedModules: [], accessDays: [], activities: [] };
+export const EMPTY_PROFILE: ProfileDetails = { bio: "", interests: "", link: "" };
+
+export const EMPTY_PROGRESS: LearningProgress = {
+  completedModules: [],
+  accessDays: [],
+  activities: [],
+  profile: EMPTY_PROFILE,
+};
+
+/** Limites dos campos do perfil complementar. */
+export const PROFILE_LIMITS = { bio: 400, interests: 200, link: 300 } as const;
+
+/** Aceita só endereços https válidos (evita javascript: e afins). */
+export function isSafeLink(value: string): boolean {
+  if (!value) return true;
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function cleanProfile(value: unknown): ProfileDetails {
+  if (!value || typeof value !== "object") return EMPTY_PROFILE;
+  const raw = value as Record<string, unknown>;
+  const text = (key: keyof ProfileDetails) =>
+    typeof raw[key] === "string" ? (raw[key] as string).trim().slice(0, PROFILE_LIMITS[key]) : "";
+  const link = text("link");
+  return { bio: text("bio"), interests: text("interests"), link: isSafeLink(link) ? link : "" };
+}
 
 function safeLocalStorage(): Storage | null {
   try {
@@ -114,6 +152,23 @@ export class LearningProgressStore {
     this.write(userName, { ...current, activities });
   }
 
+  /** Atualiza o perfil complementar (valores limpos e limitados). */
+  setProfile(userName: string, profile: ProfileDetails): void {
+    this.write(userName, { ...this.get(userName), profile: cleanProfile(profile) });
+  }
+
+  /** Apaga todo o progresso desta pessoa neste navegador. */
+  clear(userName: string): void {
+    const key = progressKey(userName);
+    try {
+      this.storage?.removeItem(key);
+    } catch {
+      // Sem armazenamento: basta limpar a memória
+    }
+    this.cache.set(key, EMPTY_PROGRESS);
+    this.listeners.forEach((listener) => listener());
+  }
+
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
     return () => {
@@ -137,11 +192,12 @@ export class LearningProgressStore {
     try {
       const parsed: unknown = JSON.parse(this.storage?.getItem(key) ?? "null");
       if (!parsed || typeof parsed !== "object") return EMPTY_PROGRESS;
-      const { completedModules, accessDays, activities } = parsed as Record<string, unknown>;
+      const { completedModules, accessDays, activities, profile } = parsed as Record<string, unknown>;
       return {
         completedModules: isStringArray(completedModules) ? completedModules : [],
         accessDays: isStringArray(accessDays) ? accessDays.slice(0, MAX_DAYS) : [],
         activities: Array.isArray(activities) ? activities.filter(isActivity).slice(0, MAX_ACTIVITIES) : [],
+        profile: cleanProfile(profile),
       };
     } catch {
       return EMPTY_PROGRESS;

@@ -93,7 +93,6 @@ export function PlatformFooter() {
           <div className="footer-col">
             <h4>Governança Institucional</h4>
             <ul>
-              <li>UFBA — Proponente Acadêmica</li>
               <li>SENAI CIMATEC — P&amp;D Tecnológico</li>
               <li>ANP — Agência Reguladora</li>
               <li>FAPESB — Governo da Bahia</li>

@@ -3,7 +3,7 @@
  */
 
 import { POINTS, achievements, bestStreak, currentStreak, score } from "@/domain/learning/gamification";
-import { EMPTY_PROGRESS, type LearningProgress } from "@/services/LearningProgressStore";
+import { EMPTY_PROFILE, EMPTY_PROGRESS, type LearningProgress } from "@/services/LearningProgressStore";
 
 const MODULES = new Set(["m1", "m2", "m3", "m4"]);
 
@@ -29,6 +29,7 @@ test("a pontuação valoriza estudo e prática acima do acesso", () => {
     completedModules: ["m1", "m2", "removido"],
     accessDays: ["2026-11-08", "2026-11-07"],
     activities: [{ type: "simulador-rv", day: "2026-11-08" }],
+    profile: EMPTY_PROFILE,
   };
 
   expect(score(progress, MODULES)).toEqual({
@@ -54,6 +55,7 @@ test("conquistas dependem de ações registradas", () => {
         { type: "relatorio-screening", day: "2026-11-08" },
         { type: "relatorio-agente", day: "2026-11-07" },
       ],
+      profile: EMPTY_PROFILE,
     }),
   ).toEqual(["primeiro-modulo", "metade-modulos", "analista", "constancia-3"]);
 });
