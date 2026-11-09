@@ -20,10 +20,10 @@ import { toAssetId } from "@/domain/simulator/assets";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Simulador RV 3D — Quiambina & Fazenda Mamoeiro",
+  title: "Simulador RV 3D — Bombeio Mecânico & Estação de Gás",
   description:
-    "Ambientes Virtuais Imersivos do PCED: Bombeio Mecânico em Quiambina com Carta Dinamométrica e " +
-    "Estação de Gás de Fazenda Mamoeiro.",
+    "Ambientes Virtuais Imersivos do PCED: Bombeio Mecânico com Carta Dinamométrica e " +
+    "Estação de Gás Natural de alta pressão.",
 };
 
 export default async function SimulatorPage({ searchParams }: PageProps<"/simulador">) {

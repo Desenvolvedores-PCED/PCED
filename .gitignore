@@ -21,3 +21,6 @@ backend/media/
 # Backups locais de banco de dados (manter fora do versionamento)
 backend/*.dump
 backend/*.backup
+
+# Backups gerados por deploy/backup.sh no servidor
+backups/

@@ -50,8 +50,9 @@ As chamadas a `/api` chegam ao Django **pelo servidor Next** (rewrites). O Next 
 não existe; ele **não acrescenta** o próprio salto. Consequências para `TRUSTED_PROXY_COUNT`
 (o Django lê o N-ésimo endereço contando do fim):
 
-- **Next atrás de um balanceador que acrescenta o IP do visitante** (caso do App Hosting /
-  Cloud Run): conte só os proxies na frente do Next que acrescentam endereços. Confira o
+- **Next atrás do Caddy** (`docker-compose.prod.yml`): use `1` (já é o valor do compose). O
+  Caddy descarta o `X-Forwarded-For` enviado pelo visitante e grava só o IP real.
+- **Next atrás de outro balanceador que acrescenta o IP do visitante**: conte só os proxies na frente do Next que acrescentam endereços. Confira o
   formato do cabeçalho do provedor (há balanceadores que acrescentam também o próprio IP:
   aí o valor é 2).
 - **Next exposto direto à internet**: use `0`. Qualquer valor maior deixaria o visitante
@@ -75,7 +76,7 @@ Os limites de uso (cadastro RV, interesse, assistente) e o bloqueio do admin dep
 - [ ] 2FA configurado para cada usuário do admin (`python manage.py configurar_2fa <usuario>`)
 - [ ] `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY` definidos
 - [ ] `TRUSTED_PROXY_COUNT` conferido com o formato real do `X-Forwarded-For` (seção "IP do visitante atrás do Next")
-- [ ] `BACKEND_URL` e `SITE_URL` definidos no `frontend/apphosting.yaml` (build e execução)
+- [ ] `DOMAIN` definido no `.env` do servidor (o compose deriva `SITE_URL`, hosts e origens)
 - [ ] `python manage.py createcachetable` executado
 - [ ] `python manage.py check --deploy` sem avisos
 - [ ] Limite de gasto mensal e alertas configurados no Console da Anthropic

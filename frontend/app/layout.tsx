@@ -52,7 +52,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     // O ThemeStore pode trocar o tema depois (escolha do usuário ou mudança do sistema)
-    <html lang="pt-BR" className={fontVariables} data-theme={theme} suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={fontVariables}
+      data-theme={theme}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>{children}</body>
     </html>
   );

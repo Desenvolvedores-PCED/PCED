@@ -142,7 +142,7 @@ test.describe("plataforma", () => {
 
   test("assistente responde (IA ou trechos da base) em streaming", async ({ page }) => {
     await page.getByRole("button", { name: "Assistente IA" }).click();
-    await page.getByRole("button", { name: "Qual o BSW médio de Quiambina?" }).click();
+    await page.getByRole("button", { name: "Como funciona o bombeio mecânico?" }).click();
     const answer = page.locator("#aiChatDrawer .ai-msg-bot").nth(-1);
     await expect(answer.locator(".ai-typing")).toHaveCount(0, { timeout: 30_000 });
     await expect(answer).not.toHaveClass(/ai-msg-error/);
@@ -153,13 +153,19 @@ test.describe("plataforma", () => {
 test.describe("simulador", () => {
   test("abre no ativo da URL e troca de cenário", async ({ page, problems }) => {
     await page.goto("/simulador?campo=mamoeiro");
-    await expect(page.locator(".sim-asset-title")).toHaveText(/Fazenda Mamoeiro/);
+    await expect(page.locator(".sim-asset-title")).toHaveText(/Estação de Gás Natural/);
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/PSI$/);
-    await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
+    await expect(page.locator(".sim-game-frame")).toHaveAttribute(
+      "src",
+      /84557ca0-28a0-4003-8cc1-89d971a633c8/,
+    );
 
     await page.getByLabel("Campo base simulado").selectOption("quiambina");
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/lbs$/);
-    await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
+    await expect(page.locator(".sim-game-frame")).toHaveAttribute(
+      "src",
+      /25118827-ebd9-4f85-a701-2615ad9b2d48/,
+    );
     await page.getByRole("button", { name: "Cenário: Haste Partida" }).click();
     await expect(page.locator(".hud-metric-val").first()).toHaveText("2200 lbs");
 

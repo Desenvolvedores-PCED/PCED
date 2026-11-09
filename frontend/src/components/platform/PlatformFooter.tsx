@@ -72,6 +72,9 @@ export function PlatformFooter() {
               <li>
                 <Link href={ROUTES.forum}>Fóruns</Link>
               </li>
+              <li>
+                <Link href={ROUTES.challenges}>Desafios</Link>
+              </li>
             </ul>
           </div>
 
@@ -79,10 +82,10 @@ export function PlatformFooter() {
             <h4>Ambientes em RV</h4>
             <ul>
               <li>
-                <Link href={simulatorUrl("quiambina")}>Quiambina (Bombeio Mecânico)</Link>
+                <Link href={simulatorUrl("quiambina")}>Bombeio Mecânico (Óleo)</Link>
               </li>
               <li>
-                <Link href={simulatorUrl("mamoeiro")}>Fazenda Mamoeiro (Gás Natural)</Link>
+                <Link href={simulatorUrl("mamoeiro")}>Estação de Gás Natural</Link>
               </li>
               <li>
                 <AuthButton className="footer-link-button">Cadastrar Perfil RV</AuthButton>

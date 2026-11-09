@@ -12,6 +12,7 @@ import "server-only";
 import { connection } from "next/server";
 
 import { backendUrl } from "@/lib/env";
+import type { ChallengePanel } from "@/services/ChallengeService";
 import type { PcedData } from "@/types/api";
 
 import { ApiClient, ApiError } from "./ApiClient";
@@ -38,5 +39,19 @@ export async function loadSiteContent(): Promise<ContentResult> {
     const message = err instanceof ApiError ? err.message : "Falha ao consultar o servidor de dados.";
     console.error("Falha ao carregar /api/pced-data/:", err);
     return { ok: false, error: message };
+  }
+}
+
+/**
+ * Painel dos desafios da página inicial (GET /api/desafios/painel/). Devolve null se o Django
+ * não responder: a página mostra o aviso no próprio painel, sem derrubar o resto.
+ */
+export async function loadChallengePanel(): Promise<ChallengePanel | null> {
+  await connection();
+  try {
+    return await serverClient().get<ChallengePanel>("/desafios/painel/");
+  } catch (err) {
+    console.error("Falha ao carregar /api/desafios/painel/:", err);
+    return null;
   }
 }

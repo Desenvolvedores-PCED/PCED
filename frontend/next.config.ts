@@ -36,6 +36,8 @@ const PROJECT_ROOT = process.cwd();
 const nextConfig: NextConfig = {
   turbopack: { root: PROJECT_ROOT },
   outputFileTracingRoot: PROJECT_ROOT,
+  // Gera .next/standalone (servidor Node enxuto) usado pela imagem Docker (frontend/Dockerfile)
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   // As rotas do Django terminam em "/" (ex.: /api/rv-access/). Sem isto, o Next tiraria a

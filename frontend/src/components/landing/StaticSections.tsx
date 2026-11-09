@@ -1,12 +1,14 @@
 /**
  * Seções de texto fixo da landing (componentes de servidor): Sobre, Bacia do Recôncavo,
- * Tecnologias e Ferramentas e a chamada final.
+ * Tecnologias e Ferramentas, Metodologia e a chamada final.
  */
 
 /* eslint-disable @next/next/no-img-element -- next/image usa estilo inline, bloqueado pela CSP */
 
 import Link from "next/link";
 
+import { ACTIVITY_LABELS, POINTS, STREAK_TIERS } from "@/domain/learning/gamification";
+import { ROUTES } from "@/lib/routes";
 import { staggerClass } from "@/lib/stagger";
 
 const VALUES = [
@@ -65,7 +67,7 @@ const TECH_CARDS = [
     title: "Realidade Virtual (RV)",
     summary: "Gêmeos digitais 3D interativos para formação prática e simulação operacional.",
     description:
-      "Ambientes virtuais fidedignos dos campos terrestres de Quiambina (Bombeio Mecânico com Carta Dinamométrica ao vivo) e Fazenda Mamoeiro (Estação de Gás de alta pressão), permitindo treinar e injetar falhas sem risco físico.",
+      "Ambientes virtuais fidedignos de campos terrestres, com Bombeio Mecânico (Carta Dinamométrica ao vivo) e Estação de Gás de alta pressão, permitindo treinar e injetar falhas sem risco físico.",
     cta: "Abrir simuladores RV",
   },
   {
@@ -128,11 +130,11 @@ export function AboutSection() {
           <span className="section-tag tag-amber">Quem somos</span>
           <h2 className="landing-title">Um campo escola sem cercas, aberto a quem quer aprender</h2>
           <p className="landing-lead">
-            O Campo Escola Digital (PCED) é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne
-            instituições de ensino, centros de pesquisa e operadoras da indústria para transformar dados
-            reais, modelos computacionais e experiência de campo em conhecimento acessível sobre os campos
-            maduros terrestres (onshore) da Bacia do Recôncavo, impulsionando a inovação, a formação técnica
-            de excelência e a transição energética.
+            O Campo Escola Digital (PCED) é uma iniciativa de <strong>George Camara</strong>, docente do SENAI
+            CIMATEC, e reúne instituições de ensino, centros de pesquisa e operadoras da indústria para
+            transformar dados reais, modelos computacionais e experiência de campo em conhecimento acessível
+            sobre os campos maduros terrestres (onshore) da Bacia do Recôncavo, impulsionando a inovação, a
+            formação técnica de excelência e a transição energética.
           </p>
           <ul className="value-list">
             {VALUES.map((value) => (
@@ -244,6 +246,76 @@ export function TechnologiesSection() {
 }
 
 export const PlatformFeatures = TechnologiesSection;
+
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * Passos da metodologia. Os números vêm das regras de gamificação da Minha Área
+ * (domain/learning/gamification.ts), para o texto nunca divergir do que a plataforma calcula.
+ * Os desafios ainda não somam pontos: quando a equipe definir essa regra, atualizar aqui.
+ */
+const METHOD_STEPS = [
+  {
+    icon: "🧭",
+    title: "Aprender fazendo",
+    text: "A formação combina trilhas de módulos, dados reais da Bacia do Recôncavo e prática nos simuladores RV, no screening de tecnologias e nos agentes inteligentes.",
+  },
+  {
+    icon: "⭐",
+    title: "Pontuação transparente",
+    text:
+      `Cada módulo estudado vale ${plural(POINTS.module, "ponto", "pontos")}; cada atividade prática ` +
+      `(${Object.values(ACTIVITY_LABELS).map(lowerFirst).join(", ")}) vale ${plural(POINTS.activity, "ponto", "pontos")}; ` +
+      `cada dia de acesso vale ${plural(POINTS.accessDay, "ponto", "pontos")}. O estudo e a prática valem mais do que o simples acesso.`,
+  },
+  {
+    icon: "🏅",
+    title: "Conquistas por níveis",
+    text:
+      `Sequências de dias seguidos (de ${STREAK_TIERS[0]?.target} a ${STREAK_TIERS.at(-1)?.target} dias), ` +
+      "trilha de módulos concluída, relatórios emitidos e sessões no campo virtual rendem emblemas. Todas as regras ficam visíveis na Minha Área.",
+  },
+  {
+    icon: "🎯",
+    title: "Desafios reais",
+    text: "Empresas e instituições lançam desafios com etapas e prazos. Você confirma a participação, acompanha o cronograma e envia a sua resolução pelo meio definido em cada desafio.",
+  },
+];
+
+export function MethodologySection() {
+  return (
+    <section id="metodologia" className="landing-section">
+      <div className="container">
+        <header className="landing-section-header reveal">
+          <span className="section-tag tag-emerald">Metodologia</span>
+          <h2 className="landing-title">Aprender jogando, com problemas de verdade</h2>
+          <p className="landing-lead">
+            A plataforma usa <strong>gamificação</strong> para dar ritmo à formação: cada passo de estudo e de
+            prática soma pontos, desbloqueia conquistas e prepara você para os desafios propostos pela
+            indústria.
+          </p>
+        </header>
+        <div className="research-grid">
+          {METHOD_STEPS.map((step, i) => (
+            <article key={step.title} className={`research-card ${staggerClass(i)}`}>
+              <span className="research-icon" aria-hidden="true">
+                {step.icon}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="section-cta reveal">
+          <Link href={ROUTES.studentArea} className="btn btn-outline">
+            Acompanhar meu progresso <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function ResearchSection() {
   return (

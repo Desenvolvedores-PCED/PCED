@@ -6,39 +6,17 @@ sai da API. Textos passam pelas mesmas defesas dos cadastros (caracteres de cont
 fórmulas de planilha) e têm limite de tamanho.
 """
 
-import re
-
 from django.conf import settings
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
 
 from apps.core.http import ApiError
 from apps.core.security.rate_limit import RateLimit, RateLimiter
+from apps.core.text import clean_text as _text
 
 from .models import Moderation, Reply, Topic
 
 PAGE_SIZE = 20
-_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
-_FORMULA_PREFIXES = ("=", "+", "-", "@")
-
-
-def _text(value, label: str, *, min_len: int, max_len: int, single_line: bool = False) -> str:
-    text = str(value or "")
-    if _CONTROL.search(text):
-        raise ApiError(f"{label} contém caracteres inválidos.")
-    text = (
-        " ".join(text.split())
-        if single_line
-        else "\n".join(line.rstrip() for line in text.strip().splitlines())
-    )
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    if len(text) < min_len:
-        raise ApiError(f"{label} precisa ter pelo menos {min_len} caracteres.")
-    if len(text) > max_len:
-        raise ApiError(f"{label} pode ter no máximo {max_len} caracteres.")
-    if text.startswith(_FORMULA_PREFIXES):
-        raise ApiError(f"{label} não pode começar com {text[0]}.")
-    return text
 
 
 def author_name(user) -> str:

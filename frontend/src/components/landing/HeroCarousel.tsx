@@ -50,14 +50,14 @@ const SLIDES: Slide[] = [
   },
   {
     image: "/assets/images/quiambina_field.jpg",
-    eyebrow: "Simulador RV • Quiambina",
+    eyebrow: "Simulador RV • Bombeio Mecânico",
     title: "Treine com bombeio mecânico em 3D",
     text: "Ajuste SPM e curso, acompanhe a carta dinamométrica ao vivo e injete falhas operacionais sem nenhum risco.",
     actions: [{ href: "/simulador?campo=quiambina", label: "Abrir simulador" }],
   },
   {
     image: "/assets/images/fazenda_mamoeiro.jpg",
-    eyebrow: "Simulador RV • Fazenda Mamoeiro",
+    eyebrow: "Simulador RV • Estação de Gás",
     title: "Uma estação de gás natural na palma da mão",
     text: "Manifold, separadores e compressores modelados para formação técnica e análise de cenários.",
     actions: [{ href: "/simulador?campo=mamoeiro", label: "Visitar a estação" }],
@@ -67,7 +67,7 @@ const SLIDES: Slide[] = [
     alt: "Laboratório de Pesquisa e Gêmeos Digitais Onshore no SENAI CIMATEC",
     eyebrow: "SENAI CIMATEC • Inovação e Pesquisa Onshore",
     title: "Tecnologia e ciência aplicada na Bahia",
-    text: "Uma iniciativa do SENAI CIMATEC que une docentes, pesquisadores e estudantes a operadoras de campos terrestres e reguladores.",
+    text: "Uma iniciativa de George Camara, docente do SENAI CIMATEC, que une docentes, pesquisadores e estudantes a operadoras de campos terrestres e reguladores.",
     actions: [{ href: "#equipe", label: "Conhecer a equipe" }],
   },
 ];
