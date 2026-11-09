@@ -106,6 +106,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py configurar_perfis
 python manage.py seed_pced
 python manage.py createsuperuser
 python manage.py configurar_2fa SEU_USUARIO
@@ -223,6 +224,24 @@ módulos, ritos regulatórios, tecnologias de screening e o termo jurídico, e v
 **cadastros de acesso RV** feitos pelo site. As mudanças aparecem no site em até
 **1 minuto** (o Next guarda o conteúdo em cache por 60 segundos para não consultar o
 Django a cada visita); depois disso, basta recarregar a página.
+
+### Perfis da equipe (permissões por função)
+
+`python manage.py configurar_perfis` cria (ou atualiza) quatro perfis de acesso, cada um
+só com as permissões da sua função. O comando roda sozinho em cada deploy do Render.
+
+| Perfil | O que pode fazer no admin |
+|---|---|
+| **Moderador** | Acompanhar e editar demandas e respostas de colaboração; ler o conteúdo |
+| **Pesquisador** | Incluir e editar conteúdo científico, módulos e a base de conhecimento do assistente |
+| **Desenvolvedor** | Ler tudo, inclusive uso do assistente, cadastros e registro de ações (suporte) |
+| **Administrador** | Gerenciar conteúdo, termos e contas da equipe; ler cadastros e registro de ações |
+
+Para dar um perfil a alguém: **Usuários → (pessoa)**, marque **Membro da equipe** e escolha
+o grupo. Ninguém altera ou apaga cadastros de visitantes nem o **Registro de ações** (tudo
+que a equipe faz no admin fica gravado ali). Os **Indicadores da plataforma** (números
+agregados, sem dados pessoais) aparecem no topo do painel para Administrador e
+Desenvolvedor. Use superusuário só para manutenção.
 
 ### Screening de novos usos do subsolo
 

@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% comment %}Indicadores agregados da plataforma (Etapa 9). Sem dados pessoais.{% endcomment %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Início</a> › Indicadores da plataforma
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <div class="module">
+    <h2>Cadastros</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Total de cadastros</th><td>{{ registrations_total }}</td></tr>
+        <tr><th scope="row">Nos últimos 30 dias</th><td>{{ registrations_30d }}</td></tr>
+        <tr><th scope="row">Com aceite de termo registrado</th><td>{{ with_terms }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="module">
+    <h2>Cadastros por tipo de perfil</h2>
+    <table>
+      <tbody>
+        {% for row in by_category %}
+        <tr><th scope="row">{{ row.label }}</th><td>{{ row.total }}</td></tr>
+        {% empty %}
+        <tr><td>Nenhum cadastro ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="module">
+    <h2>Cadastros por tipo de conta</h2>
+    <table>
+      <tbody>
+        {% for row in by_account %}
+        <tr><th scope="row">{{ row.label }}</th><td>{{ row.total }}</td></tr>
+        {% empty %}
+        <tr><td>Nenhum cadastro ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="module">
+    <h2>Cadastros por página de origem</h2>
+    <table>
+      <tbody>
+        {% for row in by_origin %}
+        <tr><th scope="row">{{ row.label }}</th><td>{{ row.total }}</td></tr>
+        {% empty %}
+        <tr><td>Nenhum cadastro ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="module">
+    <h2>Conteúdo e uso</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Campos cadastrados</th><td>{{ fields_total }}</td></tr>
+        <tr><th scope="row">Módulos temáticos</th><td>{{ modules_total }}</td></tr>
+        <tr><th scope="row">Demandas de colaboração</th><td>{{ demands_total }}</td></tr>
+        <tr><th scope="row">Manifestações de interesse em demandas</th><td>{{ demand_interest }}</td></tr>
+        <tr><th scope="row">Perguntas ao assistente (30 dias)</th><td>{{ assistant_30d }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
