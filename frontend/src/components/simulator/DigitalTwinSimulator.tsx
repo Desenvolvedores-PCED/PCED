@@ -3,7 +3,7 @@
 /**
  * Simulador RV dos campos base: campo simulado em 3D, controles e HUD.
  *
- *   Unity WebGL ....... campo simulado em 3D (iframe do Unity Play, lib/unity.ts)
+ *   Unity WebGL ....... campos simulados em 3D (iframes do Unity Play, lib/unity.ts)
  *   DynamometerChart .. carta dinamométrica ao vivo (só no bombeio)
  *   Telemetry ......... cálculos do HUD (src/domain/simulator)
  *
@@ -25,7 +25,7 @@ import {
 } from "@/domain/simulator/assets";
 import { Telemetry } from "@/domain/simulator/Telemetry";
 import { DynamometerChart } from "@/simulator/DynamometerChart";
-import { UNITY_GAME_URL } from "@/lib/unity";
+import { UNITY_GAME_URLS } from "@/lib/unity";
 import { trackActivity } from "@/services/activityTracker";
 
 interface ButtonGroupProps<T extends string> {
@@ -161,11 +161,11 @@ export function DigitalTwinSimulator({ initialAsset }: { initialAsset: AssetId }
           </div>
         </div>
 
-        {/* Mesmo iframe nos dois campos: trocar o campo não recarrega o jogo */}
+        {/* Cada campo tem o seu jogo no Unity Play */}
         <iframe
           ref={gameRef}
           className="sim-game-frame"
-          src={UNITY_GAME_URL}
+          src={UNITY_GAME_URLS[asset]}
           title={`Campo simulado em 3D — ${info.title}`}
           allow="fullscreen; autoplay; gamepad"
           allowFullScreen

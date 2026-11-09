@@ -155,11 +155,17 @@ test.describe("simulador", () => {
     await page.goto("/simulador?campo=mamoeiro");
     await expect(page.locator(".sim-asset-title")).toHaveText(/Estação de Gás Natural/);
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/PSI$/);
-    await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
+    await expect(page.locator(".sim-game-frame")).toHaveAttribute(
+      "src",
+      /8f1c639a-ae51-4b29-96eb-a56da572faad/,
+    );
 
     await page.getByLabel("Campo base simulado").selectOption("quiambina");
     await expect(page.locator(".hud-metric-val").first()).toHaveText(/lbs$/);
-    await expect(page.locator(".sim-game-frame")).toHaveAttribute("src", /play\.unity\.com/);
+    await expect(page.locator(".sim-game-frame")).toHaveAttribute(
+      "src",
+      /25118827-ebd9-4f85-a701-2615ad9b2d48/,
+    );
     await page.getByRole("button", { name: "Cenário: Haste Partida" }).click();
     await expect(page.locator(".hud-metric-val").first()).toHaveText("2200 lbs");
 
