@@ -160,3 +160,32 @@ class SiteProxyCsrfTests(TestCase):
     def test_rejects_other_origins(self):
         self.assertEqual(self.sign_in("https://site-malicioso.com", "127.0.0.1:3000").status_code, 403)
         self.assertEqual(self.sign_in("https://site-malicioso.com", None).status_code, 403)
+
+
+class RegistrationLimitTests(TestCase):
+    """O limite de criação de contas só conta cadastros válidos."""
+
+    def setUp(self):
+        cache.clear()
+        self.client = Client(enforce_csrf_checks=True)
+        self.token = self.client.get("/api/conta/csrf/").json()["csrfToken"]
+
+    def post(self, payload):
+        return self.client.post(
+            "/api/conta/cadastro/",
+            json.dumps(payload),
+            content_type="application/json",
+            HTTP_X_CSRFTOKEN=self.token,
+        )
+
+    def test_invalid_attempts_do_not_consume_the_limit(self):
+        from django.conf import settings
+        from django.test import override_settings
+
+        with override_settings(RATE_LIMITS={**settings.RATE_LIMITS, "account_register": "1/h"}):
+            for _ in range(5):
+                self.assertEqual(
+                    self.post({**NOVA, "senha_confirmacao": "diferente-diferente-1"}).status_code, 400
+                )
+
+            self.assertEqual(self.post(NOVA).status_code, 201)

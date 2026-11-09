@@ -198,6 +198,8 @@ API_MAX_JSON_BYTES = env_int("API_MAX_JSON_BYTES", 64 * 1024)
 # Limites de uso das rotas públicas de escrita: "quantidade/período" (s, m, h, d)
 RATE_LIMITS = {
     "rv_access": env_str("RATE_LIMIT_RV_ACCESS", "5/h"),
+    # Criação de contas: só conta cadastros concluídos (erros de digitação não gastam o limite)
+    "account_register": env_str("RATE_LIMIT_ACCOUNT_REGISTER", "20/h"),
     "demand_interest": env_str("RATE_LIMIT_DEMAND_INTEREST", "20/h"),
     # 1 manifestação por pessoa por demanda por dia (evita inflar o contador)
     "demand_interest_same": "1/d",

@@ -46,15 +46,20 @@ class AccountService:
     """Cadastro, login, saída e progresso das contas do site."""
 
     def __init__(self):
-        self.limiter = RateLimiter("rv_access", RateLimit.parse(settings.RATE_LIMITS["rv_access"]))
+        self.limiter = RateLimiter(
+            "account_register",
+            RateLimit.parse(settings.RATE_LIMITS["account_register"]),
+            message="Muitas contas criadas a partir desta conexão. Tente novamente mais tarde.",
+        )
 
     @transaction.atomic
     def register(self, request: HttpRequest, payload: dict, client_key: str) -> RVAccessRegistration:
-        self.limiter.hit(client_key)
         form = AccountRegistrationForm(payload)
         if not form.is_valid():
             first_error = next(iter(form.errors.values()))[0]
             raise ApiError(first_error, status=400, errors=form.errors)
+        # Só conta tentativas válidas: corrigir um campo e reenviar não gasta o limite
+        self.limiter.hit(client_key)
 
         data = form.cleaned_data
         user = get_user_model().objects.create_user(

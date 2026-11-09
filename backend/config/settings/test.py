@@ -35,6 +35,7 @@ ASSISTANT = {
 }
 RATE_LIMITS = {
     "rv_access": "5/h",
+    "account_register": "20/h",
     "demand_interest": "20/h",
     "demand_interest_same": "1/d",
     "geoagent_analysis": "1000/m",

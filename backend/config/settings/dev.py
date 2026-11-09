@@ -17,3 +17,7 @@ SECRET_KEY = SECRET_KEY or "dev-only-insecure-key-nao-use-em-producao"  # noqa: 
 
 # Em desenvolvimento dá para entrar no admin sem o código do celular, se preferir.
 ADMIN_REQUIRE_2FA = env_bool("ADMIN_REQUIRE_2FA", True)
+
+# No computador do desenvolvedor, testar cadastros repetidos não deve esbarrar no limite
+# anti-spam (todos os pedidos chegam do mesmo endereço, 127.0.0.1). "0" = sem limite.
+RATE_LIMITS = {**RATE_LIMITS, "rv_access": "0", "account_register": "0"}  # noqa: F405
