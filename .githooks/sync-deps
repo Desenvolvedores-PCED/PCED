@@ -1,9 +1,11 @@
 #!/bin/sh
-# Instala as dependências que mudaram entre dois commits ($1 = antes, $2 = depois).
+# Instala as dependências e aplica as migrações que mudaram entre dois commits
+# ($1 = antes, $2 = depois).
 #
 # Chamado pelos ganchos post-merge (git pull), post-rewrite (git pull --rebase) e
-# post-checkout (troca de branch). Só age se o arquivo de dependências mudou:
+# post-checkout (troca de branch). Só age se algo relevante mudou:
 #   backend/requirements.txt    -> pip install no backend/.venv
+#   backend/apps/*/migrations/  -> python manage.py migrate (banco local do .env)
 #   frontend/package-lock.json  -> npm install no frontend
 # Uma falha aqui só avisa; nunca desfaz o pull nem o checkout.
 
@@ -25,6 +27,20 @@ if printf '%s\n' "$changed" | grep -qx 'backend/requirements.txt'; then
       || echo "[deps] AVISO: pip install falhou. Rode manualmente: cd backend && pip install -r requirements.txt"
   else
     echo "[deps] backend/requirements.txt mudou, mas backend/.venv não existe. Veja o README (seção 2.3)."
+  fi
+fi
+
+if printf '%s\n' "$changed" | grep -q '^backend/apps/.*/migrations/.*\.py$'; then
+  py=""
+  for candidate in "$root/backend/.venv/bin/python" "$root/backend/.venv/Scripts/python.exe"; do
+    [ -x "$candidate" ] && py="$candidate" && break
+  done
+  if [ -n "$py" ]; then
+    echo "[deps] Há migrações novas no banco: aplicando (python manage.py migrate)..."
+    (cd "$root/backend" && "$py" manage.py migrate --noinput) \
+      || echo "[deps] AVISO: migrate falhou (o PostgreSQL está ligado?). Rode manualmente: cd backend && python manage.py migrate"
+  else
+    echo "[deps] Há migrações novas, mas backend/.venv não existe. Rode: cd backend && python manage.py migrate"
   fi
 fi
 

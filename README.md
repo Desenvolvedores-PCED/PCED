@@ -155,6 +155,8 @@ A partir daí, depois de `git pull`, `git pull --rebase` ou da troca de branch, 
 `backend/requirements.txt` ou `frontend/package-lock.json` mudaram e, só nesse caso, roda
 sozinho o `pip install` (no `backend/.venv`) ou o `npm install`. Sem isso, um pacote novo no
 `requirements.txt` derruba o Django com `ModuleNotFoundError` até alguém instalar à mão.
+Se o pull trouxer migrações novas do banco, o gancho também roda `python manage.py migrate`
+(com o PostgreSQL ligado). Sem isso, as telas que usam tabelas novas respondem "Erro 500".
 
 ---
 
