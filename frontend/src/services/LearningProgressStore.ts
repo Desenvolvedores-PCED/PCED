@@ -157,6 +157,11 @@ export class LearningProgressStore {
     this.write(userName, { ...this.get(userName), profile: cleanProfile(profile) });
   }
 
+  /** Substitui o progresso (ex.: depois de juntar com o que está salvo na conta). */
+  replace(userName: string, progress: LearningProgress): void {
+    this.write(userName, progress);
+  }
+
   /** Apaga todo o progresso desta pessoa neste navegador. */
   clear(userName: string): void {
     const key = progressKey(userName);
@@ -211,4 +216,42 @@ let shared: LearningProgressStore | null = null;
 export function learningProgressStore(): LearningProgressStore {
   shared ??= new LearningProgressStore();
   return shared;
+}
+
+const unique = <T>(items: T[], key: (item: T) => string): T[] => {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const k = key(item);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+};
+
+/**
+ * Junta o progresso deste navegador com o salvo na conta, sem perder nada de nenhum dos
+ * dois: módulos, dias e atividades viram a união; no perfil, vale o campo preenchido da
+ * conta e, se estiver vazio, o deste navegador.
+ */
+export function mergeProgress(local: LearningProgress, remote: LearningProgress): LearningProgress {
+  const byDayDesc = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+  return {
+    completedModules: unique([...remote.completedModules, ...local.completedModules], (id) => id),
+    accessDays: unique([...remote.accessDays, ...local.accessDays], (d) => d)
+      .sort(byDayDesc)
+      .slice(0, MAX_DAYS),
+    activities: unique([...remote.activities, ...local.activities], (a) => `${a.type}|${a.day}`)
+      .sort((a, b) => byDayDesc(a.day, b.day))
+      .slice(0, MAX_ACTIVITIES),
+    profile: {
+      bio: remote.profile.bio || local.profile.bio,
+      interests: remote.profile.interests || local.profile.interests,
+      link: remote.profile.link || local.profile.link,
+    },
+  };
+}
+
+/** Igualdade por conteúdo (para não reenviar o que não mudou). */
+export function sameProgress(a: LearningProgress, b: LearningProgress): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
 }

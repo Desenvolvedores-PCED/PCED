@@ -615,3 +615,139 @@
     transition: none;
   }
 }
+
+/* Menu da conta (separado do acesso rápido) */
+.student-account {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+
+.student-account-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.student-account-summary::-webkit-details-marker {
+  display: none;
+}
+
+.student-account-summary::after {
+  content: "▾";
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.student-account[open] .student-account-summary::after {
+  transform: rotate(180deg);
+}
+
+.student-account-summary:hover {
+  color: var(--text-strong);
+  background: var(--surface-overlay);
+}
+
+.student-account-menu {
+  margin-top: 4px;
+}
+
+.student-account-menu .student-menu-item {
+  font-size: 0.82rem;
+  padding: 8px 12px;
+}
+
+.student-account-menu .student-signout {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+/* Conquistas com meta numérica */
+.student-badge-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-badge-progress {
+  height: 6px;
+  margin: 2px 0 4px;
+}
+
+details.student-score summary {
+  cursor: pointer;
+}
+
+details.student-score {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+/* Cabeçalho dos grupos de ferramentas */
+.student-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.student-group-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.student-group-link:hover {
+  text-decoration: underline;
+}
+
+/* Abas Entrar / Criar conta */
+.auth-mode {
+  margin-bottom: 18px;
+}
+
+.auth-mode-tab {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.auth-mode-tab.active {
+  background: var(--color-primary);
+  color: #0a0e17;
+}
+
+.auth-mode-tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.auth-password-hint {
+  margin-top: -8px;
+  margin-bottom: 14px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .student-account {
+    border-top: 0;
+    padding-top: 0;
+  }
+}

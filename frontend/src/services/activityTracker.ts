@@ -6,9 +6,9 @@
  */
 
 import { type ActivityType, learningProgressStore } from "./LearningProgressStore";
-import { sessionUserStore } from "./SessionUserStore";
+import { sessionUserStore, userKey } from "./SessionUserStore";
 
 export function trackActivity(type: ActivityType): void {
   const user = sessionUserStore().current;
-  if (user) learningProgressStore().recordActivity(user.nome, type);
+  if (user) learningProgressStore().recordActivity(userKey(user), type);
 }

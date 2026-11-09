@@ -44,6 +44,8 @@ interface RequestOptions {
   method?: "GET" | "POST";
   body?: unknown;
   signal?: AbortSignal;
+  /** Cabeçalhos extras (ex.: X-CSRFToken nas rotas da conta). */
+  headers?: Record<string, string>;
 }
 
 export class ApiClient {
@@ -66,8 +68,11 @@ export class ApiClient {
   }
 
   /** Requisição que devolve o JSON da resposta (ou lança ApiError). */
-  async request<T>(path: string, { method = "GET", body, signal }: RequestOptions = {}): Promise<T> {
-    const headers: Record<string, string> = { Accept: "application/json" };
+  async request<T>(
+    path: string,
+    { method = "GET", body, signal, headers: extra }: RequestOptions = {},
+  ): Promise<T> {
+    const headers: Record<string, string> = { Accept: "application/json", ...extra };
     if (body !== undefined) headers["Content-Type"] = "application/json";
 
     let response: Response;
@@ -99,7 +104,11 @@ export class ApiClient {
     return this.request<T>(path, { ...options, method: "GET" });
   }
 
-  post<T>(path: string, body?: unknown, options?: { signal?: AbortSignal }): Promise<T> {
+  post<T>(
+    path: string,
+    body?: unknown,
+    options?: { signal?: AbortSignal; headers?: Record<string, string> },
+  ): Promise<T> {
     return this.request<T>(path, { ...options, method: "POST", body });
   }
 

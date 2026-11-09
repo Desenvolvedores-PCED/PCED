@@ -79,7 +79,18 @@ export interface Achievement {
   title: string;
   description: string;
   unlocked: boolean;
+  /** Quanto falta, para conquistas por meta numérica (mostrado enquanto bloqueada). */
+  progress?: { current: number; target: number };
 }
+
+/** Níveis da conquista de sequência de dias: cada um leva ao próximo, até o máximo. */
+export const STREAK_TIERS: readonly { days: number; icon: string; title: string }[] = [
+  { days: 3, icon: "🔥", title: "Constância" },
+  { days: 7, icon: "🏅", title: "Semana completa" },
+  { days: 30, icon: "🥈", title: "Mês de estudo" },
+  { days: 90, icon: "🥇", title: "Trimestre dedicado" },
+  { days: 120, icon: "🏆", title: "Referência do Campo Escola" },
+];
 
 /** Conquistas, todas derivadas de ações registradas (nenhuma depende só de acesso). */
 export function achievements(
@@ -91,6 +102,7 @@ export function achievements(
   const total = moduleIds.size;
   const types = new Set(progress.activities.map((a) => a.type));
   const streak = Math.max(currentStreak(progress.accessDays, today), bestStreak(progress.accessDays));
+  const half = Math.ceil(total / 2);
 
   return [
     {
@@ -105,7 +117,8 @@ export function achievements(
       icon: "📚",
       title: "Meio caminho",
       description: "Estudar metade dos módulos temáticos.",
-      unlocked: total > 0 && studied >= Math.ceil(total / 2),
+      unlocked: total > 0 && studied >= half,
+      progress: total > 0 ? { current: Math.min(studied, half), target: half } : undefined,
     },
     {
       id: "todos-modulos",
@@ -113,6 +126,7 @@ export function achievements(
       title: "Trilha completa",
       description: "Estudar todos os módulos temáticos.",
       unlocked: total > 0 && studied >= total,
+      progress: total > 0 ? { current: studied, target: total } : undefined,
     },
     {
       id: "pratica-rv",
@@ -128,19 +142,13 @@ export function achievements(
       description: "Emitir um relatório de screening e um do Agente Geológico.",
       unlocked: types.has("relatorio-screening") && types.has("relatorio-agente"),
     },
-    {
-      id: "constancia-3",
-      icon: "🔥",
-      title: "Constância",
-      description: "Acessar a plataforma 3 dias seguidos.",
-      unlocked: streak >= 3,
-    },
-    {
-      id: "constancia-7",
-      icon: "🏅",
-      title: "Semana completa",
-      description: "Acessar a plataforma 7 dias seguidos.",
-      unlocked: streak >= 7,
-    },
+    ...STREAK_TIERS.map((tier) => ({
+      id: `sequencia-${tier.days}`,
+      icon: tier.icon,
+      title: tier.title,
+      description: `Acessar a plataforma ${tier.days} dias seguidos.`,
+      unlocked: streak >= tier.days,
+      progress: { current: Math.min(streak, tier.days), target: tier.days },
+    })),
   ];
 }

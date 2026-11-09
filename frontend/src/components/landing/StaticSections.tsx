@@ -128,10 +128,11 @@ export function AboutSection() {
           <span className="section-tag tag-amber">Quem somos</span>
           <h2 className="landing-title">Um campo escola sem cercas, aberto a quem quer aprender</h2>
           <p className="landing-lead">
-            O Campo Escola Digital (PCED) é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne instituições de
-            ensino, centros de pesquisa e operadoras da indústria para transformar dados reais, modelos
-            computacionais e experiência de campo em conhecimento acessível sobre os campos maduros terrestres
-            (onshore) da Bacia do Recôncavo, impulsionando a inovação, a formação técnica de excelência e a transição energética.
+            O Campo Escola Digital (PCED) é uma iniciativa do <strong>SENAI CIMATEC</strong> e reúne
+            instituições de ensino, centros de pesquisa e operadoras da indústria para transformar dados
+            reais, modelos computacionais e experiência de campo em conhecimento acessível sobre os campos
+            maduros terrestres (onshore) da Bacia do Recôncavo, impulsionando a inovação, a formação técnica
+            de excelência e a transição energética.
           </p>
           <ul className="value-list">
             {VALUES.map((value) => (
@@ -168,9 +169,10 @@ export function ReconcavoSection() {
           <span className="section-tag tag-cyan">Território &amp; Bacia</span>
           <h2 className="landing-title">Bacia do Recôncavo: tradição terrestre e novas oportunidades</h2>
           <p className="landing-lead">
-            A Bacia do Recôncavo concentra a história pioneira e as oportunidades estratégicas da produção terrestre de óleo e gás no país.
-            O PCED conecta o legado dos campos maduros às novas tecnologias de aproveitamento do subsolo,
-            estruturando dados verificáveis de produção, geologia e infraestrutura em um ambiente público de exploração.
+            A Bacia do Recôncavo concentra a história pioneira e as oportunidades estratégicas da produção
+            terrestre de óleo e gás no país. O PCED conecta o legado dos campos maduros às novas tecnologias
+            de aproveitamento do subsolo, estruturando dados verificáveis de produção, geologia e
+            infraestrutura em um ambiente público de exploração.
           </p>
           <ul className="value-list">
             {RECONCAVO_TOPICS.map((topic) => (
@@ -213,8 +215,9 @@ export function TechnologiesSection() {
           <span className="section-tag tag-amber">Frentes Tecnológicas</span>
           <h2 className="landing-title">Tecnologias e ferramentas do PCED</h2>
           <p className="landing-lead">
-            Recursos computacionais, simuladores e ferramentas didáticas desenvolvidos para apoiar a aprendizagem,
-            a pesquisa aplicada e a tomada de decisão no setor de óleo, gás e transição energética.
+            Recursos computacionais, simuladores e ferramentas didáticas desenvolvidos para apoiar a
+            aprendizagem, a pesquisa aplicada e a tomada de decisão no setor de óleo, gás e transição
+            energética.
           </p>
         </header>
         <div className="feature-grid">
@@ -224,9 +227,7 @@ export function TechnologiesSection() {
                 <span className="feature-icon" aria-hidden="true">
                   {card.icon}
                 </span>
-                <span className={`section-tag feature-card-tag ${card.tagClass}`}>
-                  {card.tag}
-                </span>
+                <span className={`section-tag feature-card-tag ${card.tagClass}`}>{card.tag}</span>
               </div>
               <h3>{card.title}</h3>
               <p className="feature-card-summary">{card.summary}</p>

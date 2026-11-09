@@ -888,7 +888,7 @@ export function GeoAgentDashboard({ fields }: { fields: Field[] }) {
                 className="btn btn-primary"
                 onClick={() => {
                   setShowRegistrationInfo(false);
-                  window.setTimeout(openAuth, 0);
+                  window.setTimeout(() => openAuth("criar"), 0);
                 }}
               >
                 Ir para o cadastro

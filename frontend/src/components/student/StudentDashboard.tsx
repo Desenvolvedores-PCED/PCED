@@ -27,7 +27,8 @@ import { useSessionUser } from "@/hooks/useSessionUser";
 import { ROUTES } from "@/lib/routes";
 import { initials } from "@/lib/text";
 import { learningProgressStore, localDay } from "@/services/LearningProgressStore";
-import { sessionUserStore } from "@/services/SessionUserStore";
+import { userKey } from "@/services/SessionUserStore";
+import { signOutAccount } from "@/services/accountSession";
 import type { ThematicModule } from "@/types/api";
 
 import { StudentSettings } from "./StudentSettings";
@@ -35,14 +36,27 @@ import { StudentTools } from "./StudentTools";
 
 type Section = "geral" | "modulos" | "conquistas" | "ferramentas" | "historico" | "configuracoes";
 
-const SECTIONS: { id: Section; label: string; icon: string }[] = [
+interface SectionLink {
+  id: Section;
+  label: string;
+  icon: string;
+}
+
+/** Acesso rápido: o que a pessoa usa no dia a dia. */
+const MAIN_SECTIONS: SectionLink[] = [
   { id: "geral", label: "Visão geral", icon: "🏠" },
   { id: "modulos", label: "Módulos", icon: "📘" },
-  { id: "conquistas", label: "Conquistas", icon: "🏅" },
   { id: "ferramentas", label: "Ferramentas", icon: "🧰" },
+  { id: "conquistas", label: "Conquistas", icon: "🏅" },
+];
+
+/** Conta: separado do acesso rápido, como nos menus de perfil. */
+const ACCOUNT_SECTIONS: SectionLink[] = [
   { id: "historico", label: "Histórico", icon: "🕘" },
   { id: "configuracoes", label: "Configurações", icon: "⚙️" },
 ];
+
+const SECTIONS = [...MAIN_SECTIONS, ...ACCOUNT_SECTIONS];
 
 const UPCOMING = ["Exercícios e questões", "Desafios propostos", "Fóruns e colaboração"];
 
@@ -67,12 +81,13 @@ interface StudentDashboardProps {
 export function StudentDashboard({ modules }: StudentDashboardProps) {
   const { openAuth } = usePlatform();
   const user = useSessionUser();
-  const progress = useLearningProgress(user?.nome ?? null);
+  const key = user ? userKey(user) : null;
+  const progress = useLearningProgress(key);
   const [tab, setTab] = useState<Section>("geral");
 
   useEffect(() => {
-    if (user) learningProgressStore().recordAccess(user.nome);
-  }, [user]);
+    if (key) learningProgressStore().recordAccess(key);
+  }, [key]);
 
   if (!user) {
     return (
@@ -86,8 +101,11 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
           acessos. Para isso, faça seu cadastro na plataforma.
         </p>
         <div className="student-gate-actions">
-          <button type="button" className="btn btn-primary" onClick={openAuth}>
-            Fazer cadastro
+          <button type="button" className="btn btn-primary" onClick={() => openAuth("criar")}>
+            Criar conta
+          </button>
+          <button type="button" className="btn btn-outline" onClick={() => openAuth("entrar")}>
+            Entrar
           </button>
           <Link href={ROUTES.platform} className="btn btn-secondary">
             Explorar conteúdos abertos
@@ -128,30 +146,39 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
 
         <nav aria-label="Seções da área pessoal">
           <ul className="student-menu">
-            {SECTIONS.map((item) => (
+            {MAIN_SECTIONS.map((item) => (
               <li key={item.id}>
-                <button
-                  type="button"
-                  className={`student-menu-item${tab === item.id ? " active" : ""}`}
-                  aria-current={tab === item.id ? "page" : undefined}
-                  onClick={() => setTab(item.id)}
-                >
-                  <span aria-hidden="true">{item.icon}</span>
-                  {item.label}
-                </button>
+                <MenuButton item={item} active={tab === item.id} onSelect={setTab} />
               </li>
             ))}
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="student-menu-item student-signout"
-          onClick={() => sessionUserStore().signOut()}
+        <details
+          className="student-account"
+          open={ACCOUNT_SECTIONS.some((item) => item.id === tab) || undefined}
         >
-          <span aria-hidden="true">↩</span>
-          Sair
-        </button>
+          <summary className="student-account-summary">
+            <span aria-hidden="true">👤</span> Minha conta
+          </summary>
+          <ul className="student-menu student-account-menu">
+            {ACCOUNT_SECTIONS.map((item) => (
+              <li key={item.id}>
+                <MenuButton item={item} active={tab === item.id} onSelect={setTab} />
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                className="student-menu-item student-signout"
+                onClick={() => void signOutAccount()}
+              >
+                <span aria-hidden="true">↩</span>
+                Sair
+              </button>
+            </li>
+          </ul>
+        </details>
       </aside>
 
       <div className="student-content">
@@ -229,7 +256,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
                       <input
                         type="checkbox"
                         checked={done}
-                        onChange={() => learningProgressStore().toggleModule(user.nome, mod.id)}
+                        onChange={() => learningProgressStore().toggleModule(userKey(user), mod.id)}
                       />
                       <span>Estudado</span>
                     </label>
@@ -243,8 +270,38 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
 
         {tab === "conquistas" && (
           <>
-            <div className="card-glass student-score">
-              <h3 className="student-card-title">Como a pontuação é calculada</h3>
+            <ul className="student-badges">
+              {badges.map((badge) => (
+                <li key={badge.id} className={`card-glass student-badge${badge.unlocked ? " unlocked" : ""}`}>
+                  <span className="student-badge-icon" aria-hidden="true">
+                    {badge.icon}
+                  </span>
+                  <div className="student-badge-copy">
+                    <h4 className="student-badge-title">{badge.title}</h4>
+                    <p className="student-badge-desc">{badge.description}</p>
+                    {badge.unlocked ? (
+                      <span className="student-badge-status">Conquistada</span>
+                    ) : badge.progress ? (
+                      <>
+                        <progress
+                          className="student-progress student-badge-progress"
+                          value={badge.progress.current}
+                          max={badge.progress.target}
+                          aria-label={`Progresso: ${badge.progress.current} de ${badge.progress.target}`}
+                        />
+                        <span className="student-badge-status">
+                          {badge.progress.current} de {badge.progress.target}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="student-badge-status">Bloqueada</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <details className="card-glass student-score">
+              <summary className="student-card-title">Como a pontuação é calculada</summary>
               <ul className="student-score-rules">
                 <li>
                   Módulo estudado: <strong>{POINTS.module} pontos</strong> ({points.modules})
@@ -257,23 +314,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
                   Dia de acesso: <strong>{POINTS.accessDay} ponto</strong> ({points.access})
                 </li>
               </ul>
-            </div>
-            <ul className="student-badges">
-              {badges.map((badge) => (
-                <li key={badge.id} className={`card-glass student-badge${badge.unlocked ? " unlocked" : ""}`}>
-                  <span className="student-badge-icon" aria-hidden="true">
-                    {badge.icon}
-                  </span>
-                  <div>
-                    <h4 className="student-badge-title">{badge.title}</h4>
-                    <p className="student-badge-desc">{badge.description}</p>
-                    <span className="student-badge-status">
-                      {badge.unlocked ? "Conquistada" : "Bloqueada"}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            </details>
           </>
         )}
 
@@ -310,5 +351,27 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
         </p>
       </div>
     </div>
+  );
+}
+
+function MenuButton({
+  item,
+  active,
+  onSelect,
+}: {
+  item: SectionLink;
+  active: boolean;
+  onSelect: (id: Section) => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={`student-menu-item${active ? " active" : ""}`}
+      aria-current={active ? "page" : undefined}
+      onClick={() => onSelect(item.id)}
+    >
+      <span aria-hidden="true">{item.icon}</span>
+      {item.label}
+    </button>
   );
 }

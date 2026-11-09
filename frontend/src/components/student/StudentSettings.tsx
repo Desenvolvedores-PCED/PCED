@@ -17,7 +17,8 @@ import {
   isSafeLink,
   learningProgressStore,
 } from "@/services/LearningProgressStore";
-import { type SessionUser, sessionUserStore } from "@/services/SessionUserStore";
+import { type SessionUser, userKey } from "@/services/SessionUserStore";
+import { signOutAccount } from "@/services/accountSession";
 
 interface StudentSettingsProps {
   user: SessionUser;
@@ -36,7 +37,11 @@ export function StudentSettings({ user, profile }: StudentSettingsProps) {
       setStatus("invalid-link");
       return;
     }
-    learningProgressStore().setProfile(user.nome, { bio: text("bio"), interests: text("interests"), link });
+    learningProgressStore().setProfile(userKey(user), {
+      bio: text("bio"),
+      interests: text("interests"),
+      link,
+    });
     setStatus("saved");
   }
 
@@ -47,7 +52,7 @@ export function StudentSettings({ user, profile }: StudentSettingsProps) {
       )
     )
       return;
-    learningProgressStore().clear(user.nome);
+    learningProgressStore().clear(userKey(user));
   }
 
   return (
@@ -59,6 +64,12 @@ export function StudentSettings({ user, profile }: StudentSettingsProps) {
             <dt>Nome</dt>
             <dd>{user.nome}</dd>
           </div>
+          {user.email && (
+            <div>
+              <dt>E-mail</dt>
+              <dd>{user.email}</dd>
+            </div>
+          )}
           {user.perfil && (
             <div>
               <dt>Perfil</dt>
@@ -67,7 +78,7 @@ export function StudentSettings({ user, profile }: StudentSettingsProps) {
           )}
         </dl>
         <p className="student-card-detail">
-          Para corrigir dados do cadastro, faça um novo cadastro com as informações atualizadas.
+          A edição dos dados do cadastro (instituição, cargo, perfil) chegará numa próxima versão.
         </p>
       </section>
 
@@ -136,18 +147,14 @@ export function StudentSettings({ user, profile }: StudentSettingsProps) {
       <section className="card-glass student-settings-card">
         <h3 className="student-card-title">Dados neste navegador</h3>
         <p className="student-card-detail">
-          Seu progresso, conquistas e perfil complementar ficam salvos neste navegador. Você pode apagá-los ou
-          encerrar a sessão a qualquer momento.
+          Seu progresso, conquistas e perfil complementar ficam salvos na sua conta e neste navegador. Você
+          pode apagá-los ou sair da conta a qualquer momento.
         </p>
         <div className="student-settings-actions">
           <button type="button" className="btn btn-outline btn-sm" onClick={clearProgress}>
             Apagar meu progresso
           </button>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => sessionUserStore().signOut()}
-          >
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => void signOutAccount()}>
             Sair
           </button>
         </div>

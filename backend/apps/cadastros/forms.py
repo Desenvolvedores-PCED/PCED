@@ -125,3 +125,40 @@ class RVAccessRegistrationForm(forms.ModelForm):
         elif categoria in institucionais:
             self.add_error("tipo_conta", "Representantes de organização usam o cadastro institucional.")
         return data
+
+
+class AccountRegistrationForm(RVAccessRegistrationForm):
+    """
+    Cadastro com senha: o mesmo cadastro unificado, mais senha e confirmação.
+
+    A senha passa pelos validadores do Django (mínimo de 12 caracteres, não pode ser comum,
+    só numérica ou parecida com os dados da pessoa). O e-mail vira o login e é único.
+    """
+
+    senha = forms.CharField(strip=False, max_length=128)
+    senha_confirmacao = forms.CharField(strip=False, max_length=128)
+
+    def clean_email(self) -> str:
+        from django.contrib.auth import get_user_model
+
+        email = super().clean_email()
+        if get_user_model().objects.filter(username__iexact=email).exists():
+            raise forms.ValidationError("Já existe uma conta com este e-mail. Use a opção Entrar.")
+        return email
+
+    def clean(self):
+        from django.contrib.auth import get_user_model
+        from django.contrib.auth.password_validation import validate_password
+
+        data = super().clean()
+        senha, confirmacao = data.get("senha"), data.get("senha_confirmacao")
+        if senha and confirmacao and senha != confirmacao:
+            self.add_error("senha_confirmacao", "As senhas não conferem.")
+        elif senha:
+            probe = get_user_model()(username=data.get("email") or "", email=data.get("email") or "")
+            probe.first_name = data.get("nome") or ""
+            try:
+                validate_password(senha, probe)
+            except forms.ValidationError as exc:
+                self.add_error("senha", exc)
+        return data

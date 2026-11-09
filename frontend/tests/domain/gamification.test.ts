@@ -57,5 +57,20 @@ test("conquistas dependem de ações registradas", () => {
       ],
       profile: EMPTY_PROFILE,
     }),
-  ).toEqual(["primeiro-modulo", "metade-modulos", "analista", "constancia-3"]);
+  ).toEqual(["primeiro-modulo", "metade-modulos", "analista", "sequencia-3"]);
+});
+
+test("a sequência de dias sobe por níveis até a conquista máxima", () => {
+  const days = Array.from({ length: 8 }, (_, i) => `2026-11-${String(8 - i).padStart(2, "0")}`);
+  const badges = achievements({ ...EMPTY_PROGRESS, accessDays: days }, MODULES, "2026-11-08");
+  const tiers = badges.filter((badge) => badge.id.startsWith("sequencia-"));
+
+  expect(tiers.map((badge) => [badge.id, badge.unlocked])).toEqual([
+    ["sequencia-3", true],
+    ["sequencia-7", true],
+    ["sequencia-30", false],
+    ["sequencia-90", false],
+    ["sequencia-120", false],
+  ]);
+  expect(tiers[2]!.progress).toEqual({ current: 8, target: 30 });
 });

@@ -2,7 +2,7 @@
  * Progresso da Área do aluno: separado por pessoa, um acesso por dia e valores validados.
  */
 
-import { LearningProgressStore, progressKey } from "@/services/LearningProgressStore";
+import { LearningProgressStore, mergeProgress, progressKey } from "@/services/LearningProgressStore";
 
 function memoryStorage(): Storage {
   const data = new Map<string, string>();
@@ -87,4 +87,26 @@ test("apagar o progresso volta ao estado inicial", () => {
   store.clear("Ana");
 
   expect(store.get("Ana").completedModules).toEqual([]);
+});
+
+test("juntar com a conta não perde nada de nenhum dos lados", () => {
+  const local = {
+    completedModules: ["m1"],
+    accessDays: ["2026-11-08"],
+    activities: [{ type: "simulador-rv" as const, day: "2026-11-08" }],
+    profile: { bio: "Local", interests: "", link: "" },
+  };
+  const remote = {
+    completedModules: ["m2", "m1"],
+    accessDays: ["2026-11-07"],
+    activities: [],
+    profile: { bio: "", interests: "CCUS", link: "" },
+  };
+
+  expect(mergeProgress(local, remote)).toEqual({
+    completedModules: ["m2", "m1"],
+    accessDays: ["2026-11-08", "2026-11-07"],
+    activities: [{ type: "simulador-rv", day: "2026-11-08" }],
+    profile: { bio: "Local", interests: "CCUS", link: "" },
+  });
 });

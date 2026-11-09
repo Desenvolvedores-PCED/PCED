@@ -89,7 +89,12 @@ const ANALYSIS_TOOLS: AnalysisTool[] = [
 export function StudentTools() {
   return (
     <>
-      <h3 className="student-group-title">Simuladores em RV</h3>
+      <div className="student-group-header">
+        <h3 className="student-group-title">Simuladores em RV</h3>
+        <Link href={ROUTES.simulator} className="student-group-link">
+          Ver todos os simuladores →
+        </Link>
+      </div>
       <div className="student-sim-grid">
         {SIMULATORS.map((sim) => (
           <Link

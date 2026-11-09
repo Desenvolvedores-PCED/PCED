@@ -225,6 +225,17 @@ módulos, ritos regulatórios, tecnologias de screening e o termo jurídico, e v
 **1 minuto** (o Next guarda o conteúdo em cache por 60 segundos para não consultar o
 Django a cada visita); depois disso, basta recarregar a página.
 
+### Contas da plataforma (login com senha)
+
+Quem usa o site cria uma conta com e-mail e senha (mínimo de 12 caracteres) em **Entrar →
+Criar conta**. O progresso da Minha Área (módulos, conquistas, histórico, perfil complementar)
+fica salvo na conta e aparece em qualquer navegador. Essas contas nunca entram no admin
+(não são "membros da equipe"). Erros de senha repetidos bloqueiam o login por 1 hora, como
+no admin.
+
+Em produção, o endereço do site (Vercel) precisa estar em `CSRF_TRUSTED_ORIGINS` (ou em
+`FRONTEND_URL`) no Render; sem isso, o login e o cadastro respondem "Sua sessão expirou".
+
 ### Perfis da equipe (permissões por função)
 
 `python manage.py configurar_perfis` cria (ou atualiza) quatro perfis de acesso, cada um

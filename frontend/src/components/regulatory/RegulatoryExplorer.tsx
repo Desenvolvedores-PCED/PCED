@@ -46,35 +46,41 @@ const MODULES: RegulatoryModule[] = [
     shortTitle: "Licitação & OPC",
     phaseTag: "Acesso a Áreas",
     lead: "Processos competitivos e contínuos de outorga de blocos e campos para exploração e produção de petróleo e gás natural pela ANP.",
-    officialRef: "Lei nº 9.478/1997, Resolução CNPE nº 17/2017 e Editais da Oferta Permanente de Concessão (ANP).",
+    officialRef:
+      "Lei nº 9.478/1997, Resolução CNPE nº 17/2017 e Editais da Oferta Permanente de Concessão (ANP).",
     flowNodes: [
       {
         title: "Preparação de áreas & diretrizes",
-        description: "Indicação de blocos pela ANP, manifestação ambiental conjunta MMA/MME e pareceres governamentais.",
+        description:
+          "Indicação de blocos pela ANP, manifestação ambiental conjunta MMA/MME e pareceres governamentais.",
         actor: "anp",
         actorLabel: "ANP / Governo",
       },
       {
         title: "Publicação do Edital / Inscrição na OPC",
-        description: "Disponibilização de regras, critérios de qualificação, pacote de dados técnicos e termo de confidencialidade.",
+        description:
+          "Disponibilização de regras, critérios de qualificação, pacote de dados técnicos e termo de confidencialidade.",
         actor: "anp",
         actorLabel: "ANP",
       },
       {
         title: "Qualificação técnica, jurídica e econômico-financeira",
-        description: "Habilitação do operador e apresentação de garantias de oferta, seguro-garantia ou carta de crédito.",
+        description:
+          "Habilitação do operador e apresentação de garantias de oferta, seguro-garantia ou carta de crédito.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Sessão Pública de Ofertas & Julgamento",
-        description: "Abertura de propostas contendo bônus de assinatura e Programa Exploratório Mínimo (PEM).",
+        description:
+          "Abertura de propostas contendo bônus de assinatura e Programa Exploratório Mínimo (PEM).",
         actor: "anp",
         actorLabel: "Comissão ANP",
       },
       {
         title: "Homologação do resultado",
-        description: "Adjudicação do objeto e convocação da licitante vencedora para formalização contratual.",
+        description:
+          "Adjudicação do objeto e convocação da licitante vencedora para formalização contratual.",
         actor: "milestone",
         actorLabel: "Marco do Processo",
       },
@@ -101,26 +107,37 @@ const MODULES: RegulatoryModule[] = [
     flowNodes: [
       {
         title: "Comprovação de pagamento do Bônus",
-        description: "Recolhimento aos cofres públicos do valor ofertado na sessão pública como bônus de assinatura.",
+        description:
+          "Recolhimento aos cofres públicos do valor ofertado na sessão pública como bônus de assinatura.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Aporte das garantias do PEM / PTI",
-        description: "Apresentação de cartas de crédito ou seguro-garantia para assegurar o cumprimento do programa de trabalho.",
+        description:
+          "Apresentação de cartas de crédito ou seguro-garantia para assegurar o cumprimento do programa de trabalho.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Assinatura formal do Contrato de Concessão",
-        description: "Início formal da vigência contratual e contagem dos prazos exploratórios ou de reabilitação.",
+        description:
+          "Início formal da vigência contratual e contagem dos prazos exploratórios ou de reabilitação.",
         actor: "milestone",
         actorLabel: "Marco Jurídico",
       },
     ],
     documents: [
-      { acronym: "DOC-ASS", name: "Documentação de Regularidade Fiscal e Trabalhista", timing: "Pré-assinatura" },
-      { acronym: "COMP-BONUS", name: "Comprovante de Pagamento do Bônus de Assinatura", timing: "Pré-assinatura" },
+      {
+        acronym: "DOC-ASS",
+        name: "Documentação de Regularidade Fiscal e Trabalhista",
+        timing: "Pré-assinatura",
+      },
+      {
+        acronym: "COMP-BONUS",
+        name: "Comprovante de Pagamento do Bônus de Assinatura",
+        timing: "Pré-assinatura",
+      },
       { acronym: "GAR-PEM", name: "Instrumento de Garantia Financeira do PEM", timing: "Assinatura" },
     ],
     obligations: [
@@ -140,13 +157,15 @@ const MODULES: RegulatoryModule[] = [
     flowNodes: [
       {
         title: "Início do 1º Período Exploratório & PAT/OAT",
-        description: "Apresentação do Plano de Trabalho Exploratório e do Programa Anual de Trabalho e Orçamento para análise da ANP (30 dias).",
+        description:
+          "Apresentação do Plano de Trabalho Exploratório e do Programa Anual de Trabalho e Orçamento para análise da ANP (30 dias).",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Levantamentos sísmicos & geofísicos (NLG)",
-        description: "Notificação de início e término de aquisição e processamento de dados geofísicos e geoquímicos.",
+        description:
+          "Notificação de início e término de aquisição e processamento de dados geofísicos e geoquímicos.",
         actor: "operator",
         actorLabel: "Operador",
       },
@@ -158,7 +177,8 @@ const MODULES: RegulatoryModule[] = [
       },
       {
         title: "Decisão ao final do período exploratório",
-        description: "Opção por ingressar no 2º período (com poço obrigatório e nova garantia) ou devolução da área com PDI conceitual.",
+        description:
+          "Opção por ingressar no 2º período (com poço obrigatório e nova garantia) ou devolução da área com PDI conceitual.",
         actor: "milestone",
         actorLabel: "Marco de Decisão",
       },
@@ -183,35 +203,41 @@ const MODULES: RegulatoryModule[] = [
     shortTitle: "Perfuração de Poços",
     phaseTag: "Operação de Poço",
     lead: "Rito regulatório mandatório para perfuração de poços pioneiros, estratigráficos ou de extensão, desde o licenciamento até o resultado final.",
-    officialRef: "Resolução ANP nº 699/2017 (Codificação de Poços e Envio de Documentos) e Manuais DPP/SIGEP.",
+    officialRef:
+      "Resolução ANP nº 699/2017 (Codificação de Poços e Envio de Documentos) e Manuais DPP/SIGEP.",
     flowNodes: [
       {
         title: "Notificação prévia (NPP) & Licença Ambiental",
-        description: "Formalização da Notificação de Perfuração de Poço (NPP/NPRP), LAEP e barreiras de segurança (NCSB).",
+        description:
+          "Formalização da Notificação de Perfuração de Poço (NPP/NPRP), LAEP e barreiras de segurança (NCSB).",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Início e envio da CIPP (até 6h)",
-        description: "Comunicação de Início de Perfuração de Poço enviada aos sistemas da ANP em até 6 horas após o início operacional.",
+        description:
+          "Comunicação de Início de Perfuração de Poço enviada aos sistemas da ANP em até 6 horas após o início operacional.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Acompanhamento operacional (SOP)",
-        description: "Envio diário da Situação Operacional do Poço acompanhando profundidade, litologia e parâmetros de perfuração.",
+        description:
+          "Envio diário da Situação Operacional do Poço acompanhando profundidade, litologia e parâmetros de perfuração.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Avaliação de descoberta ou perfilagem",
-        description: "Envio de Notificação de Descoberta (ND) em caso positivo, Notificação de Perfilagens (NPR) e Relatório Final de Perfuração (FP).",
+        description:
+          "Envio de Notificação de Descoberta (ND) em caso positivo, Notificação de Perfilagens (NPR) e Relatório Final de Perfuração (FP).",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Destino do poço: completação ou abandono",
-        description: "Emissão de Relatório de Completação (RCP), Abandono (RAP/RFAP) e entrega do Relatório de Resultado de Poço (RP/RFP).",
+        description:
+          "Emissão de Relatório de Completação (RCP), Abandono (RAP/RFAP) e entrega do Relatório de Resultado de Poço (RP/RFP).",
         actor: "milestone",
         actorLabel: "Marco de Conclusão",
       },
@@ -222,7 +248,11 @@ const MODULES: RegulatoryModule[] = [
       { acronym: "CIPP", name: "Comunicação de Início de Perfuração de Poço", timing: "Até 6h após início" },
       { acronym: "SOP", name: "Situação Operacional do Poço", timing: "Diário / Durante a perfuração" },
       { acronym: "ND", name: "Notificação de Descoberta", timing: "Até 72h após detecção" },
-      { acronym: "FP/RP", name: "Relatório Final de Perfuração e Resultado de Poço", timing: "Pós-perfuração" },
+      {
+        acronym: "FP/RP",
+        name: "Relatório Final de Perfuração e Resultado de Poço",
+        timing: "Pós-perfuração",
+      },
     ],
     obligations: [
       "Operar estritamente sob codificação oficial de poço emitida pela ANP.",
@@ -237,29 +267,34 @@ const MODULES: RegulatoryModule[] = [
     shortTitle: "Reabilitação Onshore",
     phaseTag: "Campos Maduros & Marginais",
     lead: "Regime específico para campos maduros e acumulações marginais, focado na restauração de poços e infraestrutura sem obrigação de nova perfuração inicial.",
-    officialRef: "Resolução CNPE nº 17/2017, Editais de Oferta Permanente e Resoluções ANP de Campos Marginais.",
+    officialRef:
+      "Resolução CNPE nº 17/2017, Editais de Oferta Permanente e Resoluções ANP de Campos Marginais.",
     flowNodes: [
       {
         title: "Assinatura & Programa de Trabalho Inicial (PTI)",
-        description: "Apresentação do PTI com ações de restauração de instalações de superfície, integridade e teste de poços.",
+        description:
+          "Apresentação do PTI com ações de restauração de instalações de superfície, integridade e teste de poços.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Execução das atividades de intervenção",
-        description: "Workover, restauração de unidades de bombeio mecânico, estações de compressão e tanques de armazenamento.",
+        description:
+          "Workover, restauração de unidades de bombeio mecânico, estações de compressão e tanques de armazenamento.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Teste de Longa Duração (TLD)",
-        description: "Execução de TLD com envio de relatórios inicial, semanal e final para avaliar vazões e comportamento do reservatório.",
+        description:
+          "Execução de TLD com envio de relatórios inicial, semanal e final para avaliar vazões e comportamento do reservatório.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Decisão sobre viabilidade econômica",
-        description: "Apresentação da Declaração de Comercialidade ou devolução da área com desativação ambiental e PDI conceitual.",
+        description:
+          "Apresentação da Declaração de Comercialidade ou devolução da área com desativação ambiental e PDI conceitual.",
         actor: "milestone",
         actorLabel: "Marco de Decisão",
       },
@@ -267,7 +302,11 @@ const MODULES: RegulatoryModule[] = [
     documents: [
       { acronym: "PTI", name: "Programa de Trabalho Inicial", timing: "Na assinatura" },
       { acronym: "PAT/OAT", name: "Programa Anual de Trabalho e Orçamento da Reabilitação", timing: "Anual" },
-      { acronym: "TLD", name: "Relatórios de Teste de Longa Duração (Inicial/Semanal/Final)", timing: "Durante teste" },
+      {
+        acronym: "TLD",
+        name: "Relatórios de Teste de Longa Duração (Inicial/Semanal/Final)",
+        timing: "Durante teste",
+      },
       { acronym: "PDI-C", name: "Plano de Descomissionamento Conceitual", timing: "Em caso de devolução" },
     ],
     obligations: [
@@ -287,25 +326,29 @@ const MODULES: RegulatoryModule[] = [
     flowNodes: [
       {
         title: "Conclusão do PAD ou PTI",
-        description: "Finalização do Plano de Avaliação de Descobertas ou dos testes da fase de reabilitação com dados consolidados de reservatório.",
+        description:
+          "Finalização do Plano de Avaliação de Descobertas ou dos testes da fase de reabilitação com dados consolidados de reservatório.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Submissão da Declaração de Comercialidade (DC)",
-        description: "Protocolo oficial comunicando a viabilidade comercial e proposta de delimitação geográfica do campo.",
+        description:
+          "Protocolo oficial comunicando a viabilidade comercial e proposta de delimitação geográfica do campo.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Análise técnica & Criação formal do Campo",
-        description: "Homologação da delimitação pela ANP, atribuição do nome oficial do campo e encerramento da fase de exploração.",
+        description:
+          "Homologação da delimitação pela ANP, atribuição do nome oficial do campo e encerramento da fase de exploração.",
         actor: "anp",
         actorLabel: "ANP",
       },
       {
         title: "Ingresso na Fase de Produção",
-        description: "Início do prazo contratual de produção e contagem regressiva para submissão do Plano de Desenvolvimento.",
+        description:
+          "Início do prazo contratual de produção e contagem regressiva para submissão do Plano de Desenvolvimento.",
         actor: "milestone",
         actorLabel: "Marco Operacional",
       },
@@ -332,7 +375,8 @@ const MODULES: RegulatoryModule[] = [
     flowNodes: [
       {
         title: "Submissão do Plano de Desenvolvimento (PD)",
-        description: "Apresentação do projeto completo de infraestrutura, número de poços, curvas de produção e estimativa de Capex/Opex.",
+        description:
+          "Apresentação do projeto completo de infraestrutura, número de poços, curvas de produção e estimativa de Capex/Opex.",
         actor: "operator",
         actorLabel: "Operador",
       },
@@ -350,7 +394,8 @@ const MODULES: RegulatoryModule[] = [
       },
       {
         title: "Gestão de integridade e vida útil",
-        description: "Monitoramento de poços, plantas de processo e iniciativas de recuperação secundária/avançada (EOR).",
+        description:
+          "Monitoramento de poços, plantas de processo e iniciativas de recuperação secundária/avançada (EOR).",
         actor: "operator",
         actorLabel: "Operador",
       },
@@ -378,31 +423,39 @@ const MODULES: RegulatoryModule[] = [
     flowNodes: [
       {
         title: "Submissão do PDI",
-        description: "Apresentação do Programa de Descomissionamento de Instalações com antecedência mínima estabelecida em norma.",
+        description:
+          "Apresentação do Programa de Descomissionamento de Instalações com antecedência mínima estabelecida em norma.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Tamponamento e Abandono de Poços (P&A)",
-        description: "Isolamento permanente de intervalos permeáveis e colocação de plugues de cimento segundo padrões técnicos.",
+        description:
+          "Isolamento permanente de intervalos permeáveis e colocação de plugues de cimento segundo padrões técnicos.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Retirada de infraestrutura e limpeza",
-        description: "Desmantelamento de dutos, separadores, tanques e descontaminação de solo e áreas operacionais.",
+        description:
+          "Desmantelamento de dutos, separadores, tanques e descontaminação de solo e áreas operacionais.",
         actor: "operator",
         actorLabel: "Operador",
       },
       {
         title: "Termo de Encerramento e Devolução da Área",
-        description: "Vistoria da ANP e órgãos ambientais para emissão do Termo de Encerramento de Contrato e quitação.",
+        description:
+          "Vistoria da ANP e órgãos ambientais para emissão do Termo de Encerramento de Contrato e quitação.",
         actor: "milestone",
         actorLabel: "Marco Final",
       },
     ],
     documents: [
-      { acronym: "PDI", name: "Programa de Descomissionamento de Instalações", timing: "Antecedência de encerramento" },
+      {
+        acronym: "PDI",
+        name: "Programa de Descomissionamento de Instalações",
+        timing: "Antecedência de encerramento",
+      },
       { acronym: "RAP", name: "Relatório de Abandono de Poço", timing: "Após tamponamento" },
       { acronym: "RDA", name: "Relatório de Desativação e Recuperação Ambiental", timing: "Pós-limpeza" },
       { acronym: "TEC", name: "Termo de Encerramento de Contrato", timing: "Conclusão definitiva" },
@@ -428,8 +481,8 @@ export function RegulatoryExplorer() {
             <span className="section-tag tag-amber">Ciclo de Vida de E&amp;P</span>
             <h3 className="regulatory-lifecycle-title">Etapas da Regulação de Petróleo e Gás no Brasil</h3>
             <p className="regulatory-lifecycle-caption">
-              Selecione uma etapa para visualizar seu fluxograma simplificado, formulários da ANP,
-              prazos típicos e obrigações do operador.
+              Selecione uma etapa para visualizar seu fluxograma simplificado, formulários da ANP, prazos
+              típicos e obrigações do operador.
             </p>
           </div>
         </div>
@@ -461,7 +514,9 @@ export function RegulatoryExplorer() {
               <span className="section-tag tag-cyan">{activeModule.phaseTag}</span>
               <span className="badge badge-opc">Módulo {activeModule.stepNumber} de 8</span>
             </div>
-            <h4 id="current-module-title" className="module-view-title">{activeModule.title}</h4>
+            <h4 id="current-module-title" className="module-view-title">
+              {activeModule.title}
+            </h4>
             <p className="module-intro-text">{activeModule.lead}</p>
           </div>
         </header>
@@ -479,9 +534,7 @@ export function RegulatoryExplorer() {
                   <div className="flow-node-content">
                     <h5>{node.title}</h5>
                     <p>{node.description}</p>
-                    <span className={`flow-node-badge flow-node-${node.actor}`}>
-                      {node.actorLabel}
-                    </span>
+                    <span className={`flow-node-badge flow-node-${node.actor}`}>{node.actorLabel}</span>
                   </div>
                 </div>
               ))}
@@ -526,16 +579,18 @@ export function RegulatoryExplorer() {
 
         {/* Nota educacional de conformidade */}
         <div className="regulatory-disclaimer">
-          <span className="regulatory-disclaimer-icon" aria-hidden="true">ℹ️</span>
+          <span className="regulatory-disclaimer-icon" aria-hidden="true">
+            ℹ️
+          </span>
           <p>
-            <strong>Aviso de finalidade educacional:</strong> Os fluxogramas, prazos médios e formulários apresentados sintetizam
-            as normas vigentes da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) para apoio pedagógico.
-            Exigências específicas, prazos contratuais e minutas aplicáveis podem variar conforme rodada de licitação,
-            ciclo da Oferta Permanente ou modalidade de contrato (Concessão, Partilha ou Cessão Onerosa).
+            <strong>Aviso de finalidade educacional:</strong> Os fluxogramas, prazos médios e formulários
+            apresentados sintetizam as normas vigentes da Agência Nacional do Petróleo, Gás Natural e
+            Biocombustíveis (ANP) para apoio pedagógico. Exigências específicas, prazos contratuais e minutas
+            aplicáveis podem variar conforme rodada de licitação, ciclo da Oferta Permanente ou modalidade de
+            contrato (Concessão, Partilha ou Cessão Onerosa).
           </p>
         </div>
       </article>
     </div>
   );
 }
-

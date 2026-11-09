@@ -155,6 +155,8 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+# Erro de CSRF nas rotas /api/ responde em JSON (o site mostra a mensagem); no admin, a página padrão
+CSRF_FAILURE_VIEW = "apps.core.http.csrf_failure"
 
 # ---------------------------------------------------------------------------
 # Cabeçalhos de segurança (valem em todos os ambientes)
@@ -236,6 +238,10 @@ CORS_ALLOW_CREDENTIALS = False
 
 # Endereço do site; a raiz do Django redireciona para ele
 FRONTEND_URL = env_str("FRONTEND_URL", "http://localhost:3000")
+# O site (Next) repassa /api ao Django: os envios das contas chegam com a origem do site,
+# que precisa ser confiável para o CSRF aceitar o login e o cadastro.
+if FRONTEND_URL and FRONTEND_URL not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS = [*CSRF_TRUSTED_ORIGINS, FRONTEND_URL]
 
 # ---------------------------------------------------------------------------
 # Assistente de IA (RAG com Claude)

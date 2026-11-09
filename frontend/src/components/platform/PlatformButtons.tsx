@@ -34,7 +34,7 @@ export function LegalButton({ className, title, children }: ButtonProps) {
 export function AuthButton({ className, title, children }: ButtonProps) {
   const { openAuth } = usePlatform();
   return (
-    <button type="button" className={className} title={title} onClick={openAuth}>
+    <button type="button" className={className} title={title} onClick={() => openAuth("criar")}>
       {children}
     </button>
   );
@@ -70,8 +70,8 @@ export function HeaderAuthButton({ label = "Entrar" }: { label?: string }) {
     <button
       type="button"
       className="btn-auth-header btn-open-auth"
-      title="Cadastrar ou entrar na plataforma"
-      onClick={openAuth}
+      title="Entrar ou criar sua conta na plataforma"
+      onClick={() => openAuth("entrar")}
     >
       <UserIcon /> <span className="auth-label">{label}</span>
     </button>

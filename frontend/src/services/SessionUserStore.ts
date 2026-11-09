@@ -1,14 +1,22 @@
 /**
- * Quem se cadastrou para o acesso aos ambientes em RV nesta sessão do navegador.
+ * Conta que entrou na plataforma, como a interface a mostra (nome, perfil e e-mail).
  *
- * Fica no sessionStorage (vale entre páginas até fechar a aba) e só guarda o que a interface
- * mostra: nome e perfil. Não é autenticação — o back-end não confia nisso para nada.
+ * É só um espelho para a interface: quem decide se a pessoa está logada é a sessão do Django
+ * (cookie HttpOnly). O PlatformProvider confere /api/conta/ ao abrir cada página e atualiza
+ * este espelho. Fica no sessionStorage para o cabeçalho não piscar entre páginas.
  * O hook useSessionUser assina as mudanças com subscribe().
  */
 
 export interface SessionUser {
   nome: string;
   perfil: string;
+  /** E-mail da conta (identifica o progresso guardado). */
+  email?: string;
+}
+
+/** Chave do progresso da pessoa: o e-mail da conta (ou o nome, nos registros antigos). */
+export function userKey(user: SessionUser): string {
+  return user.email || user.nome;
 }
 
 const STORAGE_KEY = "pced_user";
@@ -37,7 +45,7 @@ export class SessionUserStore {
 
   /** Guarda o cadastro e avisa os assinantes. */
   signIn(user: SessionUser): void {
-    const value: SessionUser = { nome: user.nome, perfil: user.perfil };
+    const value: SessionUser = { nome: user.nome, perfil: user.perfil, email: user.email };
     try {
       this.storage?.setItem(STORAGE_KEY, JSON.stringify({ ...value, loggedIn: true }));
     } catch {
@@ -70,9 +78,13 @@ export class SessionUserStore {
     try {
       const parsed: unknown = JSON.parse(this.storage?.getItem(STORAGE_KEY) ?? "null");
       if (!parsed || typeof parsed !== "object") return null;
-      const { nome, perfil, loggedIn } = parsed as Record<string, unknown>;
+      const { nome, perfil, email, loggedIn } = parsed as Record<string, unknown>;
       if (loggedIn !== true || typeof nome !== "string" || !nome.trim()) return null;
-      return { nome, perfil: typeof perfil === "string" ? perfil : "" };
+      return {
+        nome,
+        perfil: typeof perfil === "string" ? perfil : "",
+        email: typeof email === "string" ? email : undefined,
+      };
     } catch {
       return null;
     }
