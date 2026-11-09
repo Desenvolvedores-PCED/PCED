@@ -130,3 +130,33 @@ class AccountTests(TestCase):
         self.assertEqual(saved["activities"], [{"type": "simulador-rv", "day": "2026-11-08"}])
         self.assertEqual(saved["profile"], {"bio": "Geóloga", "interests": "CCUS", "link": ""})
         self.assertNotIn("extra", LearningProgress.objects.get().dados)
+
+
+class SiteProxyCsrfTests(TestCase):
+    """Login vindo do site (proxy do Next) com origem diferente do endereço do Django."""
+
+    def setUp(self):
+        cache.clear()
+        self.client = Client(enforce_csrf_checks=True)
+        self.token = self.client.get("/api/conta/csrf/").json()["csrfToken"]
+        get_user_model().objects.create_user("dan@exemplo.com", "dan@exemplo.com", SENHA)
+
+    def sign_in(self, origin: str, forwarded_host: str | None):
+        extra = {"HTTP_X_CSRFTOKEN": self.token, "HTTP_ORIGIN": origin}
+        if forwarded_host:
+            extra["HTTP_X_FORWARDED_HOST"] = forwarded_host
+        return self.client.post(
+            "/api/conta/entrar/",
+            json.dumps({"email": "dan@exemplo.com", "senha": SENHA}),
+            content_type="application/json",
+            **extra,
+        )
+
+    def test_accepts_origin_of_the_site_that_proxied_the_request(self):
+        response = self.sign_in("http://127.0.0.1:3000", "127.0.0.1:3000")
+
+        self.assertEqual(response.status_code, 200)
+
+    def test_rejects_other_origins(self):
+        self.assertEqual(self.sign_in("https://site-malicioso.com", "127.0.0.1:3000").status_code, 403)
+        self.assertEqual(self.sign_in("https://site-malicioso.com", None).status_code, 403)

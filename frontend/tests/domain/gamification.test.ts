@@ -2,7 +2,7 @@
  * Regras de gamificação: dias seguidos, pontuação transparente e conquistas por ações reais.
  */
 
-import { POINTS, achievements, bestStreak, currentStreak, score } from "@/domain/learning/gamification";
+import { POINTS, achievementGroups, bestStreak, currentStreak, score } from "@/domain/learning/gamification";
 import { EMPTY_PROFILE, EMPTY_PROGRESS, type LearningProgress } from "@/services/LearningProgressStore";
 
 const MODULES = new Set(["m1", "m2", "m3", "m4"]);
@@ -40,37 +40,26 @@ test("a pontuação valoriza estudo e prática acima do acesso", () => {
   });
 });
 
-test("conquistas dependem de ações registradas", () => {
-  const unlocked = (progress: LearningProgress) =>
-    achievements(progress, MODULES, "2026-11-08")
-      .filter((badge) => badge.unlocked)
-      .map((badge) => badge.id);
+test("conquistas evoluem por níveis e dependem de ações registradas", () => {
+  const groups = (progress: LearningProgress) =>
+    Object.fromEntries(achievementGroups(progress, MODULES, "2026-11-08").map((g) => [g.id, g]));
 
-  expect(unlocked(EMPTY_PROGRESS)).toEqual([]);
-  expect(
-    unlocked({
-      completedModules: ["m1", "m2"],
-      accessDays: ["2026-11-08", "2026-11-07", "2026-11-06"],
-      activities: [
-        { type: "relatorio-screening", day: "2026-11-08" },
-        { type: "relatorio-agente", day: "2026-11-07" },
-      ],
-      profile: EMPTY_PROFILE,
-    }),
-  ).toEqual(["primeiro-modulo", "metade-modulos", "analista", "sequencia-3"]);
-});
+  const empty = groups(EMPTY_PROGRESS);
+  expect(Object.values(empty).every((g) => g.reached === 0)).toBe(true);
+  expect(empty.sequencia!.next).toMatchObject({ target: 3 });
 
-test("a sequência de dias sobe por níveis até a conquista máxima", () => {
-  const days = Array.from({ length: 8 }, (_, i) => `2026-11-${String(8 - i).padStart(2, "0")}`);
-  const badges = achievements({ ...EMPTY_PROGRESS, accessDays: days }, MODULES, "2026-11-08");
-  const tiers = badges.filter((badge) => badge.id.startsWith("sequencia-"));
+  const active = groups({
+    completedModules: ["m1", "m2"],
+    accessDays: Array.from({ length: 8 }, (_, i) => `2026-11-${String(8 - i).padStart(2, "0")}`),
+    activities: [
+      { type: "relatorio-screening", day: "2026-11-08" },
+      { type: "relatorio-agente", day: "2026-11-07" },
+    ],
+    profile: EMPTY_PROFILE,
+  });
 
-  expect(tiers.map((badge) => [badge.id, badge.unlocked])).toEqual([
-    ["sequencia-3", true],
-    ["sequencia-7", true],
-    ["sequencia-30", false],
-    ["sequencia-90", false],
-    ["sequencia-120", false],
-  ]);
-  expect(tiers[2]!.progress).toEqual({ current: 8, target: 30 });
+  expect(active.sequencia).toMatchObject({ value: 8, reached: 2, current: { target: 7 }, next: { target: 30 } });
+  expect(active.modulos).toMatchObject({ value: 2, reached: 2, next: { target: 4 } });
+  expect(active.analista).toMatchObject({ reached: 2, next: undefined });
+  expect(active.simulador!.reached).toBe(0);
 });

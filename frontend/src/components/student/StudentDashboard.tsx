@@ -17,7 +17,8 @@ import { usePlatform } from "@/components/platform/PlatformContext";
 import {
   ACTIVITY_LABELS,
   POINTS,
-  achievements,
+  type AchievementGroup,
+  achievementGroups,
   bestStreak,
   currentStreak,
   score,
@@ -31,6 +32,7 @@ import { userKey } from "@/services/SessionUserStore";
 import { signOutAccount } from "@/services/accountSession";
 import type { ThematicModule } from "@/types/api";
 
+import { Emblem } from "./Emblem";
 import { StudentSettings } from "./StudentSettings";
 import { StudentTools } from "./StudentTools";
 
@@ -39,21 +41,20 @@ type Section = "geral" | "modulos" | "conquistas" | "ferramentas" | "historico" 
 interface SectionLink {
   id: Section;
   label: string;
-  icon: string;
 }
 
 /** Acesso rápido: o que a pessoa usa no dia a dia. */
 const MAIN_SECTIONS: SectionLink[] = [
-  { id: "geral", label: "Visão geral", icon: "🏠" },
-  { id: "modulos", label: "Módulos", icon: "📘" },
-  { id: "ferramentas", label: "Ferramentas", icon: "🧰" },
-  { id: "conquistas", label: "Conquistas", icon: "🏅" },
+  { id: "geral", label: "Visão geral" },
+  { id: "modulos", label: "Módulos" },
+  { id: "ferramentas", label: "Ferramentas" },
+  { id: "conquistas", label: "Conquistas" },
 ];
 
 /** Conta: separado do acesso rápido, como nos menus de perfil. */
 const ACCOUNT_SECTIONS: SectionLink[] = [
-  { id: "historico", label: "Histórico", icon: "🕘" },
-  { id: "configuracoes", label: "Configurações", icon: "⚙️" },
+  { id: "historico", label: "Histórico" },
+  { id: "configuracoes", label: "Configurações" },
 ];
 
 const SECTIONS = [...MAIN_SECTIONS, ...ACCOUNT_SECTIONS];
@@ -92,9 +93,6 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
   if (!user) {
     return (
       <section className="card-glass student-gate">
-        <span className="student-gate-icon" aria-hidden="true">
-          🎓
-        </span>
         <h2 className="section-title">Sua área pessoal no Campo Escola Digital</h2>
         <p className="section-subtitle">
           Acompanhe os módulos que você estudou, acesse rapidamente as ferramentas e consulte seu histórico de
@@ -123,8 +121,10 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
   const streak = currentStreak(progress.accessDays, today);
   const best = bestStreak(progress.accessDays);
   const points = score(progress, known);
-  const badges = achievements(progress, known, today);
-  const unlocked = badges.filter((badge) => badge.unlocked).length;
+  const groups = achievementGroups(progress, known, today);
+  const levels = groups.reduce((sum, item) => sum + item.reached, 0);
+  const totalLevels = groups.reduce((sum, item) => sum + item.tiers.length, 0);
+  const earned = groups.filter((item) => item.current);
 
   const current = SECTIONS.find((item) => item.id === tab) ?? SECTIONS[0]!;
 
@@ -137,6 +137,20 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
           </div>
           <div className="student-profile-copy">
             <h2 className="student-name">{user.nome}</h2>
+            {earned.length > 0 && (
+              <ul className="student-emblems" aria-label="Emblemas conquistados">
+                {earned.map((item) => (
+                  <li key={item.id}>
+                    <Emblem
+                      size="sm"
+                      label={item.current!.emblem}
+                      level={item.reached}
+                      title={`${item.title}: ${item.current!.title}`}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
             {user.perfil && <p className="student-role">{user.perfil}</p>}
             <span className="student-points-chip">
               {points.total} {points.total === 1 ? "ponto" : "pontos"}
@@ -158,9 +172,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
           className="student-account"
           open={ACCOUNT_SECTIONS.some((item) => item.id === tab) || undefined}
         >
-          <summary className="student-account-summary">
-            <span aria-hidden="true">👤</span> Minha conta
-          </summary>
+          <summary className="student-account-summary">Minha conta</summary>
           <ul className="student-menu student-account-menu">
             {ACCOUNT_SECTIONS.map((item) => (
               <li key={item.id}>
@@ -173,7 +185,6 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
                 className="student-menu-item student-signout"
                 onClick={() => void signOutAccount()}
               >
-                <span aria-hidden="true">↩</span>
                 Sair
               </button>
             </li>
@@ -209,7 +220,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
                 <strong>{points.total}</strong> {points.total === 1 ? "ponto" : "pontos"}
               </p>
               <p className="student-card-detail">
-                {unlocked} de {badges.length} conquistas
+                {levels} de {totalLevels} níveis de conquista
               </p>
               <button type="button" className="btn btn-outline btn-sm" onClick={() => setTab("conquistas")}>
                 Ver conquistas
@@ -270,34 +281,9 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
 
         {tab === "conquistas" && (
           <>
-            <ul className="student-badges">
-              {badges.map((badge) => (
-                <li key={badge.id} className={`card-glass student-badge${badge.unlocked ? " unlocked" : ""}`}>
-                  <span className="student-badge-icon" aria-hidden="true">
-                    {badge.icon}
-                  </span>
-                  <div className="student-badge-copy">
-                    <h4 className="student-badge-title">{badge.title}</h4>
-                    <p className="student-badge-desc">{badge.description}</p>
-                    {badge.unlocked ? (
-                      <span className="student-badge-status">Conquistada</span>
-                    ) : badge.progress ? (
-                      <>
-                        <progress
-                          className="student-progress student-badge-progress"
-                          value={badge.progress.current}
-                          max={badge.progress.target}
-                          aria-label={`Progresso: ${badge.progress.current} de ${badge.progress.target}`}
-                        />
-                        <span className="student-badge-status">
-                          {badge.progress.current} de {badge.progress.target}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="student-badge-status">Bloqueada</span>
-                    )}
-                  </div>
-                </li>
+            <ul className="student-achievements">
+              {groups.map((item) => (
+                <AchievementCard key={item.id} group={item} />
               ))}
             </ul>
             <details className="card-glass student-score">
@@ -346,8 +332,7 @@ export function StudentDashboard({ modules }: StudentDashboardProps) {
           ))}
 
         <p className="student-note">
-          Seu progresso fica salvo neste navegador. Com o login por senha, ele passará a acompanhar sua conta
-          em qualquer dispositivo.
+          Seu progresso fica salvo na sua conta e aparece em qualquer dispositivo em que você entrar.
         </p>
       </div>
     </div>
@@ -370,8 +355,59 @@ function MenuButton({
       aria-current={active ? "page" : undefined}
       onClick={() => onSelect(item.id)}
     >
-      <span aria-hidden="true">{item.icon}</span>
       {item.label}
     </button>
+  );
+}
+
+function AchievementCard({ group }: { group: AchievementGroup }) {
+  const shown = group.current ?? group.tiers[0];
+  if (!shown) return null;
+  const from = group.current?.target ?? 0;
+  return (
+    <li className={`card-glass student-achievement${group.current ? " unlocked" : ""}`}>
+      <Emblem
+        label={shown.emblem}
+        level={group.reached}
+        title={group.current ? `${group.title}: ${group.current.title}` : `${group.title}: bloqueada`}
+      />
+      <div className="student-achievement-copy">
+        <h4 className="student-badge-title">{group.title}</h4>
+        <p className="student-achievement-level">
+          {group.current
+            ? `${group.current.title} · nível ${group.reached} de ${group.tiers.length}`
+            : "Ainda não alcançada"}
+        </p>
+        {group.next ? (
+          <>
+            <progress
+              className="student-progress student-badge-progress"
+              value={Math.max(0, group.value - from)}
+              max={group.next.target - from}
+              aria-label={`Progresso até ${group.next.title}`}
+            />
+            <p className="student-badge-desc">
+              Próximo: <strong>{group.next.title}</strong> — {Math.min(group.value, group.next.target)} de{" "}
+              {group.next.target} {group.unit}
+            </p>
+          </>
+        ) : (
+          <p className="student-badge-desc">Nível máximo alcançado.</p>
+        )}
+        {group.tiers.length > 1 && (
+          <ol className="student-tiers" aria-label="Níveis">
+            {group.tiers.map((tier, index) => (
+              <li
+                key={tier.target}
+                className={index < group.reached ? "reached" : undefined}
+                title={tier.title}
+              >
+                {tier.emblem}
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </li>
   );
 }

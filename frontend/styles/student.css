@@ -751,3 +751,125 @@ details.student-score {
     padding-top: 0;
   }
 }
+
+/* Emblemas (hexágono em SVG, cores por nível) */
+.emblem {
+  flex-shrink: 0;
+  display: block;
+}
+
+.emblem-lg {
+  width: 64px;
+  height: 70px;
+}
+
+.emblem-sm {
+  width: 22px;
+  height: 24px;
+}
+
+.emblem-shape {
+  fill: var(--emblem-dark);
+}
+
+.emblem-inner {
+  fill: var(--emblem-light);
+}
+
+.emblem-text {
+  fill: #0a0e17;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.emblem-sm .emblem-text {
+  font-size: 13px;
+}
+
+.emblem-locked {
+  --emblem-dark: var(--border-subtle);
+  --emblem-light: var(--surface-overlay);
+}
+
+.emblem-locked .emblem-text {
+  fill: var(--text-muted);
+}
+
+.emblem-l1 { --emblem-dark: #92400e; --emblem-light: #d97706; }
+.emblem-l2 { --emblem-dark: #64748b; --emblem-light: #cbd5e1; }
+.emblem-l3 { --emblem-dark: #b45309; --emblem-light: #fbbf24; }
+.emblem-l4 { --emblem-dark: #0e7490; --emblem-light: #67e8f9; }
+.emblem-l5 { --emblem-dark: #6d28d9; --emblem-light: #c4b5fd; }
+
+.student-emblems {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Conquistas agrupadas por natureza */
+.student-achievements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 14px;
+}
+
+.student-achievement {
+  display: flex;
+  gap: 16px;
+  padding: 18px;
+  align-items: flex-start;
+}
+
+.student-achievement.unlocked {
+  border-color: var(--color-primary);
+}
+
+.student-achievement-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-achievement-level {
+  margin: 2px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.student-achievement:not(.unlocked) .student-achievement-level {
+  color: var(--text-muted);
+}
+
+.student-tiers {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.student-tiers li {
+  min-width: 34px;
+  padding: 2px 8px;
+  text-align: center;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.student-tiers li.reached {
+  border-color: var(--color-primary);
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-primary);
+}

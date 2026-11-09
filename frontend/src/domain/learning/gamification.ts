@@ -73,82 +73,93 @@ export function score(progress: LearningProgress, moduleIds: ReadonlySet<string>
   return { total: modules + activities + access, modules, activities, access };
 }
 
-export interface Achievement {
-  id: string;
-  icon: string;
+/** Um nível de uma conquista: a meta e o nome que a pessoa recebe ao alcançá-la. */
+export interface AchievementTier {
+  target: number;
   title: string;
-  description: string;
-  unlocked: boolean;
-  /** Quanto falta, para conquistas por meta numérica (mostrado enquanto bloqueada). */
-  progress?: { current: number; target: number };
+  /** Texto curto do emblema (ex.: "7" dias, "50%"). */
+  emblem: string;
 }
 
-/** Níveis da conquista de sequência de dias: cada um leva ao próximo, até o máximo. */
-export const STREAK_TIERS: readonly { days: number; icon: string; title: string }[] = [
-  { days: 3, icon: "🔥", title: "Constância" },
-  { days: 7, icon: "🏅", title: "Semana completa" },
-  { days: 30, icon: "🥈", title: "Mês de estudo" },
-  { days: 90, icon: "🥇", title: "Trimestre dedicado" },
-  { days: 120, icon: "🏆", title: "Referência do Campo Escola" },
+/**
+ * Conquista que evolui por níveis (como as sequências de aplicativos de estudo): ao
+ * alcançar um nível, a meta seguinte passa a ser exibida com o progresso até ela.
+ */
+export interface AchievementGroup {
+  id: "sequencia" | "modulos" | "analista" | "simulador";
+  title: string;
+  /** Unidade da contagem, no plural (ex.: "dias seguidos"). */
+  unit: string;
+  tiers: AchievementTier[];
+  /** Valor atual medido (dias seguidos, módulos estudados, tipos de relatório...). */
+  value: number;
+  /** Quantos níveis já foram alcançados (0 = nenhum). */
+  reached: number;
+  /** Próximo nível a alcançar (undefined quando todos foram alcançados). */
+  next?: AchievementTier;
+  /** Nível mais alto já alcançado. */
+  current?: AchievementTier;
+}
+
+/** Níveis da sequência de dias seguidos, até a conquista máxima. */
+export const STREAK_TIERS: AchievementTier[] = [
+  { target: 3, title: "Constância", emblem: "3" },
+  { target: 7, title: "Semana completa", emblem: "7" },
+  { target: 30, title: "Mês de estudo", emblem: "30" },
+  { target: 90, title: "Trimestre dedicado", emblem: "90" },
+  { target: 120, title: "Referência do Campo Escola", emblem: "120" },
 ];
 
-/** Conquistas, todas derivadas de ações registradas (nenhuma depende só de acesso). */
-export function achievements(
+function group(
+  id: AchievementGroup["id"],
+  title: string,
+  unit: string,
+  tiers: AchievementTier[],
+  value: number,
+): AchievementGroup {
+  const reached = tiers.filter((tier) => value >= tier.target).length;
+  return { id, title, unit, tiers, value, reached, next: tiers[reached], current: tiers[reached - 1] };
+}
+
+/** Conquistas agrupadas por natureza, todas derivadas de ações registradas. */
+export function achievementGroups(
   progress: LearningProgress,
   moduleIds: ReadonlySet<string>,
   today: string,
-): Achievement[] {
+): AchievementGroup[] {
   const studied = progress.completedModules.filter((id) => moduleIds.has(id)).length;
   const total = moduleIds.size;
   const types = new Set(progress.activities.map((a) => a.type));
   const streak = Math.max(currentStreak(progress.accessDays, today), bestStreak(progress.accessDays));
-  const half = Math.ceil(total / 2);
+
+  const moduleTiers: AchievementTier[] = total
+    ? [
+        { target: 1, title: "Primeiros passos", emblem: "1" },
+        { target: Math.ceil(total / 2), title: "Meio caminho", emblem: "50%" },
+        { target: total, title: "Trilha completa", emblem: "100%" },
+      ]
+    : [];
+  const reports = Number(types.has("relatorio-screening")) + Number(types.has("relatorio-agente"));
 
   return [
-    {
-      id: "primeiro-modulo",
-      icon: "📘",
-      title: "Primeiros passos",
-      description: "Estudar o primeiro módulo temático.",
-      unlocked: studied >= 1,
-    },
-    {
-      id: "metade-modulos",
-      icon: "📚",
-      title: "Meio caminho",
-      description: "Estudar metade dos módulos temáticos.",
-      unlocked: total > 0 && studied >= half,
-      progress: total > 0 ? { current: Math.min(studied, half), target: half } : undefined,
-    },
-    {
-      id: "todos-modulos",
-      icon: "🎓",
-      title: "Trilha completa",
-      description: "Estudar todos os módulos temáticos.",
-      unlocked: total > 0 && studied >= total,
-      progress: total > 0 ? { current: studied, target: total } : undefined,
-    },
-    {
-      id: "pratica-rv",
-      icon: "🥽",
-      title: "Em campo virtual",
-      description: "Abrir uma sessão no simulador RV.",
-      unlocked: types.has("simulador-rv"),
-    },
-    {
-      id: "analista",
-      icon: "🧪",
-      title: "Analista",
-      description: "Emitir um relatório de screening e um do Agente Geológico.",
-      unlocked: types.has("relatorio-screening") && types.has("relatorio-agente"),
-    },
-    ...STREAK_TIERS.map((tier) => ({
-      id: `sequencia-${tier.days}`,
-      icon: tier.icon,
-      title: tier.title,
-      description: `Acessar a plataforma ${tier.days} dias seguidos.`,
-      unlocked: streak >= tier.days,
-      progress: { current: Math.min(streak, tier.days), target: tier.days },
-    })),
+    group("sequencia", "Sequência de dias", "dias seguidos", STREAK_TIERS, streak),
+    group("modulos", "Trilha de módulos", "módulos estudados", moduleTiers, studied),
+    group(
+      "analista",
+      "Analista",
+      "tipos de relatório emitidos",
+      [
+        { target: 1, title: "Primeira análise", emblem: "A" },
+        { target: 2, title: "Analista completo", emblem: "A+" },
+      ],
+      reports,
+    ),
+    group(
+      "simulador",
+      "Campo virtual",
+      "sessões no simulador",
+      [{ target: 1, title: "Em campo virtual", emblem: "RV" }],
+      types.has("simulador-rv") ? 1 : 0,
+    ),
   ];
 }
