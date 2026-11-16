@@ -253,6 +253,12 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
                 <span className={`legend-dot ${item.dot}`} aria-hidden="true" /> {item.label}
               </div>
             ))}
+            {mode === "real" && (
+              <div className="map-legend-item map-legend-note">
+                Camadas oficiais da ANP (bacias, blocos, sísmica, campos, dutos e poços): ligue e desligue no
+                botão de camadas, no canto do mapa. Clique no mapa para ver os dados.
+              </div>
+            )}
           </div>
         </div>
       </div>

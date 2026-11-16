@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "apps.geoagent",
     "apps.forum",
     "apps.desafios",
+    "apps.anp",
     # Histórico de migrações do app antigo (as tabelas vieram dele); sem código próprio
     "portal",
 ]
@@ -214,6 +215,8 @@ RATE_LIMITS = {
     # recalcula enquanto o visitante digita, com espera entre as teclas
     "geoagent_analysis": env_str("RATE_LIMIT_GEOAGENT_ANALYSIS", "60/m"),
     "geoagent_validation": env_str("RATE_LIMIT_GEOAGENT_VALIDATION", "20/h"),
+    # Mapa: cada clique consulta o servidor da ANP (até uma consulta por camada ligada)
+    "anp_info": env_str("RATE_LIMIT_ANP_INFO", "60/m"),
 }
 
 # Documentos da base de conhecimento (upload no admin)
@@ -300,3 +303,11 @@ LOGGING = {
         "apps": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }
+
+# ---------------------------------------------------------------------------
+# Camadas da ANP no mapa (apps/anp)
+# ---------------------------------------------------------------------------
+
+# GeoServer público do GeoMaps da ANP, consultado ao clicar no mapa (GetFeatureInfo)
+ANP_WMS_URL = env_str("ANP_WMS_URL", "https://geomaps.anp.gov.br/geoserver/wms")
+ANP_TIMEOUT_SECONDS = env_float("ANP_TIMEOUT_SECONDS", 10)

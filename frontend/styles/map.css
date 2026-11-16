@@ -214,6 +214,14 @@
   color: var(--text-muted);
 }
 
+.map-legend-note {
+  max-width: 260px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
 .legend-dot {
   width: 10px;
   height: 10px;
@@ -298,6 +306,86 @@
 
 .leaflet-tooltip.leaflet-field-label::before {
   display: none;
+}
+
+/* Camadas da ANP: rótulos com legenda no controle de camadas e balão com os dados do clique */
+.leaflet-basin-map .leaflet-control-layers-overlays label {
+  margin: 2px 0;
+}
+
+.anp-layer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.anp-legend-icon {
+  max-width: 18px;
+  max-height: 28px;
+  object-fit: contain;
+}
+
+.anp-popup-wrapper .leaflet-popup-content {
+  margin: 10px 12px;
+  font-family: var(--font-display);
+}
+
+.anp-popup {
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #1f2937;
+}
+
+.anp-popup-item + .anp-popup-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.anp-popup-type {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0e7490;
+}
+
+.anp-popup-title {
+  margin: 2px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.anp-popup-attrs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0;
+}
+
+.anp-popup-attrs dt {
+  color: #6b7280;
+}
+
+.anp-popup-attrs dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.anp-popup p {
+  margin: 0;
+}
+
+.anp-popup-warning {
+  color: #b45309;
+}
+
+.anp-popup .anp-popup-source {
+  margin-top: 8px;
+  font-size: 0.65rem;
+  color: #6b7280;
 }
 
 /* SVG Map Render Viewport */

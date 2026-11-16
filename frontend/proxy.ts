@@ -27,8 +27,10 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Páginas apenas: a API (repassada ao Django), arquivos estáticos e imagens ficam de fora
-      source: "/((?!api|admin|static|_next/static|_next/image|favicon.ico|assets|screening-report.css).*)",
+      // Páginas apenas: a API (repassada ao Django), arquivos estáticos e imagens (inclusive as
+      // camadas da ANP em /mapa-anp) ficam de fora
+      source:
+        "/((?!api|admin|static|mapa-anp|_next/static|_next/image|favicon.ico|assets|screening-report.css).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

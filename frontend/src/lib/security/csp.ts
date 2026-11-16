@@ -15,7 +15,10 @@ import { UNITY_FRAME_ORIGINS } from "@/lib/unity";
 /** Origem do CAPTCHA (Cloudflare Turnstile), carregado sob demanda pelo chat. */
 export const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
-/** Servidores de imagens (tiles) do mapa real: OpenStreetMap e satélite da Esri. */
+/**
+ * Servidores de imagens (tiles) do mapa real: OpenStreetMap e satélite da Esri. As camadas da
+ * ANP vêm do próprio site ('self'; ver src/lib/anp/tiles.ts).
+ */
 export const MAP_TILE_ORIGINS = ["https://tile.openstreetmap.org", "https://server.arcgisonline.com"];
 
 /** Nonce aleatório de 128 bits em base64 (gerado pelo Web Crypto, disponível no proxy). */
