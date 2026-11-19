@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 const NAV: NavLink[] = [
   { href: "#visao-geral", label: "Visão Geral" },
   { href: "#ciclo-vida", label: "Ciclo de Vida" },
+  { href: "#fluxograma-modulo", label: "Fluxogramas" },
   { href: "#modulos", label: "Módulos Regulatórios" },
 ];
 

@@ -12,9 +12,14 @@
  * 6. Declaração de Comercialidade
  * 7. Desenvolvimento e Produção
  * 8. Descomissionamento
+ *
+ * Entre o ciclo de vida e o painel do módulo fica o fluxograma do módulo (RegulatoryFlowchart),
+ * ligado nos dois sentidos aos itens do "Fluxo de Atividades & Decisões".
  */
 
 import { useState } from "react";
+
+import { FLOWCHART_ID, RegulatoryFlowchart } from "./RegulatoryFlowchart";
 
 export interface RegulatoryModule {
   id: string;
@@ -38,7 +43,7 @@ export interface RegulatoryModule {
   obligations: string[];
 }
 
-const MODULES: RegulatoryModule[] = [
+export const MODULES: RegulatoryModule[] = [
   {
     id: "licitacao-opc",
     stepNumber: 1,
@@ -468,9 +473,46 @@ const MODULES: RegulatoryModule[] = [
   },
 ];
 
+const MODULE_NUMBERS: Record<string, number> = Object.fromEntries(MODULES.map((m) => [m.id, m.stepNumber]));
+
+/** id do item "Fluxo de Atividades & Decisões" (alvo dos cliques no fluxograma). */
+const stepElementId = (moduleId: string, step: number) => `etapa-${moduleId}-${step + 1}`;
+
+/** Rola até o elemento e leva o foco a ele (acessível por teclado e leitor de tela). */
+function revealElement(element: HTMLElement | null) {
+  if (!element) return;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  element.focus({ preventScroll: true });
+}
+
 export function RegulatoryExplorer() {
   const [activeModuleId, setActiveModuleId] = useState(MODULES[0]!.id);
+  const [highlightedStep, setHighlightedStep] = useState<number | null>(null);
   const activeModule = MODULES.find((m) => m.id === activeModuleId) ?? MODULES[0]!;
+
+  function selectModule(moduleId: string) {
+    setActiveModuleId(moduleId);
+    setHighlightedStep(null);
+  }
+
+  /** Fluxograma → item do módulo. */
+  function showStep(step: number) {
+    setHighlightedStep(step);
+    revealElement(document.getElementById(stepElementId(activeModule.id, step)));
+  }
+
+  /** Item do módulo → nó(s) do fluxograma. */
+  function showInFlowchart(step: number) {
+    setHighlightedStep(step);
+    revealElement(document.querySelector<HTMLElement>(`#${FLOWCHART_ID} [data-flow-step="${step}"]`));
+  }
+
+  /** Nó que leva a outro módulo: troca o módulo e volta ao topo do fluxograma. */
+  function gotoModule(moduleId: string) {
+    selectModule(moduleId);
+    window.requestAnimationFrame(() => revealElement(document.getElementById(FLOWCHART_ID)));
+  }
 
   return (
     <div className="regulatory-interactive-container">
@@ -495,7 +537,7 @@ export function RegulatoryExplorer() {
                 key={mod.id}
                 type="button"
                 className={`lifecycle-step${isActive ? " is-active" : ""}`}
-                onClick={() => setActiveModuleId(mod.id)}
+                onClick={() => selectModule(mod.id)}
                 aria-current={isActive ? "step" : undefined}
               >
                 <span className="lifecycle-step-num">{mod.stepNumber}</span>
@@ -505,6 +547,16 @@ export function RegulatoryExplorer() {
           })}
         </nav>
       </section>
+
+      {/* Fluxograma do módulo selecionado, ligado aos itens do painel abaixo */}
+      <RegulatoryFlowchart
+        moduleId={activeModule.id}
+        moduleNumber={activeModule.stepNumber}
+        highlightedStep={highlightedStep}
+        moduleNumbers={MODULE_NUMBERS}
+        onSelectStep={showStep}
+        onGotoModule={gotoModule}
+      />
 
       {/* Painel de Detalhes do Módulo Selecionado */}
       <article className="regulatory-module-view" aria-labelledby="current-module-title">
@@ -529,12 +581,20 @@ export function RegulatoryExplorer() {
             </h5>
             <div className="flow-nodes-list">
               {activeModule.flowNodes.map((node, i) => (
-                <div key={node.title} className="flow-node">
+                <div
+                  key={node.title}
+                  id={stepElementId(activeModule.id, i)}
+                  tabIndex={-1}
+                  className={`flow-node${highlightedStep === i ? " is-highlighted" : ""}`}
+                >
                   <span className="flow-node-index">{i + 1}</span>
                   <div className="flow-node-content">
                     <h5>{node.title}</h5>
                     <p>{node.description}</p>
                     <span className={`flow-node-badge flow-node-${node.actor}`}>{node.actorLabel}</span>
+                    <button type="button" className="flow-node-locate" onClick={() => showInFlowchart(i)}>
+                      Ver no fluxograma <span aria-hidden="true">↑</span>
+                    </button>
                   </div>
                 </div>
               ))}
