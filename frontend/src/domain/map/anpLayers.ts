@@ -3,8 +3,8 @@
  *
  * As imagens vêm do GeoServer público da ANP (WMS), repassadas pelo próprio site
  * (app/mapa-anp/...). Os dados de um ponto clicado passam pelo Django (/api/anp/info/), que os
- * filtra e formata; a busca por nome também (/api/anp/busca/). As chaves (`id`) são as mesmas
- * de backend/apps/anp/camadas.py.
+ * filtra e formata; a busca com filtros (/api/anp/busca/, /api/anp/filtros/) e o detalhe de um
+ * item (/api/anp/item/) também. As chaves (`id`) são as mesmas de backend/apps/anp/camadas.py.
  */
 
 import type { Geometry } from "geojson";
@@ -127,12 +127,16 @@ export interface AnpAttribute {
   valor: string;
 }
 
-/** Item devolvido por /api/anp/info/. */
+/** Item devolvido por /api/anp/info/ (clique) e base dos itens da busca. */
 export interface AnpFeature {
+  /** Camada do mapa (ANP_LAYERS) em que o item é desenhado. */
   camada: string;
   tipo: string;
   titulo: string;
   atributos: AnpAttribute[];
+  /** Modalidade da busca e id do detalhe (/api/anp/item/); null quando não há detalhe. */
+  modalidade?: string | null;
+  id?: string | null;
 }
 
 export interface AnpFeatureInfo {
@@ -152,10 +156,6 @@ export function anpInfoUrl(layerIds: readonly string[], lat: number, lng: number
   return `/api/anp/info/?${params}`;
 }
 
-/** Camadas da busca por nome, na ordem dos grupos de sugestões (como SEARCH_LAYERS no Django). */
-export const ANP_SEARCH_LAYERS = ["pocos", "campos", "bacias", "blocos"] as const;
-export type AnpSearchLayer = (typeof ANP_SEARCH_LAYERS)[number];
-
 /** Limites do texto da busca (os mesmos do Django). */
 export const SEARCH_MIN_CHARS = 2;
 export const SEARCH_MAX_CHARS = 60;
@@ -163,25 +163,63 @@ export const SEARCH_MAX_CHARS = 60;
 /** Caixa [oeste, sul, leste, norte] em graus. */
 export type Bbox = [number, number, number, number];
 
-/** Item devolvido pela busca: o mesmo do clique + caixa e geometria simplificada (GeoJSON). */
-export interface AnpSearchResult extends AnpFeature {
-  bbox: Bbox;
+/** Item da busca e do detalhe: o do clique + subtítulo, selos, caixa e geometria simplificada. */
+export interface AnpSearchItem extends AnpFeature {
+  modalidade: string;
+  id: string;
+  subtitulo: string;
+  selos: string[];
+  bbox: Bbox | null;
   geometria: Geometry | null;
+  /** Por que o item apareceu, quando não foi pelo nome (ex.: "Reservatório: Sergi"). */
+  motivo?: string;
+}
+
+/** Resultados de uma modalidade (aba) na busca. */
+export interface AnpSearchGroup {
+  modalidade: string;
+  rotulo: string;
+  total: number;
+  pagina: number;
+  limite: number;
+  itens: AnpSearchItem[];
 }
 
 export interface AnpSearchResponse {
-  resultados: AnpSearchResult[];
+  grupos: AnpSearchGroup[];
   indisponiveis: string[];
+  bacia: string;
   fonte: string;
 }
 
-/** Endereço da busca por nome (por padrão em poços, campos, bacias e blocos). */
-export function anpSearchUrl(query: string, layerIds: readonly string[] = ANP_SEARCH_LAYERS): string {
-  const params = new URLSearchParams({ q: query.trim(), camadas: layerIds.join(",") });
-  return `/api/anp/busca/?${params}`;
+export interface AnpFilterOption {
+  valor: string;
+  rotulo: string;
+  total?: number;
 }
 
-/** Endereço da lista de campos de produção da ANP numa bacia (lista lateral do mapa). */
-export function anpFieldsUrl(basin = "Recôncavo"): string {
-  return `/api/anp/campos/?${new URLSearchParams({ bacia: basin })}`;
+/** Filtro de uma modalidade (definido no Django, em apps/anp/filtros.py). */
+export interface AnpFilterDef {
+  chave: string;
+  rotulo: string;
+  tipo: "escolha" | "texto" | "intervalo_numero" | "intervalo_data";
+  opcoes?: AnpFilterOption[];
+  min?: number;
+  max?: number;
+}
+
+export interface AnpFiltersResponse {
+  camada: string;
+  rotulo: string;
+  bacia: string;
+  filtros: AnpFilterDef[];
+  bacias: string[];
+}
+
+export function anpFiltersUrl(modality: string, basin: string): string {
+  return `/api/anp/filtros/?${new URLSearchParams({ camada: modality, bacia: basin })}`;
+}
+
+export function anpItemUrl(modality: string, id: string): string {
+  return `/api/anp/item/?${new URLSearchParams({ camada: modality, id })}`;
 }
