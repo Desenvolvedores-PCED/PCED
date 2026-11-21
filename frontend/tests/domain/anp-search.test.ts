@@ -4,12 +4,13 @@
 
 import { describe, expect, it } from "vitest";
 
-import { anpSearchUrl, type AnpSearchResult } from "@/domain/map/anpLayers";
+import { anpFieldsUrl, anpSearchUrl, type AnpSearchResult } from "@/domain/map/anpLayers";
 import {
   canSearch,
   flattenGroups,
   groupResults,
   matchRank,
+  matchSeedField,
   moveActive,
   normalizeName,
 } from "@/domain/map/anpSearch";
@@ -93,5 +94,32 @@ describe("anpSearchUrl", () => {
       q: "Candeias",
       camadas: "pocos,campos,bacias,blocos",
     });
+  });
+});
+
+describe("matchSeedField", () => {
+  const fields = [
+    { nome: "Campo de Candeias" },
+    { nome: "Campo de Água Grande" },
+    { nome: "Campo Fazenda Mamoeiro" },
+  ];
+
+  it("acha o campo do site pelo nome normalizado", () => {
+    expect(matchSeedField(fields, "CANDEIAS")).toBe(fields[0]);
+    expect(matchSeedField(fields, "ÁGUA GRANDE")).toBe(fields[1]);
+    expect(matchSeedField(fields, "fazenda mamoeiro")).toBe(fields[2]);
+  });
+
+  it("sem correspondência devolve null (nome parecido não basta)", () => {
+    expect(matchSeedField(fields, "CANDEIAS NORTE")).toBeNull();
+    expect(matchSeedField([], "CANDEIAS")).toBeNull();
+  });
+});
+
+describe("anpFieldsUrl", () => {
+  it("pede os campos da Bacia do Recôncavo", () => {
+    const url = new URL(anpFieldsUrl(), "http://x");
+    expect(url.pathname).toBe("/api/anp/campos/");
+    expect(url.searchParams.get("bacia")).toBe("Recôncavo");
   });
 });

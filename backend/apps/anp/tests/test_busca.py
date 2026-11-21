@@ -208,3 +208,45 @@ class SearchApiTests(SimpleTestCase):
         urlopen.return_value = geoserver([])
         self.assertEqual(self.get().status_code, 200)
         self.assertEqual(self.get(q="Taquipe").status_code, 429)
+
+
+class BasinFieldsApiTests(SimpleTestCase):
+    def setUp(self):
+        cache.clear()
+
+    def get(self, **params):
+        return self.client.get(reverse("anp:campos"), {"bacia": "Recôncavo", **params})
+
+    def test_path(self):
+        self.assertEqual(reverse("anp:campos"), "/api/anp/campos/")
+
+    @mock.patch("apps.anp.cliente.urllib.request.urlopen")
+    def test_lists_basin_fields_alphabetically_with_long_cache(self, urlopen):
+        urlopen.return_value = geoserver(
+            [feature({**FIELD, "NOM_CAMPO": n}) for n in ("TAQUIPE", "ÁGUA GRANDE", "CANDEIAS")]
+        )
+        data = self.get().json()
+        self.assertEqual([r["titulo"] for r in data["resultados"]], ["ÁGUA GRANDE", "CANDEIAS", "TAQUIPE"])
+        self.assertTrue(all(r["bbox"] and r["geometria"] for r in data["resultados"]))
+        query = query_of(urlopen.call_args.args[0])
+        self.assertEqual(query["typeNames"], "sisroc:field_shp_geoanp")
+        self.assertEqual(query["CQL_FILTER"], "strStripAccents(NOM_BACIA) ILIKE '%reconcavo%'")
+        self.get(bacia="recôncavo")
+        self.assertEqual(urlopen.call_count, 1)
+
+    @mock.patch("apps.anp.cliente.urllib.request.urlopen")
+    def test_invalid_basin(self, urlopen):
+        urlopen.side_effect = lambda request, timeout: geoserver([])
+        for bacia in ("", "x", "a%", "Rec' OR '1"):
+            with self.subTest(bacia=bacia):
+                response = self.get(bacia=bacia)
+                if bacia == "Rec' OR '1":
+                    # Aspas são aceitas, mas ficam dentro do literal do CQL
+                    self.assertEqual(response.status_code, 200)
+                    self.assertIn("ILIKE '%rec'' or ''1%'", query_of(urlopen.call_args.args[0])["CQL_FILTER"])
+                else:
+                    self.assertEqual(response.status_code, 400)
+
+    @mock.patch("apps.anp.cliente.urllib.request.urlopen", side_effect=urllib.error.URLError("x"))
+    def test_anp_down_is_502(self, _urlopen):
+        self.assertEqual(self.get().status_code, 502)

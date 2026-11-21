@@ -3,127 +3,79 @@
 /**
  * Seção "Mapa Interativo da Bacia do Recôncavo" (#mapa-bacia).
  *
- * Junta as peças do SIG: filtros por tipo e por método de elevação, botões de camadas,
- * lista rápida de campos com o contador, o mapa em si e a gaveta de detalhes.
+ * Junta as peças do SIG: a busca por nome (poços, campos, bacias e blocos da ANP), a lista
+ * lateral com os campos de produção da ANP na bacia, o mapa em si e a gaveta de detalhes.
+ * Os campos vêm só das camadas oficiais da ANP; quando um deles tem o mesmo nome de um campo
+ * do conteúdo do site (`fields`), a gaveta mostra também o acervo, a entrevista e a RV.
  *
  * O MapExplorer não sabe como o mapa é desenhado: conversa com ele só pelas props de
- * MapViewProps. Há duas vistas — o mapa real (LeafletBasinMap, padrão) e o esquemático em SVG
- * (SvgBasinMap, o único com as camadas temáticas) — e outra (ex.: OpenLayers + QGIS Server)
- * entraria do mesmo jeito.
+ * MapViewProps (hoje o LeafletBasinMap; outro, como OpenLayers + QGIS Server, entraria igual).
  */
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { LegalButton } from "@/components/platform/PlatformButtons";
-import { ALL, FieldFilter } from "@/domain/map/FieldFilter";
-import type { AnpFeatureInfo, AnpSearchResponse, AnpSearchResult } from "@/domain/map/anpLayers";
-import { type AnpQueryStatus, MAP_LAYERS, type MapLayerId } from "@/domain/map/MapView";
-import type { Field, FieldType } from "@/types/api";
+import { attributeValue } from "@/domain/map/anpFeatures";
+import {
+  type AnpFeature,
+  type AnpFeatureInfo,
+  anpFieldsUrl,
+  type AnpSearchResponse,
+  type AnpSearchResult,
+} from "@/domain/map/anpLayers";
+import { matchSeedField } from "@/domain/map/anpSearch";
+import type { AnpQueryStatus } from "@/domain/map/MapView";
+import type { Field } from "@/types/api";
 
 import { type AnpDrawerState, AnpFeatureDrawer } from "./AnpFeatureDrawer";
 import { AnpSearch } from "./AnpSearch";
-import { FieldDrawer } from "./FieldDrawer";
+import { FieldExtras } from "./FieldExtras";
 import { LeafletBasinMap } from "./LeafletBasinMap";
-import { SvgBasinMap } from "./SvgBasinMap";
 
-type MapMode = "real" | "schematic";
+const FIELDS_ERROR = "Não foi possível carregar os campos da ANP.";
 
-const MAP_MODES: { value: MapMode; label: string }[] = [
-  { value: "real", label: "Mapa Real" },
-  { value: "schematic", label: "Esquemático" },
-];
+type FieldListState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ok"; response: AnpSearchResponse };
 
-/** Classe do selo de tipo na lista rápida. */
-const TYPE_BADGES: Record<FieldType, string> = {
-  oleo: "badge-oil",
-  gas: "badge-gas",
-  transicao: "badge-transition",
-  opc: "badge-opc",
-};
-
-const CATEGORY_PILLS: { value: string; label: string; dot?: string }[] = [
-  { value: ALL, label: "Todos" },
-  { value: "oleo", label: "Óleo", dot: "dot-oil" },
-  { value: "gas", label: "Gás Natural", dot: "dot-gas" },
-  { value: "transicao", label: "CCUS / Transição", dot: "dot-ccus" },
-  { value: "opc", label: "Oferta Permanente", dot: "dot-opc" },
-];
-
-const METHOD_PILLS: { value: string; label: string }[] = [
-  { value: ALL, label: "Todos os Métodos" },
-  { value: "BM", label: "BM (Bombeio Mecânico)" },
-  { value: "BCP", label: "BCP (Cavidades)" },
-  { value: "BCS", label: "BCS (Centrífugo)" },
-  { value: "GasLift", label: "Gas Lift" },
-  { value: "GasStation", label: "Estação de Gás" },
-];
-
-const LEGEND = [
-  { dot: "dot-oil", label: "Óleo Terrestre (BM, BCP, BCS)" },
-  { dot: "dot-gas", label: "Gás Natural & Condensado" },
-  { dot: "dot-ccus", label: "Piloto CCUS / Reservatório Transição" },
-  { dot: "dot-opc", label: "Setores em Oferta Permanente (ANP)" },
-];
-
-interface PillGroupProps {
-  label: string;
-  pills: { value: string; label: string; dot?: string }[];
-  selected: string;
-  onSelect: (value: string) => void;
+/** Campos de produção da ANP na bacia, para a lista lateral. */
+function useAnpFields(): FieldListState {
+  const [state, setState] = useState<FieldListState>({ status: "loading" });
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(anpFieldsUrl(), { signal: controller.signal })
+      .then(async (response) => {
+        const body = await response.json().catch(() => null);
+        if (!response.ok) throw new Error(body?.error ?? FIELDS_ERROR);
+        setState({ status: "ok", response: body as AnpSearchResponse });
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        setState({ status: "error", message: error instanceof Error ? error.message : FIELDS_ERROR });
+      });
+    return () => controller.abort();
+  }, []);
+  return state;
 }
 
-/** Grupo de "pílulas" de filtro (só uma ativa por vez). */
-function PillGroup({ label, pills, selected, onSelect }: PillGroupProps) {
-  return (
-    <div className="filter-group">
-      <span className="filter-group-label">{label}</span>
-      <div className="category-pills" role="group" aria-label={label}>
-        {pills.map((pill) => (
-          <button
-            key={pill.value}
-            type="button"
-            className={`category-pill${selected === pill.value ? " active" : ""}`}
-            aria-pressed={selected === pill.value}
-            onClick={() => onSelect(pill.value)}
-          >
-            {pill.dot && <span className={`legend-dot ${pill.dot}`} aria-hidden="true" />}
-            {pill.dot ? ` ${pill.label}` : pill.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+/** "Produção • Petrobras" na lista lateral. */
+function fieldMeta(item: AnpFeature): string {
+  return [attributeValue(item, "ETAPA"), attributeValue(item, "OPERADOR_C")].filter(Boolean).join(" • ");
 }
 
 export function MapExplorer({ fields }: { fields: Field[] }) {
-  const [filter, setFilter] = useState(() => new FieldFilter());
-  const [layers, setLayers] = useState<ReadonlySet<MapLayerId>>(
-    () => new Set(MAP_LAYERS.filter((layer) => layer.defaultVisible).map((layer) => layer.id)),
-  );
-  const [mode, setMode] = useState<MapMode>("real");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [anpDrawer, setAnpDrawer] = useState<AnpDrawerState | null>(null);
   const [highlight, setHighlight] = useState<AnpSearchResult | null>(null);
+  const anpFields = useAnpFields();
 
-  const visibleIds = useMemo(
-    () => new Set(fields.filter((field) => filter.matches(field)).map((field) => field.id)),
-    [fields, filter],
-  );
-  const selected = fields.find((field) => field.id === selectedId) ?? null;
-
-  const select = (fieldId: string) => {
-    setSelectedId(fieldId);
-    setDrawerOpen(true);
-  };
-
-  // Clique no mapa real: a gaveta da ANP abre já carregando e recebe o resultado ou o erro
-  // Item escolhido na busca: destaque no mapa e gaveta já com os dados devolvidos pela busca
-  const pickSearchResult = (result: AnpSearchResult, response: Pick<AnpSearchResponse, "fonte">) => {
+  // Item escolhido na busca ou na lista: destaque no mapa e gaveta já com os dados da busca
+  const pick = (result: AnpSearchResult, response: Pick<AnpSearchResponse, "fonte">) => {
     setHighlight(result);
     setAnpDrawer({ status: "ok", info: { itens: [result], indisponiveis: [], fonte: response.fonte } });
   };
 
+  // Clique no mapa: a gaveta da ANP abre já carregando e recebe o resultado ou o erro
   const showAnpFeatures = useCallback(
     (info: AnpFeatureInfo | null, status: AnpQueryStatus, error?: string) => {
       if (status === "loading") setAnpDrawer({ status: "loading" });
@@ -134,12 +86,12 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
     [],
   );
 
-  const toggleLayer = (id: MapLayerId) =>
-    setLayers((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
+  // Campo da ANP com o mesmo nome de um campo do site: acervo, entrevista e RV na gaveta
+  const renderExtras = (item: AnpFeature) => {
+    if (item.camada !== "campos") return null;
+    const field = matchSeedField(fields, item.titulo);
+    return field ? <FieldExtras field={field} /> : null;
+  };
 
   return (
     <section id="mapa-bacia" className="platform-section">
@@ -149,9 +101,9 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
             <span className="section-tag tag-amber">Solução Espacial Integrada (SIG)</span>
             <h2 className="section-title">Mapa Interativo da Bacia do Recôncavo</h2>
             <p className="section-subtitle">
-              Selecione as categorias no sumário lateral. O mapa responde imediatamente destacando os campos
-              produtores e infraestruturas correspondentes. Clique em qualquer área para abrir os dados do BI
-              da ANP, acervo científico e entrevistas.
+              Campos, poços, blocos e bacias vêm das camadas oficiais do GeoMaps da ANP. Busque pelo nome ou
+              escolha um campo na lista para destacá-lo no mapa; clique em qualquer ponto do mapa para abrir
+              os dados da ANP e, quando houver, o acervo científico e as entrevistas do campo.
             </p>
           </div>
           <div className="section-header-actions">
@@ -160,144 +112,73 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
         </div>
       </div>
 
-      {/* Layout do SIG: sumário lateral + mapa */}
+      {/* Layout do SIG: lista lateral + mapa */}
       <div className="map-dashboard-layout">
-        <aside className="map-sidebar">
+        <aside className="map-sidebar" aria-label="Campos da ANP na Bacia do Recôncavo">
           <div className="map-sidebar-title">
-            <h3>Sumário por Categorias</h3>
-            <span className="counter-badge" aria-live="polite">
-              {filter.active ? `${visibleIds.size} de ${fields.length} campos` : `${fields.length} ativos`}
-            </span>
+            <h3>Campos da ANP</h3>
+            {anpFields.status === "ok" && (
+              <span className="counter-badge">{anpFields.response.resultados.length} campos</span>
+            )}
           </div>
 
-          <PillGroup
-            label="Tipo de Fluido / Uso"
-            pills={CATEGORY_PILLS}
-            selected={filter.category}
-            onSelect={(value) => setFilter((f) => f.withCategory(value))}
-          />
-          <PillGroup
-            label="Método de Elevação Artificial"
-            pills={METHOD_PILLS}
-            selected={filter.method}
-            onSelect={(value) => setFilter((f) => f.withMethod(value))}
-          />
-
-          {/* Lista rápida dos campos (não é afetada pelos filtros) */}
           <div className="filter-group filter-group-grow">
-            <span className="filter-group-label">Campos &amp; Áreas da Bacia</span>
-            <div className="fields-quick-list">
-              {fields.map((field) => (
-                <button
-                  key={field.id}
-                  type="button"
-                  className={`field-quick-item${selectedId === field.id ? " active" : ""}`}
-                  onClick={() => select(field.id)}
-                >
-                  <span className="field-quick-info">
-                    <span className="field-quick-name">{field.nome}</span>
-                    <span className="field-quick-meta">
-                      {field.operador} • {field.municipio}
-                    </span>
-                  </span>
-                  <span className="field-quick-badges">
-                    <span className={`badge ${TYPE_BADGES[field.tipo] ?? TYPE_BADGES.oleo}`}>
-                      {field.tipo.toUpperCase()}
-                    </span>
-                    <span className="badge badge-method">{field.metodoElevacao}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
+            <span className="filter-group-label">Bacia do Recôncavo</span>
+            {anpFields.status === "loading" && (
+              <p className="drawer-status" role="status">
+                <span className="drawer-spinner" aria-hidden="true" /> Carregando os campos da ANP…
+              </p>
+            )}
+            {anpFields.status === "error" && (
+              <p className="drawer-status drawer-status-warning" role="alert">
+                {anpFields.message}
+              </p>
+            )}
+            {anpFields.status === "ok" && (
+              <div className="fields-quick-list">
+                {anpFields.response.resultados.map((item) => {
+                  const active = highlight?.camada === item.camada && highlight.titulo === item.titulo;
+                  return (
+                    <button
+                      key={item.titulo}
+                      type="button"
+                      className={`field-quick-item${active ? " active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => pick(item, anpFields.response)}
+                    >
+                      <span className="field-quick-info">
+                        <span className="field-quick-name">{item.titulo}</span>
+                        <span className="field-quick-meta">{fieldMeta(item)}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </aside>
 
         <div className="map-canvas-container">
           <div className="map-toolbar">
-            {mode === "real" && (
-              <div className="map-toolbar-group map-toolbar-search">
-                <AnpSearch
-                  onPick={pickSearchResult}
-                  onClear={() => setHighlight(null)}
-                  hasHighlight={highlight !== null}
-                />
-              </div>
-            )}
-            <div className="map-toolbar-group" role="group" aria-label="Vista do mapa">
-              <span className="map-toolbar-label">VISTA:</span>
-              {MAP_MODES.map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  className={`map-layer-btn${mode === item.value ? " active" : ""}`}
-                  aria-pressed={mode === item.value}
-                  onClick={() => setMode(item.value)}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="map-toolbar-group map-toolbar-search">
+              <AnpSearch onPick={pick} onClear={() => setHighlight(null)} hasHighlight={highlight !== null} />
             </div>
-            {mode === "schematic" && (
-              <div className="map-toolbar-group" role="group" aria-label="Camadas do mapa">
-                <span className="map-toolbar-label">CAMADAS:</span>
-                {MAP_LAYERS.map((layer) => (
-                  <button
-                    key={layer.id}
-                    type="button"
-                    className={`map-layer-btn${layers.has(layer.id) ? " active" : ""}`}
-                    aria-pressed={layers.has(layer.id)}
-                    onClick={() => toggleLayer(layer.id)}
-                  >
-                    {layer.label}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
-          {mode === "real" ? (
-            <div className="gis-real-wrapper">
-              <LeafletBasinMap
-                fields={fields}
-                visibleIds={visibleIds}
-                layers={layers}
-                highlightedId={selectedId}
-                onSelect={select}
-                onAnpFeatures={showAnpFeatures}
-                highlight={highlight}
-              />
-            </div>
-          ) : (
-            <div className="gis-svg-wrapper">
-              <SvgBasinMap
-                fields={fields}
-                visibleIds={visibleIds}
-                layers={layers}
-                highlightedId={selectedId}
-                onSelect={select}
-              />
-            </div>
-          )}
+          <div className="gis-real-wrapper">
+            <LeafletBasinMap onAnpFeatures={showAnpFeatures} highlight={highlight} />
+          </div>
 
           <div className="map-legend">
-            <div className="map-legend-title">Convenções Cartográficas</div>
-            {LEGEND.map((item) => (
-              <div key={item.dot} className="map-legend-item">
-                <span className={`legend-dot ${item.dot}`} aria-hidden="true" /> {item.label}
-              </div>
-            ))}
-            {mode === "real" && (
-              <div className="map-legend-item map-legend-note">
-                Camadas oficiais da ANP (bacias, blocos, sísmica, campos, dutos e poços): ligue e desligue no
-                botão de camadas, no canto do mapa. Clique no mapa para ver os dados.
-              </div>
-            )}
+            <div className="map-legend-item map-legend-note">
+              Camadas oficiais da ANP (bacias, blocos, sísmica, campos, dutos e poços): ligue e desligue no
+              botão de camadas, no canto do mapa. Clique no mapa para ver os dados.
+            </div>
           </div>
         </div>
       </div>
 
-      <FieldDrawer field={drawerOpen ? selected : null} onClose={() => setDrawerOpen(false)} />
-      <AnpFeatureDrawer state={anpDrawer} onClose={() => setAnpDrawer(null)} />
+      <AnpFeatureDrawer state={anpDrawer} onClose={() => setAnpDrawer(null)} renderExtras={renderExtras} />
     </section>
   );
 }

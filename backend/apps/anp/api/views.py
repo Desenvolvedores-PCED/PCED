@@ -5,6 +5,8 @@ GET /api/anp/info/?camadas=pocos,campos&lat=-12.46&lng=-38.49&zoom=13
     o que as camadas ligadas têm no ponto clicado.
 GET /api/anp/busca/?q=candeias&camadas=pocos,campos,bacias,blocos
     itens da bacia do site cujo nome contém o texto, com caixa e geometria para o destaque.
+GET /api/anp/campos/?bacia=Recôncavo
+    todos os campos de produção da bacia (lista lateral do mapa), no mesmo formato da busca.
 
 Públicas e só leitura, mas cada chamada gera consultas a um servidor de terceiros, por isso
 têm cache e limite de uso por visitante.
@@ -94,3 +96,21 @@ def search(request: HttpRequest) -> JsonResponse:
     except cliente.AnpUnavailable:
         raise ApiError(ANP_DOWN, status=502) from None
     return _json({"resultados": results, "indisponiveis": failed})
+
+
+@require_GET
+@api_errors
+def basin_fields(request: HttpRequest) -> JsonResponse:
+    try:
+        # Mesmas regras de texto da busca (tamanho e caracteres): o nome vai para o CQL
+        busca.clean_query(request.GET.get("bacia", ""))
+    except busca.InvalidQuery as exc:
+        raise ApiError(f"Bacia inválida. {exc}") from None
+    basin = request.GET["bacia"].strip()
+
+    _limit(request, "anp_busca")
+    try:
+        results = cliente.basin_fields(basin)
+    except cliente.AnpUnavailable:
+        raise ApiError(ANP_DOWN, status=502) from None
+    return _json({"resultados": results, "indisponiveis": []})

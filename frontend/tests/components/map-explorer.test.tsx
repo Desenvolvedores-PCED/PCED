@@ -1,6 +1,7 @@
 /**
- * Mapa interativo: vista real (Leaflet) e esquemática (SVG), filtros, camadas, seleção pela
- * lista e pelo marcador (teclado), gaveta do campo e escape dos dados da API.
+ * Mapa interativo: só camadas da ANP (sem marcadores do conteúdo do site), lista de campos da
+ * ANP, clique no mapa e busca abrindo a gaveta, destaque, acervo do campo quando o nome bate
+ * com um campo do site e escape dos dados da ANP.
  */
 
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -24,12 +25,43 @@ function renderMap() {
   );
 }
 
-/** Abre o mapa na vista esquemática (SVG), a única com camadas temáticas. */
-function renderSchematic() {
-  const result = renderMap();
-  fireEvent.click(screen.getByRole("button", { name: "Esquemático" }));
-  return result;
+/** Espera o Leaflet (importado sob demanda, depois da primeira renderização) montar o mapa. */
+async function mapReady(container: HTMLElement) {
+  await waitFor(() => expect(container.querySelector(".leaflet-container")).toBeTruthy(), { timeout: 3000 });
 }
+
+const SQUARE = {
+  type: "Polygon",
+  coordinates: [
+    [
+      [-38.6, -12.8],
+      [-38.4, -12.8],
+      [-38.4, -12.6],
+      [-38.6, -12.8],
+    ],
+  ],
+};
+
+/** Campo da ANP como vem da busca e da lista (/api/anp/campos/). */
+function anpField(titulo: string, operador = "Petrobras") {
+  return {
+    camada: "campos",
+    tipo: "Campo de produção",
+    titulo,
+    atributos: [
+      { chave: "ETAPA", rotulo: "Etapa", valor: "Produção" },
+      { chave: "OPERADOR_C", rotulo: "Operador", valor: operador },
+      { chave: "NOM_BACIA", rotulo: "Bacia", valor: "Recôncavo" },
+    ],
+    bbox: [-38.6, -12.8, -38.4, -12.6],
+    geometria: SQUARE,
+  };
+}
+
+const fieldList =
+  (...titles: string[]) =>
+  () =>
+    Response.json({ resultados: titles.map((t) => anpField(t)), indisponiveis: [], fonte: "ANP / GeoMaps" });
 
 /**
  * fetch falso: respostas por trecho do endereço (o PlatformProvider também chama a API, ex.:
@@ -83,7 +115,7 @@ describe("<MapExplorer>", () => {
     let resolve: (r: Response) => void = () => {};
     const calls = routeFetch({ "/api/anp/info/": () => new Promise<Response>((r) => (resolve = r)) });
     const { container } = renderMap();
-    await screen.findByRole("button", { name: "Abrir detalhes de Campo de Quiambina" }, { timeout: 3000 });
+    await mapReady(container);
 
     fireEvent.click(container.querySelector(".leaflet-basin-map")!);
     // Abre já carregando, na própria gaveta
@@ -140,7 +172,7 @@ describe("<MapExplorer>", () => {
         Response.json({ resultados: [candeias, well], indisponiveis: [], fonte: "ANP / GeoMaps" }),
     });
     const { container } = renderMap();
-    await screen.findByRole("button", { name: "Abrir detalhes de Campo de Quiambina" }, { timeout: 3000 });
+    await mapReady(container);
 
     const input = screen.getByRole("combobox", { name: /Buscar poço, campo/ });
     fireEvent.change(input, { target: { value: "C" } });
@@ -183,59 +215,64 @@ describe("<MapExplorer>", () => {
       "/api/anp/info/": () => Response.json({ error: "O servidor da ANP não respondeu." }, { status: 502 }),
     });
     const { container } = renderMap();
-    await screen.findByRole("button", { name: "Abrir detalhes de Campo de Quiambina" }, { timeout: 3000 });
+    await mapReady(container);
     fireEvent.click(container.querySelector(".leaflet-basin-map")!);
-    expect((await screen.findByRole("alert")).textContent).toBe("O servidor da ANP não respondeu.");
+    const drawer = await screen.findByRole("dialog", { name: "ANP indisponível" });
+    expect(within(drawer).getByRole("alert").textContent).toBe("O servidor da ANP não respondeu.");
   });
 
-  it("abre no mapa real com um marcador por campo e apaga os filtrados", async () => {
+  it("mostra só a ANP: lista de campos da ANP, sem marcadores do site nem vista esquemática", async () => {
+    const calls = routeFetch({ "/api/anp/campos/": fieldList("CANDEIAS", `TAQUIPE ${XSS}`) });
     const { container } = renderMap();
-    expect(screen.getByRole("button", { name: "Mapa Real" }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.queryByRole("group", { name: "Camadas do mapa" })).toBeNull();
+    await mapReady(container);
 
-    // O Leaflet é importado sob demanda, depois da primeira renderização
-    await screen.findByRole("button", { name: "Abrir detalhes de Campo de Quiambina" }, { timeout: 3000 });
-    expect(container.querySelectorAll(".leaflet-field-pin")).toHaveLength(2);
+    const list = screen.getByRole("complementary", { name: "Campos da ANP na Bacia do Recôncavo" });
+    await within(list).findByRole("button", { name: /CANDEIAS/ });
+    expect(within(list).getByText("2 campos")).toBeTruthy();
+    expect(within(list).getAllByText("Produção • Petrobras")).toHaveLength(2);
+    expect(calls).toContain("/api/anp/campos/?bacia=Rec%C3%B4ncavo");
+    // Nome com HTML vindo da ANP aparece como texto
+    expect(within(list).getByText(`TAQUIPE ${XSS}`)).toBeTruthy();
+    expect(container.querySelector("img[src='x']")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: /Gás Natural/ }));
-    expect(container.querySelectorAll(".leaflet-field-pin.is-dimmed")).toHaveLength(1);
+    // Nada do conteúdo do site no mapa: nem marcadores, nem filtros, nem vista esquemática
+    expect(container.querySelector(".leaflet-marker-icon")).toBeNull();
+    expect(screen.queryByText("Campo de Quiambina")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Esquemático" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Tipo de Fluido / Uso" })).toBeNull();
   });
 
-  it("filtra por tipo: contador e marcadores apagados", () => {
-    const { container } = renderSchematic();
-    expect(screen.getByText("2 ativos")).toBeTruthy();
+  it("campo da lista: destaque, gaveta e acervo do site quando o nome bate", async () => {
+    routeFetch({ "/api/anp/campos/": fieldList("QUIAMBINA", "TAQUIPE") });
+    const { container } = renderMap();
+    await mapReady(container);
 
-    fireEvent.click(screen.getByRole("button", { name: /Gás Natural/ }));
-    expect(screen.getByText("1 de 2 campos")).toBeTruthy();
-    expect(container.querySelectorAll(".map-pin-item.is-dimmed")).toHaveLength(1);
-    expect(screen.getByRole("button", { name: /Gás Natural/ }).getAttribute("aria-pressed")).toBe("true");
-  });
-
-  it("liga e desliga camadas", () => {
-    const { container } = renderSchematic();
-    fireEvent.click(screen.getByRole("button", { name: "Falhas Geológicas" }));
-    expect(container.querySelectorAll(".gis-layer.hidden")).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "Falhas Geológicas" }));
-    expect(container.querySelectorAll(".gis-layer.hidden")).toHaveLength(0);
-  });
-
-  it("abre a gaveta pelo marcador (Enter) com o link do simulador", () => {
-    renderSchematic();
-    fireEvent.keyDown(screen.getByRole("button", { name: "Abrir detalhes de Campo de Quiambina" }), {
-      key: "Enter",
-    });
-    const drawer = screen.getByRole("dialog", { name: "Campo de Quiambina" });
+    fireEvent.click(await screen.findByRole("button", { name: /QUIAMBINA/ }));
+    let drawer = screen.getByRole("dialog", { name: "QUIAMBINA" });
+    expect(within(drawer).getByText("Petrobras • Recôncavo")).toBeTruthy();
+    // "Campo de Quiambina" do site = "QUIAMBINA" da ANP: entra o link do simulador
     expect(
       within(drawer)
         .getByRole("link", { name: /Simulador 3D/ })
         .getAttribute("href"),
     ).toBe("/simulador?campo=quiambina");
+    expect(container.querySelectorAll(".anp-highlight-shape")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /QUIAMBINA/, pressed: true })).toBeTruthy();
+    fireEvent.click(within(drawer).getByRole("button", { name: "Fechar detalhes da ANP" }));
+
+    // Sem campo correspondente no site: só os dados da ANP; o destaque anterior é trocado
+    fireEvent.click(screen.getByRole("button", { name: /TAQUIPE/ }));
+    drawer = screen.getByRole("dialog", { name: "TAQUIPE" });
+    expect(within(drawer).queryByRole("link", { name: /Simulador 3D/ })).toBeNull();
+    expect(within(drawer).queryByRole("button", { name: /RV em Desenvolvimento/ })).toBeNull();
+    expect(container.querySelectorAll(".anp-highlight-shape")).toHaveLength(1);
   });
 
-  it("nome do campo com HTML aparece como texto", () => {
-    const { container } = renderMap();
-    fireEvent.click(screen.getAllByText(`Mamoeiro ${XSS}`)[0]!.closest("button")!);
-    expect(container.querySelector("img")).toBeNull();
-    expect(screen.getByRole("dialog", { name: `Mamoeiro ${XSS}` })).toBeTruthy();
+  it("lista de campos indisponível mostra o erro", async () => {
+    routeFetch({
+      "/api/anp/campos/": () => Response.json({ error: "O servidor da ANP não respondeu." }, { status: 502 }),
+    });
+    renderMap();
+    expect((await screen.findByRole("alert")).textContent).toBe("O servidor da ANP não respondeu.");
   });
 });

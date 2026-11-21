@@ -97,7 +97,7 @@ export interface FeatureLayout {
 }
 
 /** Valor de um atributo, ou undefined se a ANP não mandou. */
-function valueOf(item: AnpFeature, chave: string): string | undefined {
+export function attributeValue(item: AnpFeature, chave: string): string | undefined {
   return item.atributos.find((attr) => attr.chave === chave)?.valor;
 }
 
@@ -109,18 +109,18 @@ export function featureLayout(item: AnpFeature, source = "ANP / GeoMaps"): Featu
     badge: `${profile.badge} • ${source}`,
     badgeClass: profile.badgeClass,
     subtitle: profile.subtitle
-      .map((chave) => valueOf(item, chave))
+      .map((chave) => attributeValue(item, chave))
       .filter((value): value is string => Boolean(value))
       .join(" • "),
-    stats: profile.stats.map(({ chave, label }) => ({ label, value: valueOf(item, chave) ?? "—" })),
+    stats: profile.stats.map(({ chave, label }) => ({ label, value: attributeValue(item, chave) ?? "—" })),
     details: item.atributos.filter((attr) => !used.has(attr.chave)),
   };
 }
 
 /** Pergunta enviada ao assistente pelo botão "Consultar IA" da gaveta. */
 export function assistantQuestion(item: AnpFeature): string {
-  const field = valueOf(item, "campo_nome") ?? valueOf(item, "NOM_CAMPO");
-  const basin = valueOf(item, "bacia_nome") ?? valueOf(item, "NOM_BACIA");
+  const field = attributeValue(item, "campo_nome") ?? attributeValue(item, "NOM_CAMPO");
+  const basin = attributeValue(item, "bacia_nome") ?? attributeValue(item, "NOM_BACIA");
   const where = [field && `campo ${field}`, basin && `bacia ${basin}`].filter(Boolean).join(", ");
   switch (item.camada) {
     case "pocos":

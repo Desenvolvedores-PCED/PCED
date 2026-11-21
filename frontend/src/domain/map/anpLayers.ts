@@ -180,3 +180,8 @@ export function anpSearchUrl(query: string, layerIds: readonly string[] = ANP_SE
   const params = new URLSearchParams({ q: query.trim(), camadas: layerIds.join(",") });
   return `/api/anp/busca/?${params}`;
 }
+
+/** Endereço da lista de campos de produção da ANP numa bacia (lista lateral do mapa). */
+export function anpFieldsUrl(basin = "Recôncavo"): string {
+  return `/api/anp/campos/?${new URLSearchParams({ bacia: basin })}`;
+}

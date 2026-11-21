@@ -187,24 +187,9 @@
   gap: 4px;
 }
 
-
-
-
 /* Mapa (SIG) */
 .filter-group-grow {
   flex: 1;
-}
-
-.map-toolbar-label {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  margin-right: 4px;
-}
-
-.map-legend-title {
-  font-weight: 700;
-  color: var(--text-strong);
-  margin-bottom: 2px;
 }
 
 /* Lista rápida: os itens agora são <button> (acessíveis pelo teclado) */
@@ -228,11 +213,6 @@ button.field-quick-item {
   display: block;
   font-size: 0.72rem;
   color: var(--text-muted);
-}
-
-.map-pin-item:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
 }
 
 /* Portais dos campos em RV */
@@ -694,7 +674,6 @@ dialog.modal-overlay::backdrop,
 dialog.field-drawer-overlay::backdrop {
   background: transparent;
 }
-
 
 /* Dashboard agregado do screening baseado nos resultados da planilha */
 .screening-overview-intro,

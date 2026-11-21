@@ -95,3 +95,12 @@ export function moveActive(current: number, delta: 1 | -1, total: number): numbe
   if (current < 0) return delta === 1 ? 0 : total - 1;
   return (current + delta + total) % total;
 }
+
+/**
+ * Campo do conteúdo do site (seed) com o mesmo nome de um campo da ANP, comparando sem acento,
+ * sem caixa e sem "Campo de" ("Campo de Candeias" = "CANDEIAS"); null se não houver.
+ */
+export function matchSeedField<T extends { nome: string }>(fields: readonly T[], anpName: string): T | null {
+  const name = normalizeName(anpName);
+  return fields.find((field) => normalizeName(field.nome) === name) ?? null;
+}
