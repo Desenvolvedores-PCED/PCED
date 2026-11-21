@@ -136,7 +136,11 @@ class FilterParsingTests(SimpleTestCase):
         self.assertEqual(
             parsed,
             {
-                "pocos": {"categoria": "pioneiro", "profundidade": (500.0, 1500.5), "perfuracao": (1960, None)},
+                "pocos": {
+                    "categoria": "pioneiro",
+                    "profundidade": (500.0, 1500.5),
+                    "perfuracao": (1960, None),
+                },
                 "dutos": {"fluido": "gas"},
             },
         )
@@ -231,7 +235,9 @@ class CqlTests(SimpleTestCase):
             filtros.basin_cql(pocos, pocos.subcamadas[0], "Recôncavo", None),
             "strStripAccents(bacia_nome) ILIKE 'reconcavo'",
         )
-        self.assertIn("ILIKE '% reconcavo_terra'", filtros.basin_cql(bacias, bacias.subcamadas[0], "Recôncavo", None))
+        self.assertIn(
+            "ILIKE '% reconcavo_terra'", filtros.basin_cql(bacias, bacias.subcamadas[0], "Recôncavo", None)
+        )
         self.assertEqual(
             filtros.basin_cql(sismica, sismica.subcamadas[1], "Recôncavo", [-39.1, -13.4, -37.7, -11.6]),
             "BBOX(SHAPE,-39.1,-13.4,-37.7,-11.6,'EPSG:4326')",
@@ -268,11 +274,31 @@ class CqlTests(SimpleTestCase):
         self.assertEqual(len(filtros.selected_subs(MODALIDADES["instalacoes"], {})), 2)
 
 
+class GeometryTests(SimpleTestCase):
+    def test_simplify_and_bbox(self):
+        line = {"type": "LineString", "coordinates": [[-38.0, -12.0], [-37.5, -12.0], [-37.0, -12.0]]}
+        self.assertEqual(busca.simplify(line)["coordinates"], [[-38.0, -12.0], [-37.0, -12.0]])
+        self.assertEqual(busca.bbox(line), [-38.0, -12.0, -37.0, -12.0])
+
+    def test_3d_coordinates_lose_z(self):
+        line = {
+            "type": "MultiLineString",
+            "coordinates": [[[-38.0, -12.0, 5], [-37.5, -12.1, 5], [-37.0, -12.0, 0]]],
+        }
+        self.assertEqual(busca.simplify(line, 0.5)["coordinates"], [[[-38.0, -12.0], [-37.0, -12.0]]])
+
+
 class ReservoirTests(SimpleTestCase):
     def test_match_formations(self):
-        rows = [("Campo de Miranga", "Sergi e Água Grande"), ("Campo de Taquipe", "Taquipe e Ilhas"), ("X", "")]
+        rows = [
+            ("Campo de Miranga", "Sergi e Água Grande"),
+            ("Campo de Taquipe", "Taquipe e Ilhas"),
+            ("X", ""),
+        ]
         self.assertEqual(reservatorios.match_formations("sergi", rows), {"miranga": "Sergi e Água Grande"})
-        self.assertEqual(reservatorios.match_formations("agua grande", rows), {"miranga": "Sergi e Água Grande"})
+        self.assertEqual(
+            reservatorios.match_formations("agua grande", rows), {"miranga": "Sergi e Água Grande"}
+        )
         self.assertEqual(reservatorios.match_formations("pojuca", rows), {})
 
 
@@ -317,7 +343,11 @@ class SearchApiTests(SimpleTestCase):
         fake, calls = fake_anp({"sisroc:well_view_geoanp": collection([well()], total=128)})
         with mock.patch("apps.anp.cliente.urllib.request.urlopen", side_effect=fake):
             data = self.get(
-                camadas="pocos", pocos__categoria="pioneiro", pocos__profundidade_min="500", pagina="3", limite="10"
+                camadas="pocos",
+                pocos__categoria="pioneiro",
+                pocos__profundidade_min="500",
+                pagina="3",
+                limite="10",
             ).json()
         group = data["grupos"][0]
         self.assertEqual((group["total"], group["pagina"], group["limite"]), (128, 3, 10))
@@ -327,7 +357,8 @@ class SearchApiTests(SimpleTestCase):
         self.assertEqual((query["startIndex"], query["count"]), ("20", "10"))
         self.assertEqual(
             query["CQL_FILTER"],
-            "strStripAccents(bacia_nome) ILIKE 'reconcavo' AND categoria = 'pioneiro' AND profundidade >= 500",
+            "strStripAccents(bacia_nome) ILIKE 'reconcavo'"
+            " AND categoria = 'pioneiro' AND profundidade >= 500",
         )
 
     def test_focus_counts_other_modalities_with_hits(self, _res):
@@ -367,7 +398,9 @@ class SearchApiTests(SimpleTestCase):
 
     def test_reservoir_leads_to_fields(self, res):
         res.return_value = {"miranga": "Sergi e Água Grande"}
-        fake, calls = fake_anp({"sisroc:field_shp_geoanp": collection([feature({**FIELD, "NOM_CAMPO": "MIRANGA"})])})
+        fake, calls = fake_anp(
+            {"sisroc:field_shp_geoanp": collection([feature({**FIELD, "NOM_CAMPO": "MIRANGA"})])}
+        )
         with mock.patch("apps.anp.cliente.urllib.request.urlopen", side_effect=fake):
             data = self.get(q="Sergi", camadas="campos,pocos", foco="campos").json()
         res.assert_called_once_with("sergi")
@@ -447,7 +480,10 @@ class FiltersApiTests(SimpleTestCase):
         by_key = {f["chave"]: f for f in data["filtros"]}
         self.assertEqual(
             by_key["categoria"]["opcoes"],
-            [{"valor": "pioneiro", "rotulo": "pioneiro", "total": 2}, {"valor": "Estç", "rotulo": "Estç", "total": 1}],
+            [
+                {"valor": "pioneiro", "rotulo": "pioneiro", "total": 2},
+                {"valor": "Estç", "rotulo": "Estç", "total": 1},
+            ],
         )
         self.assertEqual(by_key["profundidade"]["tipo"], "intervalo_numero")
         self.assertEqual((by_key["perfuracao"]["min"], by_key["perfuracao"]["max"]), (1900, 2100))
@@ -489,7 +525,9 @@ class ItemApiTests(SimpleTestCase):
         return self.client.get(reverse("anp:item"), kwargs)
 
     def test_numeric_id_uses_the_id_attribute_and_returns_all_attributes(self):
-        fake, calls = fake_anp({"sisroc:well_view_geoanp": collection([well(cadastro="2024", tipo_grupo="producao")])})
+        fake, calls = fake_anp(
+            {"sisroc:well_view_geoanp": collection([well(cadastro="2024", tipo_grupo="producao")])}
+        )
         with mock.patch("apps.anp.cliente.urllib.request.urlopen", side_effect=fake):
             data = self.get(camada="pocos", id="0:120517").json()
         self.assertEqual(calls[-1]["CQL_FILTER"], "poco_id = 120517")
@@ -514,7 +552,11 @@ class ItemApiTests(SimpleTestCase):
 
     @mock.patch("apps.anp.cliente.urllib.request.urlopen")
     def test_invalid(self, urlopen):
-        for kwargs in ({"camada": "x", "id": "0:1"}, {"camada": "pocos", "id": "0:1 OR 1=1"}, {"camada": "pocos"}):
+        for kwargs in (
+            {"camada": "x", "id": "0:1"},
+            {"camada": "pocos", "id": "0:1 OR 1=1"},
+            {"camada": "pocos"},
+        ):
             with self.subTest(kwargs=kwargs):
                 self.assertEqual(self.get(**kwargs).status_code, 400)
         urlopen.assert_not_called()

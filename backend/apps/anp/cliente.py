@@ -235,7 +235,8 @@ def _hits(sub: Subcamada, cql: str) -> int:
     """Quantos itens passam no filtro (resultType=hits: o GeoServer só conta)."""
 
     def fetch():
-        params = _wfs_params(sub, cql, resultType="hits")
+        # Sem ordem explícita, camadas sem chave primária (ex.: bacias) recusam a contagem
+        params = _wfs_params(sub, cql, resultType="hits", sortBy=f"{sub.nomes[0]} ASC")
         params.pop("outputFormat")
         match = _NUMBER_MATCHED.search(
             _get(settings.ANP_WFS_URL, params, sub.camada).decode(errors="replace")

@@ -82,7 +82,8 @@ def rank(title: str, text: str) -> tuple[int, str]:
 
 
 def _point_line_distance(p, a, b) -> float:
-    (px, py), (ax, ay), (bx, by) = p, a, b
+    # Algumas camadas (ex.: dutos) mandam [x, y, z]; só x e y contam
+    (px, py), (ax, ay), (bx, by) = p[:2], a[:2], b[:2]
     dx, dy = bx - ax, by - ay
     if dx == 0 and dy == 0:
         return ((px - ax) ** 2 + (py - ay) ** 2) ** 0.5
