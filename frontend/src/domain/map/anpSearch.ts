@@ -8,6 +8,7 @@
  */
 
 import {
+  type AnpFeature,
   type AnpFilterDef,
   type AnpSearchGroup,
   type AnpSearchItem,
@@ -267,4 +268,43 @@ export function moveActive(current: number, delta: 1 | -1, total: number): numbe
 export function matchSeedField<T extends { nome: string }>(fields: readonly T[], anpName: string): T | null {
   const name = normalizeName(anpName);
   return fields.find((field) => normalizeName(field.nome) === name) ?? null;
+}
+
+/**
+ * Apelidos: nome normalizado do campo na ANP -> nome normalizado do campo no conteúdo do site,
+ * para quando os dois não batem. Hoje vazio: os campos do site que existem na ANP do Recôncavo
+ * (Candeias, Miranga, Taquipe, Água Grande, Buracica e Dom João) têm o mesmo nome lá; Quiambina
+ * e Fazenda Mamoeiro não aparecem em nenhum dos 95 campos da ANP na bacia (conferido em
+ * /api/anp/busca/), então ficam sem correspondência — assim como "Blocos em Oferta Permanente".
+ */
+export const SEED_FIELD_ALIASES: Readonly<Record<string, string>> = {};
+
+export interface SeedAssociation<T> {
+  field: T;
+  /** "campo": o próprio item é o campo; "poco": o poço pertence ao campo (atributo campo_nome). */
+  via: "campo" | "poco";
+}
+
+/**
+ * Campo do conteúdo do site associado a um item da ANP: o próprio campo (pelo nome) ou o campo
+ * de um poço (pelo campo_nome). Bacias, blocos, sísmica, dutos e instalações não têm.
+ */
+export function associatedSeedField<T extends { nome: string }>(
+  item: Pick<AnpFeature, "camada" | "titulo" | "atributos">,
+  fields: readonly T[],
+  aliases: Readonly<Record<string, string>> = SEED_FIELD_ALIASES,
+): SeedAssociation<T> | null {
+  let name: string | undefined;
+  let via: SeedAssociation<T>["via"];
+  if (item.camada === "campos") {
+    name = item.titulo;
+    via = "campo";
+  } else if (item.camada === "pocos") {
+    name = item.atributos.find((attr) => attr.chave === "campo_nome")?.valor;
+    via = "poco";
+  } else return null;
+  if (!name) return null;
+  const key = normalizeName(name);
+  const field = matchSeedField(fields, aliases[key] ?? key);
+  return field ? { field, via } : null;
 }

@@ -6,6 +6,7 @@
 import type { AnpSearchGroup, AnpSearchItem } from "@/domain/map/anpLayers";
 import {
   activeChips,
+  associatedSeedField,
   ALL_TAB_LIMIT,
   appendPage,
   basinName,
@@ -223,5 +224,46 @@ describe("texto, nomes e teclado", () => {
     expect(matchSeedField(fields, "CANDEIAS")).toBe(fields[0]);
     expect(matchSeedField(fields, "AGUA GRANDE")).toBe(fields[1]);
     expect(matchSeedField(fields, "MIRANGA")).toBeNull();
+  });
+});
+
+describe("associatedSeedField", () => {
+  const fields = [{ nome: "Campo de Candeias" }, { nome: "Campo Fazenda Mamoeiro" }];
+  const anp = (
+    camada: string,
+    titulo: string,
+    atributos: { chave: string; rotulo: string; valor: string }[] = [],
+  ) => ({
+    camada,
+    titulo,
+    atributos,
+  });
+
+  it("campo pelo nome", () => {
+    expect(associatedSeedField(anp("campos", "CANDEIAS"), fields)).toEqual({
+      field: fields[0],
+      via: "campo",
+    });
+  });
+
+  it("poço pelo campo_nome", () => {
+    const well = anp("pocos", "7-CD-1-BA", [{ chave: "campo_nome", rotulo: "Campo", valor: "CANDEIAS" }]);
+    expect(associatedSeedField(well, fields)).toEqual({ field: fields[0], via: "poco" });
+    expect(associatedSeedField(anp("pocos", "1-X-1-BA"), fields)).toBeNull();
+  });
+
+  it("sem correspondência e tipos sem campo", () => {
+    expect(associatedSeedField(anp("campos", "MIRANGA"), fields)).toBeNull();
+    expect(associatedSeedField(anp("bacias", "Candeias"), fields)).toBeNull();
+    expect(associatedSeedField(anp("blocos", "CANDEIAS"), fields)).toBeNull();
+  });
+
+  it("apelidos: nome da ANP diferente do nome do site", () => {
+    const aliases = { mamoeiro: "fazenda mamoeiro" };
+    expect(associatedSeedField(anp("campos", "MAMOEIRO"), fields, aliases)).toEqual({
+      field: fields[1],
+      via: "campo",
+    });
+    expect(associatedSeedField(anp("campos", "MAMOEIRO"), fields)).toBeNull();
   });
 });
