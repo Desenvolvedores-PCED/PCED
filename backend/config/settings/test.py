@@ -45,5 +45,7 @@ RATE_LIMITS = {
     "geoagent_validation": "1000/h",
     "anp_info": "1000/m",
     "anp_busca": "1000/m",
+    "anp_filtros": "1000/m",
+    "anp_item": "1000/m",
 }
 MEDIA_ROOT = BASE_DIR / "media" / "_testes"  # noqa: F405

@@ -2,16 +2,14 @@
 Partes puras da busca por nome nas camadas da ANP (sem rede).
 
 - `clean_query` valida e normaliza o texto digitado (tamanho, caracteres, acentos);
-- `cql_filter` monta o CQL_FILTER do WFS com o texto já escapado (aspas simples dobradas),
-  limitado à bacia do site;
+- `cql_literal` põe um texto no CQL com as aspas simples dobradas (o CQL completo é montado em
+  filtros.py);
 - `rank` ordena os resultados (nome igual, depois começando pelo texto, depois contendo);
 - `simplify` reduz a geometria antes de mandá-la ao navegador e `bbox` calcula a caixa.
 """
 
 import re
 import unicodedata
-
-from .camadas import AnpLayer
 
 MIN_QUERY = 2
 MAX_QUERY = 60
@@ -62,27 +60,6 @@ def clean_query(raw: str) -> str:
 def cql_literal(text: str) -> str:
     """Texto entre aspas simples do CQL; aspas internas viram duas ('' é o escape do CQL)."""
     return "'" + text.replace("'", "''") + "'"
-
-
-def _contains(attr: str, text: str) -> str:
-    # strStripAccents (função do GeoServer): "agua grande" acha "ÁGUA GRANDE"
-    return f"strStripAccents({attr}) ILIKE {cql_literal(f'%{text}%')}"
-
-
-def cql_filter(layer: AnpLayer, text: str, basin: str) -> str:
-    """Filtro do WFS: algum atributo de título contém o texto, e o item é da bacia."""
-    by_name = " OR ".join(_contains(attr, text) for attr in layer.title_attrs)
-    parts = [f"({by_name})"]
-    if layer.basin_attr and basin:
-        parts.append(_contains(layer.basin_attr, normalize_name(basin)))
-    return " AND ".join(parts)
-
-
-def basin_filter(layer: AnpLayer, basin: str) -> str:
-    """Filtro do WFS: todos os itens da camada na bacia (lista de campos)."""
-    if not layer.basin_attr:
-        raise ValueError(f"A camada {layer.key} não tem atributo de bacia.")
-    return _contains(layer.basin_attr, normalize_name(basin))
 
 
 def rank(title: str, text: str) -> tuple[int, str]:
@@ -191,3 +168,12 @@ def bbox(geometry: dict | None) -> list[float] | None:
     xs = [float(p[0]) for p in points]
     ys = [float(p[1]) for p in points]
     return [round(v, COORD_DECIMALS) for v in (min(xs), min(ys), max(xs), max(ys))]
+
+
+_BASIN_PREFIX = re.compile(r"^bacia\s+(?:de|do|da|dos|das)?\s*", re.IGNORECASE)
+_BASIN_SUFFIX = re.compile(r"_(?:terra|mar)$", re.IGNORECASE)
+
+
+def basin_display_name(polygon_name: str) -> str:
+    """'Bacia do Recôncavo_Terra' -> 'Recôncavo' (o nome usado em NOM_BACIA/bacia_nome)."""
+    return _BASIN_SUFFIX.sub("", _BASIN_PREFIX.sub("", polygon_name.strip())).strip()

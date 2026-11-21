@@ -4,7 +4,45 @@ Camadas consultáveis do GeoMaps da ANP e como apresentar os atributos de cada u
 As chaves (pocos, campos...) são as mesmas do front-end (src/domain/map/anpLayers.ts). Cada
 camada pode juntar várias camadas do GeoServer (ex.: todos os tipos de duto). Só os atributos
 listados aqui vão para o site, já com rótulo em português e na ordem de leitura; o resto
-(geometria, ids internos, JSON bruto) fica de fora.
+(geometria, ids internos, JSON bruto) fica de fora — exceto no detalhe completo de um item
+(`present(..., complete=True)`), que acrescenta os demais atributos com o nome original.
+
+Levantamento dos atributos reais (WFS DescribeFeatureType + GetFeature, novembro de 2026), e de
+onde vem cada filtro do mapa (a definição fechada dos filtros está em filtros.py):
+
+- Poços (sisroc:well_view_geoanp, geometria SHAPE, ponto): name, poco_id, bacia_nome, campo_nome,
+  categoria, tipo, tipo_grupo, nome_ambiente, titularidade (= conf), profundidade, prof,
+  lamina_agua, latitude, longitude, sismica, testemunho_bdep, cadastro, bloco, data_inicio,
+  data_termino, data_conclusao, data_inclusao, nome_estado. No Recôncavo: 6.861 poços; categoria
+  com 9 valores (desenvolvimento, pioneiro, injecao, extensao, especial, adjacente,
+  estratigrafico, jazida_mais_profunda, jazida_mais_rasa); nome_ambiente Terra/Mar; titularidade
+  Público/Confidencial; sismica e testemunho_bdep Existe/Não Existe; 120 nomes de campo;
+  profundidade de -3.172 a 5.033 m; perfuração de 1937 a 2026. NÃO há operador, situação,
+  direção, resultado nem formação/reservatório. O FID é gerado a cada consulta: o id é poco_id.
+- Campos (sisroc:field_shp_geoanp, the_geom): NOM_CAMPO, NOM_BACIA, ETAPA (Produção,
+  Desenvolvimento, Plano de Avaliação, Em Devolução), FLUIDO_PRI (ÓLEO, GÁS, OUTROS), OPERADOR_C
+  (19 no Recôncavo), Localizaca (Terra/TERRA/Terra e Mar), NUM_RODADA (14), AREA, NUM_CONTRA,
+  SIG_CAMPO, COD_CAMPO, MED_LAMINA, DAT_DESCOB/DAT_INICIO/DAT_ASSINA (texto dd/mm/aaaa). 95 no
+  Recôncavo. FID estável.
+- Blocos (sisroc:block_shp_geoanp, the_geom): NOM_BLOCO, COD_BLOCO, NOM_BACIA, OPERADOR_C (8),
+  RODADA (5), AMBIENTE (só T), COD_FASE_C (só E), AREA_TOTAL, NUM_DESCOB, NUM_CONTRA,
+  DAT_ASSINA. 21 no Recôncavo. FID estável.
+- Bacias (sisroc:bacias_gishub_db, SHAPE): name ("Bacia do Recôncavo_Terra"), situacao
+  (Terrestre/Marítima), objectid. 72 polígonos. FID gerado: o id é objectid.
+- Sísmica 2D/3D (sisroc:sismica2d_view_geoanp / sismica3d_view_geoanp, SHAPE): name, projeto,
+  code, operadora, ead, categoria, TIPO_PROC, confidencialidade, tipoLevantamento, tecnologia,
+  data_inicio/termino/publicacao. O atributo `bacia` vem sempre vazio: a bacia é filtrada por
+  BBOX. 162 levantamentos 2D e 259 3D na caixa do Recôncavo. FID gerado: o id é code.
+- Dutos (5 camadas geoanp:*dutos_de_*, the_geom ou GEOM): atributos diferentes em cada uma
+  (DUTO/NOME/NOME_DUTO, FLUIDO, TIPO/CLASSIFICA, origem/destino). Sem bacia: filtrados por BBOX.
+  O fluido (óleo/gás) e o tipo (escoamento/transferência/transporte) vêm da própria camada.
+  Alguns textos vêm com UTF-8 lido como Latin-1 (desfeito em format_value).
+- Instalações: UPGN (geoanp:unidade_de_processamento_de_gas_natural, id OGR_FID) e refinarias
+  (geoanp:refinarias) respondem ao WFS; geoanp:terminais_de_combustiveis_liquidos não (só WMS):
+  terminais aparecem no mapa e no clique, mas não na busca. O tipo vem da camada. Sem bacia: BBOX.
+- Reservatório/formação: nenhuma camada do GeoMaps tem. A busca por reservatório usa
+  Field.formacoes do conteúdo do site (seed) e leva aos campos da ANP de mesmo nome normalizado
+  (ver reservatorios.py).
 """
 
 import re
@@ -23,10 +61,6 @@ class AnpLayer:
     attrs: tuple[tuple[str, str], ...]
     #: Troca "_" por " – " no título (ex.: "Bacia do Recôncavo_Terra")
     underscore_title: bool = False
-    #: Coluna da geometria no WFS; só camadas com ela entram na busca por nome
-    geometry: str | None = None
-    #: Atributo com o nome da bacia, usado para limitar a busca à bacia do site
-    basin_attr: str | None = None
 
 
 LAYERS: dict[str, AnpLayer] = {
@@ -39,8 +73,6 @@ LAYERS: dict[str, AnpLayer] = {
             title_attrs=("name",),
             attrs=(("situacao", "Ambiente"),),
             underscore_title=True,
-            geometry="SHAPE",
-            basin_attr="name",
         ),
         AnpLayer(
             key="pocos",
@@ -63,8 +95,6 @@ LAYERS: dict[str, AnpLayer] = {
                 ("latitude", "Latitude"),
                 ("longitude", "Longitude"),
             ),
-            geometry="SHAPE",
-            basin_attr="bacia_nome",
         ),
         AnpLayer(
             key="campos",
@@ -84,8 +114,6 @@ LAYERS: dict[str, AnpLayer] = {
                 ("SIG_CAMPO", "Sigla"),
                 ("NUM_CONTRA", "Contrato"),
             ),
-            geometry="the_geom",
-            basin_attr="NOM_BACIA",
         ),
         AnpLayer(
             key="blocos",
@@ -101,8 +129,6 @@ LAYERS: dict[str, AnpLayer] = {
                 ("NUM_DESCOB", "Descobertas"),
                 ("NUM_CONTRA", "Contrato"),
             ),
-            geometry="the_geom",
-            basin_attr="NOM_BACIA",
         ),
         AnpLayer(
             key="sismica2d",
@@ -146,22 +172,27 @@ LAYERS: dict[str, AnpLayer] = {
                 "geoanp:gasodutos_de_escoamento",
                 "geoanp:gasodutos_de_transporte",
             ),
-            title_attrs=("DUTO", "TRECHO"),
+            title_attrs=("DUTO", "NOME", "NOME_DUTO", "TRECHO"),
             attrs=(
                 ("TRECHO", "Trecho"),
                 ("FLUIDO", "Fluido"),
                 ("TIPO", "Tipo"),
                 ("CLASSIFICA", "Tipo"),
+                ("TIPO_DUTO", "Tipo"),
                 ("INST_ORIGEM", "Origem"),
                 ("INST_ORIG", "Origem"),
+                ("INST_ORIGE", "Origem"),
                 ("CONC_ORIG", "Campo de origem"),
                 ("MUN_ORIG", "Município de origem"),
+                ("MUN_ORIGEM", "Município de origem"),
                 ("INST_DEST", "Destino"),
                 ("CONC_DEST", "Campo de destino"),
                 ("MUN_DEST", "Município de destino"),
                 ("DIAM_POL", "Diâmetro (pol)"),
                 ("EXTENS_KM", "Extensão (km)"),
+                ("EXTENSAOKM", "Extensão (km)"),
                 ("OPERADOR", "Operador"),
+                ("NOME_OPER", "Operador"),
                 ("PROPRIET", "Proprietário"),
             ),
         ),
@@ -177,6 +208,8 @@ LAYERS: dict[str, AnpLayer] = {
             attrs=(
                 ("TIPO", "Tipo"),
                 ("RAZAO_SOCI", "Empresa"),
+                ("EMPRESA", "Empresa"),
+                ("CAPAC_BPD", "Capacidade (barris/dia)"),
                 ("MUNICIPIO", "Município"),
                 ("ESTADO", "UF"),
                 ("UF", "UF"),
@@ -187,9 +220,6 @@ LAYERS: dict[str, AnpLayer] = {
         ),
     )
 }
-
-#: Camadas da busca por nome, na ordem dos grupos de resultados (todas têm `geometry`)
-SEARCH_LAYERS: tuple[str, ...] = ("pocos", "campos", "bacias", "blocos")
 
 _ISO_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[TZ].*)?$")
 _EMPTY = {"", "-", "null", "(NÃO INFORMADO)"}
@@ -224,8 +254,17 @@ def format_value(value) -> str | None:
     return text
 
 
-def present(layer: AnpLayer, properties: dict) -> dict:
-    """Converte as propriedades de uma feição da ANP no item que o site exibe."""
+#: Atributos que nunca vão para o site, nem no detalhe completo (JSON bruto, controle interno)
+_HIDDEN = {"json", "creation_date", "modification_date", "camada_id", "feicao_id", "data_inclusao"}
+
+
+def present(layer: AnpLayer, properties: dict, complete: bool = False) -> dict:
+    """
+    Converte as propriedades de uma feição da ANP no item que o site exibe.
+
+    complete=True acrescenta, depois dos atributos conhecidos, os demais que a ANP mandou (com o
+    nome original como rótulo): é o detalhe completo da janela do item.
+    """
     title = next((v for v in (format_value(properties.get(a)) for a in layer.title_attrs) if v), layer.title)
     if layer.underscore_title:
         title = title.replace("_", " – ")
@@ -238,4 +277,11 @@ def present(layer: AnpLayer, properties: dict) -> dict:
         seen_labels.add(label)
         # "chave" é o nome do atributo na ANP: o site usa para montar a grade da gaveta
         attributes.append({"chave": attr, "rotulo": label, "valor": value})
+    if complete:
+        known = {attr for attr, _ in layer.attrs} | set(layer.title_attrs) | _HIDDEN
+        for attr, raw in properties.items():
+            value = format_value(raw)
+            if attr in known or value is None or value == title:
+                continue
+            attributes.append({"chave": attr, "rotulo": attr.replace("_", " ").capitalize(), "valor": value})
     return {"camada": layer.key, "tipo": layer.title, "titulo": title, "atributos": attributes}
