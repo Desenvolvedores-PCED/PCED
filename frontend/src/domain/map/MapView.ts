@@ -10,7 +10,7 @@
 
 import type { Field } from "@/types/api";
 
-import type { AnpFeatureInfo } from "./anpLayers";
+import type { AnpFeatureInfo, AnpSearchResult } from "./anpLayers";
 
 /** Camadas temáticas conhecidas (ids dos botões de camada). */
 export const MAP_LAYERS = [
@@ -40,6 +40,11 @@ export interface MapViewProps {
    * resultado ou "error" com a mensagem. Quem usa o mapa decide como mostrar (ex.: gaveta).
    */
   onAnpFeatures?: (info: AnpFeatureInfo | null, status: AnpQueryStatus, error?: string) => void;
+  /**
+   * Item escolhido na busca: o mapa desenha a geometria em destaque, enquadra a caixa e liga a
+   * camada da ANP correspondente. null remove o destaque.
+   */
+  highlight?: AnpSearchResult | null;
 }
 
 export type AnpQueryStatus = "loading" | "ok" | "error";

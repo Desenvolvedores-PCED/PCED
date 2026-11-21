@@ -23,6 +23,10 @@ class AnpLayer:
     attrs: tuple[tuple[str, str], ...]
     #: Troca "_" por " – " no título (ex.: "Bacia do Recôncavo_Terra")
     underscore_title: bool = False
+    #: Coluna da geometria no WFS; só camadas com ela entram na busca por nome
+    geometry: str | None = None
+    #: Atributo com o nome da bacia, usado para limitar a busca à bacia do site
+    basin_attr: str | None = None
 
 
 LAYERS: dict[str, AnpLayer] = {
@@ -35,6 +39,8 @@ LAYERS: dict[str, AnpLayer] = {
             title_attrs=("name",),
             attrs=(("situacao", "Ambiente"),),
             underscore_title=True,
+            geometry="SHAPE",
+            basin_attr="name",
         ),
         AnpLayer(
             key="pocos",
@@ -57,6 +63,8 @@ LAYERS: dict[str, AnpLayer] = {
                 ("latitude", "Latitude"),
                 ("longitude", "Longitude"),
             ),
+            geometry="SHAPE",
+            basin_attr="bacia_nome",
         ),
         AnpLayer(
             key="campos",
@@ -76,6 +84,8 @@ LAYERS: dict[str, AnpLayer] = {
                 ("SIG_CAMPO", "Sigla"),
                 ("NUM_CONTRA", "Contrato"),
             ),
+            geometry="the_geom",
+            basin_attr="NOM_BACIA",
         ),
         AnpLayer(
             key="blocos",
@@ -91,6 +101,8 @@ LAYERS: dict[str, AnpLayer] = {
                 ("NUM_DESCOB", "Descobertas"),
                 ("NUM_CONTRA", "Contrato"),
             ),
+            geometry="the_geom",
+            basin_attr="NOM_BACIA",
         ),
         AnpLayer(
             key="sismica2d",
@@ -175,6 +187,9 @@ LAYERS: dict[str, AnpLayer] = {
         ),
     )
 }
+
+#: Camadas da busca por nome, na ordem dos grupos de resultados (todas têm `geometry`)
+SEARCH_LAYERS: tuple[str, ...] = ("pocos", "campos", "bacias", "blocos")
 
 _ISO_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[TZ].*)?$")
 _EMPTY = {"", "-", "null", "(NÃO INFORMADO)"}

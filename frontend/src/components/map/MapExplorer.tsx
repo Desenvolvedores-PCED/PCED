@@ -16,11 +16,12 @@ import { useCallback, useMemo, useState } from "react";
 
 import { LegalButton } from "@/components/platform/PlatformButtons";
 import { ALL, FieldFilter } from "@/domain/map/FieldFilter";
-import type { AnpFeatureInfo } from "@/domain/map/anpLayers";
+import type { AnpFeatureInfo, AnpSearchResponse, AnpSearchResult } from "@/domain/map/anpLayers";
 import { type AnpQueryStatus, MAP_LAYERS, type MapLayerId } from "@/domain/map/MapView";
 import type { Field, FieldType } from "@/types/api";
 
 import { type AnpDrawerState, AnpFeatureDrawer } from "./AnpFeatureDrawer";
+import { AnpSearch } from "./AnpSearch";
 import { FieldDrawer } from "./FieldDrawer";
 import { LeafletBasinMap } from "./LeafletBasinMap";
 import { SvgBasinMap } from "./SvgBasinMap";
@@ -103,6 +104,7 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [anpDrawer, setAnpDrawer] = useState<AnpDrawerState | null>(null);
+  const [highlight, setHighlight] = useState<AnpSearchResult | null>(null);
 
   const visibleIds = useMemo(
     () => new Set(fields.filter((field) => filter.matches(field)).map((field) => field.id)),
@@ -116,6 +118,12 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
   };
 
   // Clique no mapa real: a gaveta da ANP abre já carregando e recebe o resultado ou o erro
+  // Item escolhido na busca: destaque no mapa e gaveta já com os dados devolvidos pela busca
+  const pickSearchResult = (result: AnpSearchResult, response: Pick<AnpSearchResponse, "fonte">) => {
+    setHighlight(result);
+    setAnpDrawer({ status: "ok", info: { itens: [result], indisponiveis: [], fonte: response.fonte } });
+  };
+
   const showAnpFeatures = useCallback(
     (info: AnpFeatureInfo | null, status: AnpQueryStatus, error?: string) => {
       if (status === "loading") setAnpDrawer({ status: "loading" });
@@ -206,6 +214,15 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
 
         <div className="map-canvas-container">
           <div className="map-toolbar">
+            {mode === "real" && (
+              <div className="map-toolbar-group map-toolbar-search">
+                <AnpSearch
+                  onPick={pickSearchResult}
+                  onClear={() => setHighlight(null)}
+                  hasHighlight={highlight !== null}
+                />
+              </div>
+            )}
             <div className="map-toolbar-group" role="group" aria-label="Vista do mapa">
               <span className="map-toolbar-label">VISTA:</span>
               {MAP_MODES.map((item) => (
@@ -247,6 +264,7 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
                 highlightedId={selectedId}
                 onSelect={select}
                 onAnpFeatures={showAnpFeatures}
+                highlight={highlight}
               />
             </div>
           ) : (

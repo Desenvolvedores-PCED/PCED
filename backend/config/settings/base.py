@@ -217,6 +217,8 @@ RATE_LIMITS = {
     "geoagent_validation": env_str("RATE_LIMIT_GEOAGENT_VALIDATION", "20/h"),
     # Mapa: cada clique consulta o servidor da ANP (até uma consulta por camada ligada)
     "anp_info": env_str("RATE_LIMIT_ANP_INFO", "60/m"),
+    # Busca por nome no mapa e lista de campos (WFS da ANP, com cache)
+    "anp_busca": env_str("RATE_LIMIT_ANP_BUSCA", "60/m"),
 }
 
 # Documentos da base de conhecimento (upload no admin)
@@ -310,4 +312,8 @@ LOGGING = {
 
 # GeoServer público do GeoMaps da ANP, consultado ao clicar no mapa (GetFeatureInfo)
 ANP_WMS_URL = env_str("ANP_WMS_URL", "https://geomaps.anp.gov.br/geoserver/wms")
+# Mesmo GeoServer, via WFS: busca por nome (poços, campos, bacias, blocos) e lista de campos
+ANP_WFS_URL = env_str("ANP_WFS_URL", "https://geomaps.anp.gov.br/geoserver/wfs")
 ANP_TIMEOUT_SECONDS = env_float("ANP_TIMEOUT_SECONDS", 10)
+# A busca fica limitada a esta bacia (comparada sem acento e sem caixa nos atributos da ANP)
+ANP_BACIA = env_str("ANP_BACIA", "Recôncavo")

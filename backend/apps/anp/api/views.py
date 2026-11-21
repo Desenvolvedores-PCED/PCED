@@ -2,8 +2,12 @@
 Views das camadas da ANP.
 
 GET /api/anp/info/?camadas=pocos,campos&lat=-12.46&lng=-38.49&zoom=13
-devolve o que as camadas ligadas têm no ponto clicado. Pública e só leitura, mas cada clique
-gera consultas a um servidor de terceiros, por isso tem limite de uso por visitante.
+    o que as camadas ligadas têm no ponto clicado.
+GET /api/anp/busca/?q=candeias&camadas=pocos,campos,bacias,blocos
+    itens da bacia do site cujo nome contém o texto, com caixa e geometria para o destaque.
+
+Públicas e só leitura, mas cada chamada gera consultas a um servidor de terceiros, por isso
+têm cache e limite de uso por visitante.
 """
 
 import math
@@ -16,8 +20,8 @@ from apps.core.http import ApiError, api_errors
 from apps.core.security.client import client_fingerprint
 from apps.core.security.rate_limit import RateLimit, RateLimiter
 
-from .. import cliente
-from ..camadas import LAYERS
+from .. import busca, cliente
+from ..camadas import LAYERS, SEARCH_LAYERS
 
 # Território brasileiro com folga: fora disso a ANP não tem dados
 LAT_RANGE = (-35.0, 7.0)
@@ -35,15 +39,31 @@ def _number(request: HttpRequest, name: str, low: float, high: float) -> float:
     return value
 
 
-@require_GET
-@api_errors
-def feature_info(request: HttpRequest) -> JsonResponse:
-    raw_keys = [k for k in request.GET.get("camadas", "").split(",") if k]
+ANP_DOWN = "O servidor da ANP não respondeu. Tente de novo em instantes."
+
+
+def _json(data: dict) -> JsonResponse:
+    return JsonResponse({**data, "fonte": "ANP / GeoMaps"}, json_dumps_params={"ensure_ascii": False})
+
+
+def _limit(request: HttpRequest, scope: str) -> None:
+    RateLimiter(scope, RateLimit.parse(settings.RATE_LIMITS[scope])).hit(client_fingerprint(request))
+
+
+def _layer_keys(request: HttpRequest, allowed, default: str = "") -> list[str]:
+    raw_keys = [k for k in request.GET.get("camadas", default).split(",") if k]
     keys = list(dict.fromkeys(raw_keys))  # sem repetidos, na ordem pedida
     if not keys:
         raise ApiError("Informe ao menos uma camada.")
-    if any(k not in LAYERS for k in keys):
+    if any(k not in allowed for k in keys):
         raise ApiError("Camada desconhecida.")
+    return keys
+
+
+@require_GET
+@api_errors
+def feature_info(request: HttpRequest) -> JsonResponse:
+    keys = _layer_keys(request, LAYERS)
 
     lat = _number(request, "lat", *LAT_RANGE)
     lng = _number(request, "lng", *LNG_RANGE)
@@ -51,14 +71,26 @@ def feature_info(request: HttpRequest) -> JsonResponse:
     if zoom != int(zoom):
         raise ApiError("zoom deve ser inteiro.")
 
-    RateLimiter("anp_info", RateLimit.parse(settings.RATE_LIMITS["anp_info"])).hit(
-        client_fingerprint(request)
-    )
+    _limit(request, "anp_info")
     try:
         items, failed = cliente.feature_info(keys, lat, lng, int(zoom))
     except cliente.AnpUnavailable:
-        raise ApiError("O servidor da ANP não respondeu. Tente de novo em instantes.", status=502) from None
-    return JsonResponse(
-        {"itens": items, "indisponiveis": failed, "fonte": "ANP / GeoMaps"},
-        json_dumps_params={"ensure_ascii": False},
-    )
+        raise ApiError(ANP_DOWN, status=502) from None
+    return _json({"itens": items, "indisponiveis": failed})
+
+
+@require_GET
+@api_errors
+def search(request: HttpRequest) -> JsonResponse:
+    keys = _layer_keys(request, SEARCH_LAYERS, default=",".join(SEARCH_LAYERS))
+    try:
+        text = busca.clean_query(request.GET.get("q", ""))
+    except busca.InvalidQuery as exc:
+        raise ApiError(str(exc)) from None
+
+    _limit(request, "anp_busca")
+    try:
+        results, failed = cliente.search(keys, text)
+    except cliente.AnpUnavailable:
+        raise ApiError(ANP_DOWN, status=502) from None
+    return _json({"resultados": results, "indisponiveis": failed})

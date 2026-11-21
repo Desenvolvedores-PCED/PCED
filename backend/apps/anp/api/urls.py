@@ -8,4 +8,5 @@ app_name = "anp"
 
 urlpatterns = [
     path("anp/info/", views.feature_info, name="info"),
+    path("anp/busca/", views.search, name="busca"),
 ]

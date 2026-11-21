@@ -800,3 +800,172 @@
     margin-bottom: 6px;
   }
 }
+
+/* --- Busca por nome (poços, campos, bacias, blocos) --- */
+.map-toolbar-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.anp-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(340px, 100%);
+}
+
+.anp-search-icon {
+  position: absolute;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  fill: var(--text-dim);
+  pointer-events: none;
+}
+
+.anp-search-input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text-strong);
+  background: var(--tint-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 6px 30px 6px 30px;
+  appearance: none;
+}
+
+.anp-search-input::placeholder {
+  color: var(--text-dim);
+}
+
+.anp-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.anp-search-input:focus-visible {
+  outline: 2px solid var(--color-cyan-light);
+  outline-offset: 1px;
+}
+
+.anp-search-clear {
+  position: absolute;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.anp-search-clear:hover,
+.anp-search-clear:focus-visible {
+  color: var(--text-strong);
+  background: var(--tint-3);
+}
+
+.anp-search-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  min-width: 260px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px 0;
+  z-index: 20;
+}
+
+.anp-search-popup[hidden] {
+  display: none;
+}
+
+.anp-search-status {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.anp-search-group {
+  padding: 8px 12px 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-cyan-light);
+}
+
+.anp-search-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.anp-search-option.is-active {
+  background: rgba(6, 182, 212, 0.16);
+}
+
+.anp-search-option-title {
+  color: var(--text-strong);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.anp-search-option-meta {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+/* Destaque do item buscado: contorno forte e preenchimento translúcido; poço pulsa */
+.leaflet-basin-map .anp-highlight-shape {
+  stroke: #22d3ee;
+  fill: #22d3ee;
+}
+
+.anp-highlight-pin {
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: #22d3ee;
+  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7);
+  animation: anp-highlight-pulse 1.6s ease-out infinite;
+}
+
+@keyframes anp-highlight-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); }
+  70% { box-shadow: 0 0 0 16px rgba(34, 211, 238, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anp-highlight-pin {
+    animation: none;
+    box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.35);
+  }
+}
+
+@media (max-width: 768px) {
+  /* A lista de sugestões precisa sair da barra (que rola na horizontal no celular) */
+  .map-toolbar:has(.anp-search) {
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+
+  .anp-search {
+    width: 100%;
+  }
+}

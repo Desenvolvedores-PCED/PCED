@@ -18,6 +18,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Layer, Map as LeafletMap, Marker } from "leaflet";
+import type * as Leaflet from "leaflet";
 
 import {
   ANP_ATTRIBUTION,
@@ -26,6 +27,7 @@ import {
   anpLegendUrl,
   anpTileTemplate,
   type AnpFeatureInfo,
+  type AnpSearchResult,
 } from "@/domain/map/anpLayers";
 import type { MapViewProps } from "@/domain/map/MapView";
 
@@ -42,12 +44,54 @@ function anpControlLabel(label: string, layerId: string): string {
 
 const ANP_ERROR = "Não foi possível consultar a ANP.";
 
+/** Zoom máximo ao enquadrar um item buscado (poço é um ponto: sem limite iria ao zoom 19). */
+const HIGHLIGHT_MAX_ZOOM: Record<string, number> = { pocos: 15 };
+const HIGHLIGHT_DEFAULT_MAX_ZOOM = 13;
+const HIGHLIGHT_PADDING = 40;
+
+/** Desenha o item buscado em destaque, enquadra e liga a camada dele; devolve a camada criada. */
+function drawHighlight(
+  L: typeof Leaflet,
+  map: LeafletMap,
+  overlays: ReadonlyMap<string, Layer>,
+  item: AnpSearchResult,
+): Layer | null {
+  const overlay = overlays.get(item.camada);
+  if (overlay && !map.hasLayer(overlay)) map.addLayer(overlay);
+
+  const [west, south, east, north] = item.bbox;
+  const bounds = L.latLngBounds([south, west], [north, east]);
+  const maxZoom = HIGHLIGHT_MAX_ZOOM[item.camada] ?? HIGHLIGHT_DEFAULT_MAX_ZOOM;
+  const fit = map.getBoundsZoom(bounds, false, L.point(HIGHLIGHT_PADDING * 2, HIGHLIGHT_PADDING * 2));
+  // Ponto (caixa sem área) ou mapa ainda sem tamanho: vai direto ao zoom máximo
+  map.setView(bounds.getCenter(), Number.isFinite(fit) ? Math.min(fit, maxZoom) : maxZoom);
+
+  if (!item.geometria) return null;
+  return L.geoJSON(item.geometria, {
+    interactive: false,
+    style: () => ({
+      className: "anp-highlight-shape",
+      color: "#22d3ee",
+      weight: 3,
+      fillColor: "#22d3ee",
+      fillOpacity: 0.18,
+    }),
+    pointToLayer: (_feature, latLng) =>
+      L.marker(latLng, {
+        icon: L.divIcon({ className: "anp-highlight-pin", iconSize: [22, 22] }),
+        interactive: false,
+        keyboard: false,
+      }),
+  }).addTo(map);
+}
+
 export function LeafletBasinMap({
   fields,
   visibleIds,
   highlightedId,
   onSelect,
   onAnpFeatures,
+  highlight = null,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
@@ -56,6 +100,22 @@ export function LeafletBasinMap({
   const onSelectRef = useRef(onSelect);
   const onAnpFeaturesRef = useRef(onAnpFeatures);
   const stateRef = useRef({ visibleIds, highlightedId });
+  // Leaflet carregado, camadas da ANP e o destaque da busca (o mapa nasce depois do 1º render)
+  const leafletRef = useRef<typeof Leaflet | null>(null);
+  const overlaysRef = useRef<ReadonlyMap<string, Layer>>(new Map());
+  const highlightRef = useRef(highlight);
+  const highlightLayerRef = useRef<Layer | null>(null);
+
+  /** Troca o destaque desenhado pelo atual (nada a fazer se o mapa ainda não existe). */
+  const syncHighlight = () => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (!L || !map) return;
+    highlightLayerRef.current?.remove();
+    highlightLayerRef.current = null;
+    const item = highlightRef.current;
+    if (item) highlightLayerRef.current = drawHighlight(L, map, overlaysRef.current, item);
+  };
 
   /** Aplica filtro e destaque aos marcadores (só troca classes, sem recriá-los). */
   const syncMarkers = () => {
@@ -120,6 +180,8 @@ export function LeafletBasinMap({
         .addTo(map);
       L.control.zoom({ position: "topright" }).addTo(map);
       mapRef.current = map;
+      leafletRef.current = L;
+      overlaysRef.current = anpOverlays;
 
       // Clique no mapa (fora dos marcadores): dados da ANP das camadas ligadas naquele ponto
       let pending: AbortController | null = null;
@@ -192,11 +254,13 @@ export function LeafletBasinMap({
         markers.set(field.id, marker);
       }
       syncMarkers();
+      syncHighlight();
     });
 
     return () => {
       cancelled = true;
       markers.clear();
+      highlightLayerRef.current = null;
       mapRef.current?.remove();
       mapRef.current = null;
     };
@@ -206,6 +270,11 @@ export function LeafletBasinMap({
     onSelectRef.current = onSelect;
     onAnpFeaturesRef.current = onAnpFeatures;
   }, [onSelect, onAnpFeatures]);
+
+  useEffect(() => {
+    highlightRef.current = highlight;
+    syncHighlight();
+  }, [highlight]);
 
   useEffect(() => {
     stateRef.current = { visibleIds, highlightedId };

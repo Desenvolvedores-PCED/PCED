@@ -3,8 +3,11 @@
  *
  * As imagens vêm do GeoServer público da ANP (WMS), repassadas pelo próprio site
  * (app/mapa-anp/...). Os dados de um ponto clicado passam pelo Django (/api/anp/info/), que os
- * filtra e formata. As chaves (`id`) são as mesmas de backend/apps/anp/camadas.py.
+ * filtra e formata; a busca por nome também (/api/anp/busca/). As chaves (`id`) são as mesmas
+ * de backend/apps/anp/camadas.py.
  */
+
+import type { Geometry } from "geojson";
 
 export const ANP_ORIGIN = "https://geomaps.anp.gov.br";
 export const ANP_WMS_URL = `${ANP_ORIGIN}/geoserver/wms`;
@@ -147,4 +150,33 @@ export function anpInfoUrl(layerIds: readonly string[], lat: number, lng: number
     zoom: String(Math.round(zoom)),
   });
   return `/api/anp/info/?${params}`;
+}
+
+/** Camadas da busca por nome, na ordem dos grupos de sugestões (como SEARCH_LAYERS no Django). */
+export const ANP_SEARCH_LAYERS = ["pocos", "campos", "bacias", "blocos"] as const;
+export type AnpSearchLayer = (typeof ANP_SEARCH_LAYERS)[number];
+
+/** Limites do texto da busca (os mesmos do Django). */
+export const SEARCH_MIN_CHARS = 2;
+export const SEARCH_MAX_CHARS = 60;
+
+/** Caixa [oeste, sul, leste, norte] em graus. */
+export type Bbox = [number, number, number, number];
+
+/** Item devolvido pela busca: o mesmo do clique + caixa e geometria simplificada (GeoJSON). */
+export interface AnpSearchResult extends AnpFeature {
+  bbox: Bbox;
+  geometria: Geometry | null;
+}
+
+export interface AnpSearchResponse {
+  resultados: AnpSearchResult[];
+  indisponiveis: string[];
+  fonte: string;
+}
+
+/** Endereço da busca por nome (por padrão em poços, campos, bacias e blocos). */
+export function anpSearchUrl(query: string, layerIds: readonly string[] = ANP_SEARCH_LAYERS): string {
+  const params = new URLSearchParams({ q: query.trim(), camadas: layerIds.join(",") });
+  return `/api/anp/busca/?${params}`;
 }

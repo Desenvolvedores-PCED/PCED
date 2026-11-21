@@ -107,6 +107,77 @@ describe("<MapExplorer>", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("busca: sugestões agrupadas, teclado, destaque no mapa e gaveta; Esc limpa", async () => {
+    const candeias = {
+      camada: "campos",
+      tipo: "Campo de produção",
+      titulo: "CANDEIAS",
+      atributos: [
+        { chave: "ETAPA", rotulo: "Etapa", valor: "Produção" },
+        { chave: "NOM_BACIA", rotulo: "Bacia", valor: "Recôncavo" },
+      ],
+      bbox: [-38.6, -12.8, -38.4, -12.6],
+      geometria: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [-38.6, -12.8],
+            [-38.4, -12.8],
+            [-38.4, -12.6],
+            [-38.6, -12.8],
+          ],
+        ],
+      },
+    };
+    const well = {
+      ...anpInfo().itens[1]!,
+      titulo: "1-CAN-1-BA",
+      bbox: [-38.5, -12.7, -38.5, -12.7],
+      geometria: null,
+    };
+    const calls = routeFetch({
+      "/api/anp/busca/": () =>
+        Response.json({ resultados: [candeias, well], indisponiveis: [], fonte: "ANP / GeoMaps" }),
+    });
+    const { container } = renderMap();
+    await screen.findByRole("button", { name: "Abrir detalhes de Campo de Quiambina" }, { timeout: 3000 });
+
+    const input = screen.getByRole("combobox", { name: /Buscar poço, campo/ });
+    fireEvent.change(input, { target: { value: "C" } });
+    fireEvent.change(input, { target: { value: "Cand" } });
+    const listbox = screen.getByRole("listbox", { hidden: true });
+    await within(listbox).findByRole("option", { name: /CANDEIAS/ }, { timeout: 2000 });
+    // Debounce: só a última versão do texto foi para a API
+    expect(calls.filter((url) => url.startsWith("/api/anp/busca/"))).toEqual([
+      "/api/anp/busca/?q=Cand&camadas=pocos%2Ccampos%2Cbacias%2Cblocos",
+    ]);
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    // Grupos com nome acessível (o título do grupo), na ordem Poços, Campos
+    expect(
+      within(listbox)
+        .getAllByRole("group")
+        .map((group) => group.textContent),
+    ).toEqual([expect.stringMatching(/^Poços/), expect.stringMatching(/^Campos/)]);
+    expect(within(listbox).getByRole("group", { name: "Campos" })).toBeTruthy();
+
+    // Seta para baixo duas vezes: o campo (2º item) fica ativo; Enter escolhe
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    const active = input.getAttribute("aria-activedescendant")!;
+    expect(document.getElementById(active)!.textContent).toContain("CANDEIAS");
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    const drawer = screen.getByRole("dialog", { name: "CANDEIAS" });
+    expect(within(drawer).getByText("Campo • ANP / GeoMaps")).toBeTruthy();
+    expect(container.querySelectorAll(".anp-highlight-shape")).toHaveLength(1);
+    fireEvent.click(within(drawer).getByRole("button", { name: "Fechar detalhes da ANP" }));
+
+    // Esc com a lista fechada tira o destaque e limpa o texto
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect((input as HTMLInputElement).value).toBe("");
+    expect(container.querySelectorAll(".anp-highlight-shape")).toHaveLength(0);
+  });
+
   it("erro da ANP aparece na gaveta", async () => {
     routeFetch({
       "/api/anp/info/": () => Response.json({ error: "O servidor da ANP não respondeu." }, { status: 502 }),
