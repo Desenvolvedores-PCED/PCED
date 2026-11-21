@@ -9,8 +9,8 @@
  *
  * Por cima do fundo, as camadas oficiais do GeoMaps da ANP (bacias, blocos, sísmica, campos,
  * dutos, instalações e poços), desenhadas pelo GeoServer da ANP (WMS) e ligadas/desligadas
- * no mesmo controle. Um clique no mapa consulta /api/anp/info/ e mostra, num balão, os dados
- * das camadas ligadas naquele ponto (ver src/domain/map/anpLayers.ts).
+ * no mesmo controle. Um clique no mapa consulta /api/anp/info/ e repassa o resultado por
+ * `onAnpFeatures` (o MapExplorer abre a gaveta); ver src/domain/map/anpLayers.ts.
  *
  * O Leaflet mexe em `window` ao ser importado, então só é carregado no navegador. Nomes dos
  * campos e os dados da ANP entram como texto (textContent/atributos), nunca como HTML.
@@ -40,48 +40,21 @@ function anpControlLabel(label: string, layerId: string): string {
   return `<span class="anp-layer-label"><img class="anp-legend-icon" src="${anpLegendUrl(layerId)}" alt="" loading="lazy" />${label}</span>`;
 }
 
-/** Elemento com texto (nunca HTML) para montar o balão. */
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
+const ANP_ERROR = "Não foi possível consultar a ANP.";
 
-/** Conteúdo do balão com o resultado da consulta à ANP. */
-function anpPopupContent(info: AnpFeatureInfo): HTMLElement {
-  const root = el("div", "anp-popup");
-  if (!info.itens.length) {
-    root.append(el("p", "anp-popup-empty", "Nada encontrado neste ponto nas camadas ligadas."));
-  }
-  for (const item of info.itens) {
-    const section = el("section", "anp-popup-item");
-    section.append(el("div", "anp-popup-type", item.tipo), el("h4", "anp-popup-title", item.titulo));
-    const list = el("dl", "anp-popup-attrs");
-    for (const { rotulo, valor } of item.atributos) list.append(el("dt", "", rotulo), el("dd", "", valor));
-    section.append(list);
-    root.append(section);
-  }
-  if (info.indisponiveis.length) {
-    const names = ANP_LAYERS.filter((l) => info.indisponiveis.includes(l.id)).map((l) => l.label);
-    root.append(el("p", "anp-popup-warning", `Sem resposta da ANP para: ${names.join(", ")}.`));
-  }
-  root.append(el("p", "anp-popup-source", `Fonte: ${info.fonte}`));
-  return root;
-}
-
-function anpPopupMessage(text: string, className = "anp-popup-loading"): HTMLElement {
-  const root = el("div", "anp-popup");
-  root.append(el("p", className, text));
-  return root;
-}
-
-export function LeafletBasinMap({ fields, visibleIds, highlightedId, onSelect }: MapViewProps) {
+export function LeafletBasinMap({
+  fields,
+  visibleIds,
+  highlightedId,
+  onSelect,
+  onAnpFeatures,
+}: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef(new Map<string, Marker>());
   // Versões mais novas do callback e do filtro, lidas pelo mapa sem precisar recriá-lo
   const onSelectRef = useRef(onSelect);
+  const onAnpFeaturesRef = useRef(onAnpFeatures);
   const stateRef = useRef({ visibleIds, highlightedId });
 
   /** Aplica filtro e destaque aos marcadores (só troca classes, sem recriá-los). */
@@ -151,19 +124,19 @@ export function LeafletBasinMap({ fields, visibleIds, highlightedId, onSelect }:
       // Clique no mapa (fora dos marcadores): dados da ANP das camadas ligadas naquele ponto
       let pending: AbortController | null = null;
       map.on("click", (event) => {
-        // De cima para baixo: poços e campos aparecem no balão antes de blocos e sísmica
+        // De cima para baixo: poços e campos vêm antes de blocos e sísmica
         const active = ANP_LAYERS.filter(
           (l) => l.queryable && map.hasLayer(anpOverlays.get(l.id)!),
         ).reverse();
         if (!active.length) return;
+        // Um clique novo cancela a consulta anterior que ainda não voltou
         pending?.abort();
         const controller = new AbortController();
         pending = controller;
-
-        const popup = L.popup({ maxWidth: 320, minWidth: 240, className: "anp-popup-wrapper" })
-          .setLatLng(event.latlng)
-          .setContent(anpPopupMessage("Consultando a ANP…"))
-          .openOn(map);
+        const report = (...args: Parameters<NonNullable<MapViewProps["onAnpFeatures"]>>) => {
+          if (!controller.signal.aborted) onAnpFeaturesRef.current?.(...args);
+        };
+        report(null, "loading");
 
         const { lat, lng } = event.latlng;
         fetch(
@@ -177,13 +150,11 @@ export function LeafletBasinMap({ fields, visibleIds, highlightedId, onSelect }:
         )
           .then(async (response) => {
             const body = await response.json().catch(() => null);
-            if (!response.ok) throw new Error(body?.error ?? "Não foi possível consultar a ANP.");
-            popup.setContent(anpPopupContent(body as AnpFeatureInfo));
+            if (!response.ok) throw new Error(body?.error ?? ANP_ERROR);
+            report(body as AnpFeatureInfo, "ok");
           })
           .catch((error: unknown) => {
-            if (controller.signal.aborted) return;
-            const message = error instanceof Error ? error.message : "Não foi possível consultar a ANP.";
-            popup.setContent(anpPopupMessage(message, "anp-popup-warning"));
+            report(null, "error", error instanceof Error ? error.message : ANP_ERROR);
           });
       });
       map.on("unload", () => pending?.abort());
@@ -233,7 +204,8 @@ export function LeafletBasinMap({ fields, visibleIds, highlightedId, onSelect }:
 
   useEffect(() => {
     onSelectRef.current = onSelect;
-  }, [onSelect]);
+    onAnpFeaturesRef.current = onAnpFeatures;
+  }, [onSelect, onAnpFeatures]);
 
   useEffect(() => {
     stateRef.current = { visibleIds, highlightedId };

@@ -10,6 +10,8 @@
 
 import type { Field } from "@/types/api";
 
+import type { AnpFeatureInfo } from "./anpLayers";
+
 /** Camadas temáticas conhecidas (ids dos botões de camada). */
 export const MAP_LAYERS = [
   { id: "faults", label: "Falhas Geológicas", defaultVisible: true },
@@ -33,4 +35,11 @@ export interface MapViewProps {
   highlightedId: string | null;
   /** Chamado quando o usuário escolhe um campo no mapa. */
   onSelect: (fieldId: string) => void;
+  /**
+   * Andamento da consulta à ANP de um clique no mapa: "loading" ao começar, depois "ok" com o
+   * resultado ou "error" com a mensagem. Quem usa o mapa decide como mostrar (ex.: gaveta).
+   */
+  onAnpFeatures?: (info: AnpFeatureInfo | null, status: AnpQueryStatus, error?: string) => void;
 }
+
+export type AnpQueryStatus = "loading" | "ok" | "error";

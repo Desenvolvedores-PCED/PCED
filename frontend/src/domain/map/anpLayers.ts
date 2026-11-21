@@ -116,12 +116,20 @@ export function anpLegendUrl(layerId: string): string {
   return `/mapa-anp/legenda/${layerId}?v=${ANP_TILES_VERSION}`;
 }
 
+/** Atributo de um item da ANP, já formatado pelo Django. */
+export interface AnpAttribute {
+  /** Nome do atributo na ANP (ex.: "profundidade", "NOM_BACIA"). */
+  chave: string;
+  rotulo: string;
+  valor: string;
+}
+
 /** Item devolvido por /api/anp/info/. */
 export interface AnpFeature {
   camada: string;
   tipo: string;
   titulo: string;
-  atributos: { rotulo: string; valor: string }[];
+  atributos: AnpAttribute[];
 }
 
 export interface AnpFeatureInfo {

@@ -221,5 +221,6 @@ def present(layer: AnpLayer, properties: dict) -> dict:
         if value is None or label in seen_labels or value == title:
             continue
         seen_labels.add(label)
-        attributes.append({"rotulo": label, "valor": value})
+        # "chave" é o nome do atributo na ANP: o site usa para montar a grade da gaveta
+        attributes.append({"chave": attr, "rotulo": label, "valor": value})
     return {"camada": layer.key, "tipo": layer.title, "titulo": title, "atributos": attributes}

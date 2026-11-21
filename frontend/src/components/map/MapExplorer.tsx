@@ -12,13 +12,15 @@
  * entraria do mesmo jeito.
  */
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { LegalButton } from "@/components/platform/PlatformButtons";
 import { ALL, FieldFilter } from "@/domain/map/FieldFilter";
-import { MAP_LAYERS, type MapLayerId } from "@/domain/map/MapView";
+import type { AnpFeatureInfo } from "@/domain/map/anpLayers";
+import { type AnpQueryStatus, MAP_LAYERS, type MapLayerId } from "@/domain/map/MapView";
 import type { Field, FieldType } from "@/types/api";
 
+import { type AnpDrawerState, AnpFeatureDrawer } from "./AnpFeatureDrawer";
 import { FieldDrawer } from "./FieldDrawer";
 import { LeafletBasinMap } from "./LeafletBasinMap";
 import { SvgBasinMap } from "./SvgBasinMap";
@@ -100,6 +102,7 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
   const [mode, setMode] = useState<MapMode>("real");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [anpDrawer, setAnpDrawer] = useState<AnpDrawerState | null>(null);
 
   const visibleIds = useMemo(
     () => new Set(fields.filter((field) => filter.matches(field)).map((field) => field.id)),
@@ -111,6 +114,17 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
     setSelectedId(fieldId);
     setDrawerOpen(true);
   };
+
+  // Clique no mapa real: a gaveta da ANP abre já carregando e recebe o resultado ou o erro
+  const showAnpFeatures = useCallback(
+    (info: AnpFeatureInfo | null, status: AnpQueryStatus, error?: string) => {
+      if (status === "loading") setAnpDrawer({ status: "loading" });
+      else if (status === "error")
+        setAnpDrawer({ status: "error", message: error ?? "Não foi possível consultar a ANP." });
+      else if (info) setAnpDrawer({ status: "ok", info });
+    },
+    [],
+  );
 
   const toggleLayer = (id: MapLayerId) =>
     setLayers((current) => {
@@ -232,6 +246,7 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
                 layers={layers}
                 highlightedId={selectedId}
                 onSelect={select}
+                onAnpFeatures={showAnpFeatures}
               />
             </div>
           ) : (
@@ -264,6 +279,7 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
       </div>
 
       <FieldDrawer field={drawerOpen ? selected : null} onClose={() => setDrawerOpen(false)} />
+      <AnpFeatureDrawer state={anpDrawer} onClose={() => setAnpDrawer(null)} />
     </section>
   );
 }

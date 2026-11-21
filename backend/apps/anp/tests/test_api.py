@@ -53,7 +53,9 @@ class PresentTests(SimpleTestCase):
     def test_basin_title_is_readable(self):
         item = present(LAYERS["bacias"], {"name": "Bacia do Recôncavo_Terra", "situacao": "Terrestre"})
         self.assertEqual(item["titulo"], "Bacia do Recôncavo – Terra")
-        self.assertEqual(item["atributos"], [{"rotulo": "Ambiente", "valor": "Terrestre"}])
+        self.assertEqual(
+            item["atributos"], [{"chave": "situacao", "rotulo": "Ambiente", "valor": "Terrestre"}]
+        )
 
     def test_title_falls_back_to_layer_name(self):
         self.assertEqual(present(LAYERS["dutos"], {"DUTO": "-"})["titulo"], "Duto")

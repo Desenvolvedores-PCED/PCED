@@ -9,12 +9,13 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-import { CloseButton, Modal } from "@/components/modals/Modal";
 import { usePlatform } from "@/components/platform/PlatformContext";
 import { barHeights, formatTrend, productionTrend } from "@/domain/field/production";
 import { useCssVars } from "@/hooks/useCssVars";
 import { simulatorUrl } from "@/lib/routes";
 import type { Field } from "@/types/api";
+
+import { DetailDrawer, StatBox } from "./DetailDrawer";
 
 const PLAY_ICON_PATH = "M8 5v14l11-7z";
 const PAUSE_ICON_PATH = "M7 5h4v14H7zM13 5h4v14h-4z";
@@ -22,15 +23,6 @@ const PAUSE_ICON_PATH = "M7 5h4v14H7zM13 5h4v14h-4z";
 /** Valor ou "—" quando o campo não tem o dado. */
 const show = (value: number | string | undefined, suffix = "") =>
   value === undefined || value === "" ? "—" : `${value}${suffix}`;
-
-function StatBox({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="stat-box">
-      <div className="stat-val">{value}</div>
-      <div className="stat-lbl">{label}</div>
-    </div>
-  );
-}
 
 /** Barra do histórico: a altura vai por variável CSS (a CSP bloqueia style inline). */
 function ProductionBar({ value, height, month }: { value: number; height: number; month: number }) {
@@ -220,33 +212,17 @@ export function FieldDrawer({ field, onClose }: FieldDrawerProps) {
   };
 
   return (
-    <Modal
+    <DetailDrawer
       open={field !== null}
       onClose={onClose}
-      overlayClass="field-drawer-overlay"
-      openClass="open"
-      labelledBy="drawerFieldTitle"
+      titleId="drawerFieldTitle"
+      badge="Detalhamento Integrado"
+      title={field?.nome}
+      subtitle={field && `${field.operador} • ${field.municipio} • Bacia do Recôncavo`}
+      closeLabel="Fechar detalhes do campo"
+      bodyKey={field?.id}
     >
-      <div className="field-drawer">
-        <div className="field-drawer-header">
-          <div>
-            <span className="badge badge-oil drawer-head-badge">Detalhamento Integrado</span>
-            <h3 id="drawerFieldTitle" className="drawer-field-title">
-              {field?.nome}
-            </h3>
-            {field && (
-              <p className="drawer-field-subtitle">
-                {field.operador} • {field.municipio} • Bacia do Recôncavo
-              </p>
-            )}
-          </div>
-          <CloseButton onClick={onClose} label="Fechar detalhes do campo" />
-        </div>
-        {/* key: cada campo abre com a rolagem no topo */}
-        <div key={field?.id} className="field-drawer-body">
-          {field && <DrawerContent field={field} onAskAssistant={askAboutField} />}
-        </div>
-      </div>
-    </Modal>
+      {field && <DrawerContent field={field} onAskAssistant={askAboutField} />}
+    </DetailDrawer>
   );
 }
