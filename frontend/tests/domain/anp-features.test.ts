@@ -4,7 +4,12 @@
 
 import { describe, expect, it } from "vitest";
 
-import { assistantQuestion, featureLayout, sortBySpecificity } from "@/domain/map/anpFeatures";
+import {
+  assistantQuestion,
+  featureActions,
+  featureLayout,
+  sortBySpecificity,
+} from "@/domain/map/anpFeatures";
 import type { AnpFeature } from "@/domain/map/anpLayers";
 
 const attr = (chave: string, rotulo: string, valor: string) => ({ chave, rotulo, valor });
@@ -39,13 +44,13 @@ const BASIN: AnpFeature = {
 const PIPE: AnpFeature = { camada: "dutos", tipo: "Duto", titulo: "Duto", atributos: [] };
 
 describe("sortBySpecificity", () => {
-  it("põe poço antes de campo, bloco e bacia, e mantém a ordem nos empates", () => {
+  it("poço > instalação > duto > campo > bloco > sísmica > bacia, mantendo a ordem nos empates", () => {
     const other = { ...WELL, titulo: "outro" };
     expect(sortBySpecificity([BASIN, FIELD, WELL, PIPE, other]).map((i) => i.titulo)).toEqual([
       "7-TQ-6-BA",
       "outro",
-      "TAQUIPE",
       "Duto",
+      "TAQUIPE",
       "Bacia do Recôncavo",
     ]);
   });
@@ -67,7 +72,8 @@ describe("featureLayout", () => {
       { label: "Categoria", value: "desenvolvimento" },
       { label: "Ambiente", value: "—" },
     ]);
-    expect(layout.details.map((a) => a.chave)).toEqual(["titularidade", "cadastro"]);
+    // O card abre com o campo e a titularidade; o resto vem depois
+    expect(layout.details.map((a) => a.chave)).toEqual(["campo_nome", "titularidade", "cadastro"]);
   });
 
   it("camada sem perfil usa o tipo no selo e manda tudo para o card", () => {
@@ -88,5 +94,24 @@ describe("assistantQuestion", () => {
 
   it("pergunta sobre o campo da ANP", () => {
     expect(assistantQuestion(FIELD)).toContain("campo TAQUIPE (bacia Recôncavo)");
+  });
+});
+
+describe("featureActions", () => {
+  const basin = (title: string) => title.replace("Bacia do ", "");
+
+  it("poço: ver o campo (menos quando a ANP não sabe o campo)", () => {
+    expect(featureActions(WELL, basin).map((a) => a.action)).toEqual([{ type: "campo", nome: "TAQUIPE" }]);
+    const outside = { ...WELL, atributos: [attr("campo_nome", "Campo", "Desconhecido")] };
+    expect(featureActions(outside, basin)).toEqual([]);
+  });
+
+  it("campo: poços do campo; bacia: campos e blocos da bacia; outros: nada", () => {
+    expect(featureActions(FIELD, basin)[0]!.action).toEqual({ type: "pocos-do-campo", nome: FIELD.titulo });
+    expect(featureActions(BASIN, basin).map((a) => a.action)).toEqual([
+      { type: "campos-da-bacia", bacia: "Recôncavo" },
+      { type: "blocos-da-bacia", bacia: "Recôncavo" },
+    ]);
+    expect(featureActions(PIPE, basin)).toEqual([]);
   });
 });
