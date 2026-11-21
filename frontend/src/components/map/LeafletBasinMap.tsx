@@ -74,7 +74,11 @@ const HIGHLIGHT_STYLE: PathOptions = {
 
 type Callbacks = Pick<MapViewProps, "onFeatureClick" | "onHover">;
 
-/** GeoJSON clicável de um item (o clique não chega ao mapa, que consultaria o ponto). */
+/**
+ * GeoJSON clicável de um item (o clique não chega ao mapa, que consultaria o ponto). Polígonos
+ * e linhas só respondem no contorno (map.css): o interior de uma bacia ou de um campo em destaque
+ * deixa o clique chegar ao mapa, que consulta os poços e demais itens daquele ponto.
+ */
 function drawItem(
   L: typeof Leaflet,
   item: AnpSearchItem,
@@ -93,7 +97,14 @@ function drawItem(
             keyboard: false,
             title: item.titulo,
           })
-        : L.circleMarker(latLng, { ...style, radius: 6, fillOpacity: 0.6, bubblingMouseEvents: false }),
+        : L.circleMarker(latLng, {
+            ...style,
+            // Ponto: clicável por inteiro (o interior de polígonos deixa o clique passar; ver map.css)
+            className: "anp-result-shape anp-result-point",
+            radius: 6,
+            fillOpacity: 0.6,
+            bubblingMouseEvents: false,
+          }),
   });
   layer.on("click", () => callbacks.current.onFeatureClick({ type: "item", item, highlighted }));
   if (!highlighted) {

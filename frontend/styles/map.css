@@ -938,6 +938,15 @@
   border-top-color: #22d3ee;
 }
 
+/* Polígonos e linhas desenhados (destaque e resultados) só recebem clique no contorno: o
+   interior deixa o clique chegar ao mapa (senão o destaque de uma bacia cobriria tudo dentro
+   dela). Pontos (poços) continuam clicáveis por inteiro. A especificidade precisa vencer a regra
+   ".leaflet-pane > svg path.leaflet-interactive" do Leaflet. */
+.leaflet-basin-map .leaflet-pane > svg path.leaflet-interactive.anp-highlight-shape,
+.leaflet-basin-map .leaflet-pane > svg path.leaflet-interactive.anp-result-shape:not(.anp-result-point) {
+  pointer-events: visibleStroke;
+}
+
 /* Destaque do item buscado: contorno forte e preenchimento translúcido; poço pulsa */
 .leaflet-basin-map .anp-highlight-shape {
   stroke: #22d3ee;
