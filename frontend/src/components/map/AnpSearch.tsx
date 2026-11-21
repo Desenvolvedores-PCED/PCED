@@ -152,7 +152,8 @@ export function AnpSearch({ onPick, onClear, hasHighlight }: AnpSearchProps) {
           // Texto curto demais: some com as sugestões antigas (a busca só roda com 2+ letras)
           if (!canSearch(value)) setState({ status: "idle" });
         }}
-        onFocus={() => setOpen(true)}
+        // Depois de escolher uma sugestão, voltar ao campo não reabre a lista (Esc já limpa)
+        onFocus={() => pickedRef.current !== query && setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
       />
