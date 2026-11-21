@@ -15,7 +15,52 @@ import { PlatformProvider } from "@/components/platform/PlatformContext";
 import { XSS, makeField } from "../support/fixtures";
 
 const fields = [
-  makeField({ id: "quiambina", nome: "Campo de Quiambina", rvDisponivel: true }),
+  makeField({
+    id: "quiambina",
+    nome: "Campo de Quiambina",
+    operador: "Operadora do acervo",
+    rvDisponivel: true,
+    anpData: {
+      producaoOleoBblDia: 420,
+      producaoGasMilM3Dia: 12,
+      pocosAtivos: 38,
+      bswMedio: 82,
+      grauApi: 34,
+      profundidadeMediaM: 900,
+      historicoProducao12m: [450, 445, 440, 430, 425, 420],
+    },
+    logistica: {
+      escoamento: "Oleoduto até a estação de Quiambina",
+      instalacoes: "Estação coletora Q-1",
+      equipeLocal: "12 técnicos",
+      pesquisaInstituicoes: ["UFBA", "UFRB"],
+    },
+    academicPapers: [
+      {
+        titulo: "Estudo real de Quiambina",
+        tipo: "TCC",
+        autor: "Autor do acervo",
+        ano: 2021,
+        instituicao: "UFBA",
+        resumo: "Resumo real",
+        link: "",
+      },
+    ],
+    midia: {
+      entrevistaExpert: {
+        entrevistado: "Especialista do acervo",
+        cargo: "Engenheiro",
+        tema: "Tema do acervo",
+        duracao: "12:00",
+        trechoTranscricao: "Trecho do acervo",
+      },
+      depoimentoTrabalhador: {
+        autor: "Operador do acervo",
+        tempoAtuacao: "15 anos",
+        depoimento: "Depoimento do acervo",
+      },
+    },
+  }),
   makeField({ id: "mamoeiro", nome: `Mamoeiro ${XSS}`, tipo: "gas", metodoElevacao: "GasStation" }),
 ];
 
@@ -380,5 +425,108 @@ describe("<MapExplorer>", () => {
     fireEvent.click(container.querySelector(".leaflet-basin-map")!);
     const drawer = await screen.findByRole("dialog", { name: "ANP indisponível" });
     expect(within(drawer).getByRole("alert").textContent).toBe("O servidor da ANP não respondeu.");
+  });
+
+  describe("seções de conteúdo da janela", () => {
+    const TITLES = [
+      "Painel de Produção & BI ANP (Dados Atualizados)",
+      "Quem Opera e Trabalha no Campo",
+      "Acervo Científico & Produção Acadêmica do Campo (1)",
+      "Entrevistas de Experts & Depoimentos de Campo",
+    ];
+    const section = (drawer: HTMLElement, name: string | RegExp) =>
+      within(drawer).getByRole("region", { name });
+
+    /** Abre a janela de um ponto do mapa com os itens dados. */
+    async function openPoint(itens: unknown[], name: string) {
+      routeFetch({
+        ...defaultRoutes,
+        "/api/anp/info/": () => Response.json({ itens, indisponiveis: [], fonte: "ANP / GeoMaps" }),
+      });
+      const { container } = renderMap();
+      await mapReady(container);
+      fireEvent.click(container.querySelector(".leaflet-basin-map")!);
+      return screen.findByRole("dialog", { name });
+    }
+
+    it("campo com seed: 4 seções com dados reais, gráfico e sem selo de ilustrativo", async () => {
+      const drawer = await openPoint([{ ...searchItem("campos", "QUIAMBINA"), id: null }], "QUIAMBINA");
+      for (const title of TITLES) expect(section(drawer, title)).toBeTruthy();
+      const production = section(drawer, TITLES[0]!);
+      expect(within(production).getByText("420")).toBeTruthy();
+      expect(within(production).getByText("Fonte: acervo PCED")).toBeTruthy();
+      expect(within(production).getByText("Evolução da Produção (Últimos 12 Meses)")).toBeTruthy();
+      expect(production.querySelectorAll(".production-bar")).toHaveLength(6);
+      expect(
+        within(section(drawer, TITLES[1]!)).getByText("Oleoduto até a estação de Quiambina"),
+      ).toBeTruthy();
+      expect(within(section(drawer, TITLES[2]!)).getByText("Estudo real de Quiambina")).toBeTruthy();
+      expect(within(section(drawer, TITLES[3]!)).getByText("Especialista do acervo")).toBeTruthy();
+      expect(within(drawer).queryByText("Conteúdo ilustrativo")).toBeNull();
+      expect(within(drawer).queryByText("Parcialmente ilustrativo")).toBeNull();
+      expect(within(drawer).getByRole("link", { name: /Simulador 3D/ })).toBeTruthy();
+    });
+
+    it("campo sem seed: 4 seções com selos e sem botão de RV", async () => {
+      const drawer = await openPoint([{ ...searchItem("campos", "SAUÍPE"), id: null }], "SAUÍPE");
+      expect(within(section(drawer, TITLES[0]!)).getByText("Conteúdo ilustrativo")).toBeTruthy();
+      // Operador real da ANP + o resto ilustrativo
+      const operators = section(drawer, TITLES[1]!);
+      expect(within(operators).getByText("Parcialmente ilustrativo")).toBeTruthy();
+      expect(within(operators).getByText("Petrobras")).toBeTruthy();
+      expect(
+        within(section(drawer, /^Acervo Científico & Produção Acadêmica do Campo \([1-3]\)$/)).getByText(
+          "Conteúdo ilustrativo",
+        ),
+      ).toBeTruthy();
+      expect(within(section(drawer, TITLES[3]!)).getByText("Conteúdo ilustrativo")).toBeTruthy();
+      expect(within(drawer).queryByRole("link", { name: /Simulador 3D/ })).toBeNull();
+      expect(within(drawer).queryByRole("button", { name: /RV em Desenvolvimento/ })).toBeNull();
+    });
+
+    it("poço: dados do campo nas seções 2 e 3 e profundidade real no painel", async () => {
+      const well = {
+        camada: "pocos",
+        modalidade: "pocos",
+        id: null,
+        tipo: "Poço",
+        titulo: "7-QB-1-BA",
+        atributos: [
+          { chave: "campo_nome", rotulo: "Campo", valor: "QUIAMBINA" },
+          { chave: "profundidade", rotulo: "Profundidade (m)", valor: "1184" },
+        ],
+      };
+      const drawer = await openPoint([well], "7-QB-1-BA");
+      const operators = section(drawer, "Quem Opera e Trabalha no Poço");
+      expect(within(operators).getByText("Dados do Campo QUIAMBINA")).toBeTruthy();
+      expect(within(operators).getByText("Estação coletora Q-1")).toBeTruthy();
+      const academic = section(drawer, "Acervo Científico & Produção Acadêmica do Poço (1)");
+      expect(within(academic).getByText("Dados do Campo QUIAMBINA")).toBeTruthy();
+      const production = section(drawer, TITLES[0]!);
+      expect(within(production).getByText("1.184 m")).toBeTruthy();
+      expect(within(production).getByText("Situação")).toBeTruthy();
+      expect(within(production).getByText("Parcialmente ilustrativo")).toBeTruthy();
+      // Campo do site associado: botão da RV
+      expect(within(drawer).getByRole("link", { name: /Simulador 3D/ })).toBeTruthy();
+    });
+
+    it("bacia: 4 seções com títulos adaptados e conteúdo ilustrativo", async () => {
+      const basin = {
+        camada: "bacias",
+        modalidade: "bacias",
+        id: null,
+        tipo: "Bacia sedimentar",
+        titulo: "Bacia do Recôncavo – Terra",
+        atributos: [{ chave: "situacao", rotulo: "Ambiente", valor: "Terrestre" }],
+      };
+      const drawer = await openPoint([basin], "Bacia do Recôncavo – Terra");
+      expect(within(section(drawer, TITLES[0]!)).getByText("Conteúdo ilustrativo")).toBeTruthy();
+      expect(
+        within(section(drawer, "Quem Opera e Trabalha na Bacia")).getByText("Conteúdo ilustrativo"),
+      ).toBeTruthy();
+      expect(section(drawer, /^Acervo Científico & Produção Acadêmica da Bacia \([1-3]\)$/)).toBeTruthy();
+      expect(within(section(drawer, TITLES[3]!)).getByText("Conteúdo ilustrativo")).toBeTruthy();
+      expect(within(drawer).getByRole("button", { name: "Reproduzir entrevista" })).toBeTruthy();
+    });
   });
 });

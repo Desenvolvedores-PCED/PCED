@@ -11,8 +11,9 @@
  * - clicar em outro ponto consulta a ANP ali e abre a gaveta com o item mais específico;
  * - "Limpar destaque" ou Esc tiram o destaque.
  *
- * Os campos vêm só das camadas oficiais da ANP; quando um deles tem o mesmo nome de um campo do
- * conteúdo do site (`fields`), a gaveta mostra também o acervo, a entrevista e a RV.
+ * A gaveta de todo item traz as seções de produção, operação, acervo e entrevistas. Quando o item
+ * é um campo com o mesmo nome de um campo do conteúdo do site (`fields`), ou um poço desse campo,
+ * elas usam os dados reais do site; senão, atributos da ANP e conteúdo ilustrativo (com selo).
  *
  * O MapExplorer não sabe como o mapa é desenhado: conversa com ele só pelas props de
  * MapViewProps (hoje o LeafletBasinMap; outro, como OpenLayers + QGIS Server, entraria igual).
@@ -23,12 +24,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { LegalButton } from "@/components/platform/PlatformButtons";
 import type { FeatureAction } from "@/domain/map/anpFeatures";
 import type { AnpFeature, AnpSearchItem } from "@/domain/map/anpLayers";
-import { itemKey, matchSeedField, normalizeName, visibleGroups } from "@/domain/map/anpSearch";
+import { associatedSeedField, itemKey, normalizeName, visibleGroups } from "@/domain/map/anpSearch";
 import type { MapFeatureClick } from "@/domain/map/MapView";
 import type { Field } from "@/types/api";
 
 import { type AnpDrawerState, AnpFeatureDrawer } from "./AnpFeatureDrawer";
-import { FieldExtras } from "./FieldExtras";
+import { ItemExtras } from "./ItemExtras";
 import { LeafletBasinMap } from "./LeafletBasinMap";
 import { MapSearchPanel } from "./MapSearchPanel";
 import { useAnpSearch, useSearchState } from "./useAnpApi";
@@ -104,12 +105,11 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
     }
   };
 
-  // Campo da ANP com o mesmo nome de um campo do site: acervo, entrevista e RV na gaveta
-  const renderExtras = (item: AnpFeature) => {
-    if (item.camada !== "campos") return null;
-    const field = matchSeedField(fields, item.titulo);
-    return field ? <FieldExtras field={field} /> : null;
-  };
+  // Seções de produção, operação, acervo e entrevistas para todo item; com campo do site
+  // associado (o próprio campo ou o campo do poço), dados reais e o botão da RV
+  const renderExtras = (item: AnpFeature) => (
+    <ItemExtras item={item} association={associatedSeedField(item, fields)} />
+  );
 
   const highlightKey = highlight ? itemKey(highlight) : null;
 

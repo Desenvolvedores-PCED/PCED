@@ -378,6 +378,113 @@
   margin-bottom: 10px;
 }
 
+/* Seções de conteúdo da janela (produção, operação, acervo, entrevistas) */
+.drawer-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.drawer-section-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drawer-section-subtitle {
+  margin: -6px 0 10px;
+  font-size: 0.75rem;
+  color: var(--color-cyan-light);
+}
+
+/* Selo de conteúdo ilustrativo (mock) ou parcialmente ilustrativo */
+.badge-provenance {
+  background: transparent;
+  border: 1px dashed var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+.badge-provenance-parcial {
+  border-color: var(--border-medium);
+  color: var(--text-muted);
+}
+
+.production-chart {
+  margin-top: 14px;
+  background: var(--tint-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.production-chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  margin-bottom: 10px;
+}
+
+.production-chart-title {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.production-chart-trend {
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+}
+
+.production-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+  padding-top: 10px;
+}
+
+.production-bar-col {
+  flex: 1;
+  /* Altura definida: sem ela, o --bar-height (em %) da barra resolve para 0 */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --bar-height é definido pelo JavaScript via CSSOM */
+.production-bar {
+  width: 100%;
+  height: var(--bar-height, 15%);
+  background: linear-gradient(to top, var(--color-primary-dark), var(--color-primary));
+  border-radius: 2px 2px 0 0;
+}
+
+.production-bar-label {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+.drawer-info {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.drawer-info-spaced {
+  margin-top: 6px;
+}
+
+.badge-inline {
+  margin-right: 4px;
+}
+
 .drawer-card {
   background: var(--bg-glass);
   border: 1px solid var(--border-subtle);
