@@ -15,6 +15,7 @@ import { ApiErrorNotice } from "@/components/layout/ApiErrorNotice";
 import { BrandName, LogoMark } from "@/components/layout/BrandLogo";
 import { type NavLink, SiteHeader } from "@/components/layout/SiteHeader";
 import { MapExplorer } from "@/components/map/MapExplorer";
+import { type HubItem, HubCarousel } from "@/components/platform/HubCarousel";
 import { HeaderAuthButton } from "@/components/platform/PlatformButtons";
 import { PlatformProvider } from "@/components/platform/PlatformContext";
 import { PlatformFooter } from "@/components/platform/PlatformFooter";
@@ -40,7 +41,7 @@ const NAV: NavLink[] = [
   { href: "#agente-geologico", label: "Agente Geo" },
 ];
 
-const HUB_ITEMS = [
+const HUB_ITEMS: HubItem[] = [
   {
     href: "#mapa-bacia",
     icon: "🗺️",
@@ -146,18 +147,7 @@ export default async function PlatformPage() {
               <span className="section-tag tag-cyan">Painel de Exploração Integrado</span>
               <h2 className="section-title">Frentes Tecnológicas &amp; Ferramentas da Plataforma</h2>
             </div>
-            <div className="platform-hub-grid">
-              {HUB_ITEMS.map((item) => (
-                <Link key={item.title} href={item.href} className="platform-hub-card">
-                  <span className="platform-hub-icon" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <h3 className="platform-hub-title">{item.title}</h3>
-                  <p className="platform-hub-desc">{item.desc}</p>
-                  <span className="platform-hub-link">Explorar frente →</span>
-                </Link>
-              ))}
-            </div>
+            <HubCarousel items={HUB_ITEMS} label="Frentes tecnológicas e ferramentas da plataforma" />
           </section>
 
           {data ? (
