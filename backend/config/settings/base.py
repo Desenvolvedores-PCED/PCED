@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "apps.geoagent",
     "apps.forum",
     "apps.desafios",
+    "apps.anp",
     # Histórico de migrações do app antigo (as tabelas vieram dele); sem código próprio
     "portal",
 ]
@@ -214,6 +215,12 @@ RATE_LIMITS = {
     # recalcula enquanto o visitante digita, com espera entre as teclas
     "geoagent_analysis": env_str("RATE_LIMIT_GEOAGENT_ANALYSIS", "60/m"),
     "geoagent_validation": env_str("RATE_LIMIT_GEOAGENT_VALIDATION", "20/h"),
+    # Mapa: cada clique consulta o servidor da ANP (até uma consulta por camada ligada)
+    "anp_info": env_str("RATE_LIMIT_ANP_INFO", "60/m"),
+    # Busca e filtros do painel do mapa e detalhe de um item (WFS da ANP, com cache)
+    "anp_busca": env_str("RATE_LIMIT_ANP_BUSCA", "60/m"),
+    "anp_filtros": env_str("RATE_LIMIT_ANP_FILTROS", "60/m"),
+    "anp_item": env_str("RATE_LIMIT_ANP_ITEM", "120/m"),
 }
 
 # Documentos da base de conhecimento (upload no admin)
@@ -300,3 +307,15 @@ LOGGING = {
         "apps": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }
+
+# ---------------------------------------------------------------------------
+# Camadas da ANP no mapa (apps/anp)
+# ---------------------------------------------------------------------------
+
+# GeoServer público do GeoMaps da ANP, consultado ao clicar no mapa (GetFeatureInfo)
+ANP_WMS_URL = env_str("ANP_WMS_URL", "https://geomaps.anp.gov.br/geoserver/wms")
+# Mesmo GeoServer, via WFS: busca, filtros e detalhe dos itens do painel do mapa
+ANP_WFS_URL = env_str("ANP_WFS_URL", "https://geomaps.anp.gov.br/geoserver/wfs")
+ANP_TIMEOUT_SECONDS = env_float("ANP_TIMEOUT_SECONDS", 10)
+# Bacia padrão do painel do mapa (o visitante pode trocar no filtro "Bacia")
+ANP_BACIA = env_str("ANP_BACIA", "Recôncavo")

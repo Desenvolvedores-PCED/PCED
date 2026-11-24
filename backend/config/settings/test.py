@@ -43,5 +43,9 @@ RATE_LIMITS = {
     "demand_interest_same": "1/d",
     "geoagent_analysis": "1000/m",
     "geoagent_validation": "1000/h",
+    "anp_info": "1000/m",
+    "anp_busca": "1000/m",
+    "anp_filtros": "1000/m",
+    "anp_item": "1000/m",
 }
 MEDIA_ROOT = BASE_DIR / "media" / "_testes"  # noqa: F405

@@ -33,6 +33,7 @@ urlpatterns = [
     path("api/", include("apps.geoagent.api.urls")),
     path("api/", include("apps.forum.api.urls")),
     path("api/", include("apps.desafios.api.urls")),
+    path("api/", include("apps.anp.api.urls")),
 ]
 
 if settings.DEBUG:

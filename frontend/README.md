@@ -31,7 +31,7 @@ app/                 rotas (só composição): layout, páginas, 404, erro, robo
 proxy.ts             nonce + Content-Security-Policy a cada requisição
 next.config.ts       rewrites /api (e /admin no dev) → Django, redirects, cabeçalhos
 src/domain/          regras puras em classes, sem React: screening (MethodEngine,
-                     ScreeningModel, ReportGenerator), mapa (FieldFilter, MapView),
+                     ScreeningModel, ReportGenerator), mapa (MapView, camadas da ANP, busca com filtros e estado na URL),
                      simulador (Telemetry, curva dinamométrica), conteúdo
 src/simulator/       desenho em canvas do simulador (Scene, BeamPumpModel, ...)
 src/lib/             infraestrutura: ApiClient, SseParser, markdown seguro, CSP, env

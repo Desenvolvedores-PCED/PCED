@@ -3,121 +3,115 @@
 /**
  * Seção "Mapa Interativo da Bacia do Recôncavo" (#mapa-bacia).
  *
- * Junta as peças do SIG: filtros por tipo e por método de elevação, botões de camadas,
- * lista rápida de campos com o contador, o mapa em si e a gaveta de detalhes.
+ * Junta as peças do SIG: o painel lateral (busca, modalidades, filtros e resultados das camadas
+ * da ANP, com o estado na URL), o mapa e a gaveta de detalhes.
+ *
+ * - Escolher um resultado na lista (ou no mapa) destaca o item no mapa, sem abrir a gaveta;
+ * - clicar no destaque abre a gaveta com os dados da busca, completados por /api/anp/item/;
+ * - clicar em outro ponto consulta a ANP ali e abre a gaveta com o item mais específico;
+ * - "Limpar destaque" ou Esc tiram o destaque.
+ *
+ * A gaveta de todo item traz as seções de produção, operação, acervo e entrevistas. Quando o item
+ * é um campo com o mesmo nome de um campo do conteúdo do site (`fields`), ou um poço desse campo,
+ * elas usam os dados reais do site; senão, atributos da ANP e conteúdo ilustrativo (com selo).
  *
  * O MapExplorer não sabe como o mapa é desenhado: conversa com ele só pelas props de
- * MapViewProps. Há duas vistas — o mapa real (LeafletBasinMap, padrão) e o esquemático em SVG
- * (SvgBasinMap, o único com as camadas temáticas) — e outra (ex.: OpenLayers + QGIS Server)
- * entraria do mesmo jeito.
+ * MapViewProps (hoje o LeafletBasinMap; outro, como OpenLayers + QGIS Server, entraria igual).
  */
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { LegalButton } from "@/components/platform/PlatformButtons";
-import { ALL, FieldFilter } from "@/domain/map/FieldFilter";
-import { MAP_LAYERS, type MapLayerId } from "@/domain/map/MapView";
-import type { Field, FieldType } from "@/types/api";
+import type { FeatureAction } from "@/domain/map/anpFeatures";
+import type { AnpFeature, AnpSearchItem } from "@/domain/map/anpLayers";
+import { associatedSeedField, itemKey, normalizeName, visibleGroups } from "@/domain/map/anpSearch";
+import type { MapFeatureClick } from "@/domain/map/MapView";
+import type { Field } from "@/types/api";
 
-import { FieldDrawer } from "./FieldDrawer";
+import { type AnpDrawerState, AnpFeatureDrawer } from "./AnpFeatureDrawer";
+import { ItemExtras } from "./ItemExtras";
 import { LeafletBasinMap } from "./LeafletBasinMap";
-import { SvgBasinMap } from "./SvgBasinMap";
+import { MapSearchPanel } from "./MapSearchPanel";
+import { useAnpSearch, useSearchState } from "./useAnpApi";
 
-type MapMode = "real" | "schematic";
-
-const MAP_MODES: { value: MapMode; label: string }[] = [
-  { value: "real", label: "Mapa Real" },
-  { value: "schematic", label: "Esquemático" },
-];
-
-/** Classe do selo de tipo na lista rápida. */
-const TYPE_BADGES: Record<FieldType, string> = {
-  oleo: "badge-oil",
-  gas: "badge-gas",
-  transicao: "badge-transition",
-  opc: "badge-opc",
-};
-
-const CATEGORY_PILLS: { value: string; label: string; dot?: string }[] = [
-  { value: ALL, label: "Todos" },
-  { value: "oleo", label: "Óleo", dot: "dot-oil" },
-  { value: "gas", label: "Gás Natural", dot: "dot-gas" },
-  { value: "transicao", label: "CCUS / Transição", dot: "dot-ccus" },
-  { value: "opc", label: "Oferta Permanente", dot: "dot-opc" },
-];
-
-const METHOD_PILLS: { value: string; label: string }[] = [
-  { value: ALL, label: "Todos os Métodos" },
-  { value: "BM", label: "BM (Bombeio Mecânico)" },
-  { value: "BCP", label: "BCP (Cavidades)" },
-  { value: "BCS", label: "BCS (Centrífugo)" },
-  { value: "GasLift", label: "Gas Lift" },
-  { value: "GasStation", label: "Estação de Gás" },
-];
-
-const LEGEND = [
-  { dot: "dot-oil", label: "Óleo Terrestre (BM, BCP, BCS)" },
-  { dot: "dot-gas", label: "Gás Natural & Condensado" },
-  { dot: "dot-ccus", label: "Piloto CCUS / Reservatório Transição" },
-  { dot: "dot-opc", label: "Setores em Oferta Permanente (ANP)" },
-];
-
-interface PillGroupProps {
-  label: string;
-  pills: { value: string; label: string; dot?: string }[];
-  selected: string;
-  onSelect: (value: string) => void;
-}
-
-/** Grupo de "pílulas" de filtro (só uma ativa por vez). */
-function PillGroup({ label, pills, selected, onSelect }: PillGroupProps) {
-  return (
-    <div className="filter-group">
-      <span className="filter-group-label">{label}</span>
-      <div className="category-pills" role="group" aria-label={label}>
-        {pills.map((pill) => (
-          <button
-            key={pill.value}
-            type="button"
-            className={`category-pill${selected === pill.value ? " active" : ""}`}
-            aria-pressed={selected === pill.value}
-            onClick={() => onSelect(pill.value)}
-          >
-            {pill.dot && <span className={`legend-dot ${pill.dot}`} aria-hidden="true" />}
-            {pill.dot ? ` ${pill.label}` : pill.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+const SOURCE = "ANP / GeoMaps";
 
 export function MapExplorer({ fields }: { fields: Field[] }) {
-  const [filter, setFilter] = useState(() => new FieldFilter());
-  const [layers, setLayers] = useState<ReadonlySet<MapLayerId>>(
-    () => new Set(MAP_LAYERS.filter((layer) => layer.defaultVisible).map((layer) => layer.id)),
-  );
-  const [mode, setMode] = useState<MapMode>("real");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [search, setSearch] = useSearchState();
+  const results = useAnpSearch(search);
+  const [highlight, setHighlight] = useState<AnpSearchItem | null>(null);
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [drawer, setDrawer] = useState<AnpDrawerState | null>(null);
+  // "Ver campo" na gaveta: busca o campo e destaca quando ele aparecer nos resultados
+  const [pendingName, setPendingName] = useState<string | null>(null);
 
-  const visibleIds = useMemo(
-    () => new Set(fields.filter((field) => filter.matches(field)).map((field) => field.id)),
-    [fields, filter],
+  const items = useMemo(
+    () =>
+      results.response ? visibleGroups(results.response.grupos, search.tab).flatMap((g) => g.itens) : [],
+    [results.response, search.tab],
   );
-  const selected = fields.find((field) => field.id === selectedId) ?? null;
+  if (pendingName && !results.loading && results.response) {
+    setPendingName(null);
+    const match = items.find(
+      (item) => item.modalidade === "campos" && normalizeName(item.titulo) === pendingName,
+    );
+    if (match) setHighlight(match);
+  }
 
-  const select = (fieldId: string) => {
-    setSelectedId(fieldId);
-    setDrawerOpen(true);
+  // Esc com a gaveta fechada tira o destaque (com ela aberta, o Esc fecha a gaveta)
+  useEffect(() => {
+    if (!highlight || drawer) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) setHighlight(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [highlight, drawer]);
+
+  const source = results.response?.fonte ?? SOURCE;
+  const openItem = useCallback(
+    (item: AnpFeature) =>
+      setDrawer({ status: "ok", info: { itens: [item], indisponiveis: [], fonte: source } }),
+    [source],
+  );
+
+  const onFeatureClick = useCallback(
+    (click: MapFeatureClick) => {
+      if (click.type === "item") {
+        if (click.highlighted) openItem(click.item);
+        else setHighlight(click.item);
+      } else if (click.status === "loading") setDrawer({ status: "loading" });
+      else if (click.status === "error")
+        setDrawer({ status: "error", message: click.error ?? "Não foi possível consultar a ANP." });
+      else if (click.info) setDrawer({ status: "ok", info: click.info });
+    },
+    [openItem],
+  );
+
+  const onAction = (action: FeatureAction) => {
+    setDrawer(null);
+    if (action.type === "campo") {
+      setSearch({ ...search, q: action.nome, tab: "campos", filters: {} });
+      setPendingName(normalizeName(action.nome));
+    } else if (action.type === "pocos-do-campo") {
+      setSearch({ ...search, q: "", tab: "pocos", filters: { "pocos.campo": action.nome } });
+    } else {
+      setSearch({
+        q: "",
+        tab: action.type === "campos-da-bacia" ? "campos" : "blocos",
+        bacia: action.bacia,
+        filters: {},
+      });
+    }
   };
 
-  const toggleLayer = (id: MapLayerId) =>
-    setLayers((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
+  // Seções de produção, operação, acervo e entrevistas para todo item; com campo do site
+  // associado (o próprio campo ou o campo do poço), dados reais e o botão da RV
+  const renderExtras = (item: AnpFeature) => (
+    <ItemExtras item={item} association={associatedSeedField(item, fields)} />
+  );
+
+  const highlightKey = highlight ? itemKey(highlight) : null;
 
   return (
     <section id="mapa-bacia" className="platform-section">
@@ -127,9 +121,10 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
             <span className="section-tag tag-amber">Solução Espacial Integrada (SIG)</span>
             <h2 className="section-title">Mapa Interativo da Bacia do Recôncavo</h2>
             <p className="section-subtitle">
-              Selecione as categorias no sumário lateral. O mapa responde imediatamente destacando os campos
-              produtores e infraestruturas correspondentes. Clique em qualquer área para abrir os dados do BI
-              da ANP, acervo científico e entrevistas.
+              Bacias, campos, poços, blocos, sísmica, dutos e instalações vêm das camadas oficiais do GeoMaps
+              da ANP. Busque pelo nome (ou pelo reservatório), filtre por tipo e escolha um resultado para
+              destacá-lo no mapa; clique no destaque ou em qualquer ponto do mapa para abrir os dados da ANP
+              e, quando houver, o acervo científico e as entrevistas do campo.
             </p>
           </div>
           <div className="section-header-actions">
@@ -138,126 +133,66 @@ export function MapExplorer({ fields }: { fields: Field[] }) {
         </div>
       </div>
 
-      {/* Layout do SIG: sumário lateral + mapa */}
       <div className="map-dashboard-layout">
-        <aside className="map-sidebar">
-          <div className="map-sidebar-title">
-            <h3>Sumário por Categorias</h3>
-            <span className="counter-badge" aria-live="polite">
-              {filter.active ? `${visibleIds.size} de ${fields.length} campos` : `${fields.length} ativos`}
-            </span>
-          </div>
-
-          <PillGroup
-            label="Tipo de Fluido / Uso"
-            pills={CATEGORY_PILLS}
-            selected={filter.category}
-            onSelect={(value) => setFilter((f) => f.withCategory(value))}
-          />
-          <PillGroup
-            label="Método de Elevação Artificial"
-            pills={METHOD_PILLS}
-            selected={filter.method}
-            onSelect={(value) => setFilter((f) => f.withMethod(value))}
-          />
-
-          {/* Lista rápida dos campos (não é afetada pelos filtros) */}
-          <div className="filter-group filter-group-grow">
-            <span className="filter-group-label">Campos &amp; Áreas da Bacia</span>
-            <div className="fields-quick-list">
-              {fields.map((field) => (
-                <button
-                  key={field.id}
-                  type="button"
-                  className={`field-quick-item${selectedId === field.id ? " active" : ""}`}
-                  onClick={() => select(field.id)}
-                >
-                  <span className="field-quick-info">
-                    <span className="field-quick-name">{field.nome}</span>
-                    <span className="field-quick-meta">
-                      {field.operador} • {field.municipio}
-                    </span>
-                  </span>
-                  <span className="field-quick-badges">
-                    <span className={`badge ${TYPE_BADGES[field.tipo] ?? TYPE_BADGES.oleo}`}>
-                      {field.tipo.toUpperCase()}
-                    </span>
-                    <span className="badge badge-method">{field.metodoElevacao}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </aside>
+        <MapSearchPanel
+          state={search}
+          onChange={setSearch}
+          search={results}
+          highlightKey={highlightKey}
+          hoveredKey={hoveredKey}
+          onSelect={setHighlight}
+          onHover={setHoveredKey}
+          onClearHighlight={() => setHighlight(null)}
+        />
 
         <div className="map-canvas-container">
-          <div className="map-toolbar">
-            <div className="map-toolbar-group" role="group" aria-label="Vista do mapa">
-              <span className="map-toolbar-label">VISTA:</span>
-              {MAP_MODES.map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  className={`map-layer-btn${mode === item.value ? " active" : ""}`}
-                  aria-pressed={mode === item.value}
-                  onClick={() => setMode(item.value)}
-                >
-                  {item.label}
+          {highlight && (
+            <div className="map-toolbar">
+              <div className="map-toolbar-group">
+                <span className="map-toolbar-highlight">
+                  Destaque: <strong>{highlight.titulo}</strong>
+                </span>
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => openItem(highlight)}>
+                  Ver dados
                 </button>
-              ))}
-            </div>
-            {mode === "schematic" && (
-              <div className="map-toolbar-group" role="group" aria-label="Camadas do mapa">
-                <span className="map-toolbar-label">CAMADAS:</span>
-                {MAP_LAYERS.map((layer) => (
-                  <button
-                    key={layer.id}
-                    type="button"
-                    className={`map-layer-btn${layers.has(layer.id) ? " active" : ""}`}
-                    aria-pressed={layers.has(layer.id)}
-                    onClick={() => toggleLayer(layer.id)}
-                  >
-                    {layer.label}
-                  </button>
-                ))}
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => setHighlight(null)}>
+                  Limpar destaque
+                </button>
               </div>
-            )}
-          </div>
-
-          {mode === "real" ? (
-            <div className="gis-real-wrapper">
-              <LeafletBasinMap
-                fields={fields}
-                visibleIds={visibleIds}
-                layers={layers}
-                highlightedId={selectedId}
-                onSelect={select}
-              />
-            </div>
-          ) : (
-            <div className="gis-svg-wrapper">
-              <SvgBasinMap
-                fields={fields}
-                visibleIds={visibleIds}
-                layers={layers}
-                highlightedId={selectedId}
-                onSelect={select}
-              />
             </div>
           )}
 
+          <div className="gis-real-wrapper">
+            <LeafletBasinMap
+              results={items}
+              highlight={highlight}
+              hoveredKey={hoveredKey}
+              onHover={setHoveredKey}
+              onFeatureClick={onFeatureClick}
+            />
+          </div>
+
           <div className="map-legend">
-            <div className="map-legend-title">Convenções Cartográficas</div>
-            {LEGEND.map((item) => (
-              <div key={item.dot} className="map-legend-item">
-                <span className={`legend-dot ${item.dot}`} aria-hidden="true" /> {item.label}
-              </div>
-            ))}
+            <div className="map-legend-item">
+              <span className="map-legend-swatch map-legend-result" aria-hidden="true" /> Resultados da busca
+            </div>
+            <div className="map-legend-item">
+              <span className="map-legend-swatch map-legend-highlight" aria-hidden="true" /> Item em destaque
+            </div>
+            <div className="map-legend-item map-legend-note">
+              Camadas oficiais da ANP: ligue e desligue no botão de camadas, no canto do mapa (as que têm
+              resultados ficam esmaecidas). Clique no mapa para ver os dados de um ponto.
+            </div>
           </div>
         </div>
       </div>
 
-      <FieldDrawer field={drawerOpen ? selected : null} onClose={() => setDrawerOpen(false)} />
+      <AnpFeatureDrawer
+        state={drawer}
+        onClose={() => setDrawer(null)}
+        renderExtras={renderExtras}
+        onAction={onAction}
+      />
     </section>
   );
 }

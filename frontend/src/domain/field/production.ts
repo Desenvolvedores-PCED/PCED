@@ -1,5 +1,5 @@
 /**
- * Cálculos do histórico de produção mostrado na gaveta do campo (lógica pura, sem DOM).
+ * Cálculos do histórico de produção mostrado na janela de detalhes do mapa (lógica pura, sem DOM).
  */
 
 /** Variação abaixo da qual a produção é considerada estável (em %). */
