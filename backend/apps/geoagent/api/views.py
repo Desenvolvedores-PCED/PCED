@@ -15,9 +15,10 @@ from apps.core.http import ApiError, api_errors, parse_json_body
 from apps.core.security.client import client_fingerprint
 from apps.core.security.rate_limit import RateLimit, RateLimiter
 
-from ..agente import VALIDATION_BY_ID, default_agent, validation_report
-from ..agente import metadata as agent_metadata
 from ..parametros import validate_inputs
+
+# O agente (numpy e modelos) é carregado só na primeira chamada destas rotas, não na
+# inicialização do servidor: assim o Django sobe mais rápido depois que o Render "acorda".
 
 
 def _json(payload: dict) -> JsonResponse:
@@ -27,6 +28,8 @@ def _json(payload: dict) -> JsonResponse:
 @require_GET
 def metadata(request: HttpRequest) -> JsonResponse:
     """Intervalos de treino, regras das tecnologias, notas de auditoria e o resumo do modelo."""
+    from ..agente import metadata as agent_metadata
+
     return _json(agent_metadata())
 
 
@@ -52,6 +55,8 @@ def analysis(request: HttpRequest) -> JsonResponse:
     exclude = payload.get("excluirId")
     if exclude is not None and not isinstance(exclude, str):
         raise ApiError("excluirId deve ser texto.")
+    from ..agente import default_agent
+
     return _json(default_agent().analyze(inputs, exclude_id=exclude))
 
 
@@ -59,6 +64,8 @@ def analysis(request: HttpRequest) -> JsonResponse:
 @api_errors
 def validation(request: HttpRequest, scenario: str) -> JsonResponse:
     """Validação deixa-um-fora de um cenário (dados escondidos de cada intervalo completo)."""
+    from ..agente import VALIDATION_BY_ID, validation_report
+
     if scenario not in VALIDATION_BY_ID:
         raise ApiError("Cenário de validação desconhecido.", status=404)
     RateLimiter("geoagent_validation", RateLimit.parse(settings.RATE_LIMITS["geoagent_validation"])).hit(

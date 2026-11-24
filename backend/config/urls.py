@@ -9,6 +9,7 @@ internet atrás de "/admin/" não o encontram (uma camada extra, não a única p
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 from django.views.generic import RedirectView
 
@@ -17,7 +18,14 @@ from apps.core.indicators import indicators_view
 admin.site.site_header = "Administração PCED"
 admin.site.site_title = "PCED"
 
+
+def saude(_request):
+    """Resposta mínima, sem banco: serve para o monitor externo manter o serviço acordado."""
+    return JsonResponse({"status": "ok"})
+
+
 urlpatterns = [
+    path("api/saude/", saude, name="saude"),
     # A raiz leva ao site (front-end)
     path("", RedirectView.as_view(url=settings.FRONTEND_URL, permanent=False), name="home"),
     # Antes de admin.site.urls: a página fica dentro do endereço do admin, com o mesmo login (2FA)

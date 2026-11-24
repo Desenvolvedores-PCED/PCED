@@ -5,12 +5,19 @@ A chave vem da variável de ambiente ANTHROPIC_API_KEY (nunca do código nem do
 repositório); o SDK a lê sozinho. Trocar a conta da IA é só trocar a variável.
 """
 
+from __future__ import annotations
+
 import os
 from collections.abc import Iterator
-
-import anthropic
+from typing import TYPE_CHECKING
 
 from .base import LLMClient, LLMRequest, LLMResult, LLMStream, LLMUnavailable
+
+if TYPE_CHECKING:
+    import anthropic
+
+# O SDK da Anthropic é importado só quando o assistente é usado (o import leva alguns
+# segundos e atrasaria a inicialização do servidor depois que o Render "acorda").
 
 # Modelos que aceitam o "fallback" do servidor: se o modelo recusar por política de
 # segurança, a própria API tenta de novo com o modelo recomendado
@@ -22,6 +29,8 @@ def classify_error(exc: Exception) -> LLMUnavailable:
     """Traduz um erro do SDK num motivo interno e num motivo para o visitante."""
     if isinstance(exc, TypeError) and "authentication" in str(exc).lower():
         return LLMUnavailable("sem_chave", "sem_chave")
+    import anthropic
+
     if isinstance(exc, anthropic.AuthenticationError | anthropic.PermissionDeniedError):
         return LLMUnavailable("chave_invalida")
     if isinstance(exc, anthropic.BadRequestError) and "credit balance" in str(exc).lower():
@@ -81,6 +90,8 @@ class AnthropicLLMClient(LLMClient):
     def sdk(self) -> anthropic.Anthropic:
         # Criado só no primeiro uso: sem chave, o site continua no ar (modo degradado)
         if self._sdk is None:
+            import anthropic
+
             self._sdk = anthropic.Anthropic(timeout=60.0, max_retries=2)
         return self._sdk
 
