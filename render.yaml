@@ -6,17 +6,7 @@ services:
     region: ohio  # us-east-ohio — mais próximo do Brasil
     plan: free
     rootDir: backend
-    buildCommand: |
-      pip install -r requirements.txt
-      pip install gunicorn whitenoise
-      python manage.py collectstatic --noinput
-      python manage.py migrate --noinput
-      python manage.py configurar_perfis
-      # Primeiro administrador (com 2FA) a partir das variáveis PCED_ADMIN_*; só age uma vez
-      python manage.py criar_admin_inicial
-      # Conteúdo inicial do site: só carrega se o banco estiver vazio (nunca sobrescreve o admin)
-      python manage.py seed_pced
-      python manage.py createcachetable || true
+    buildCommand: bash build.sh  # passos em backend/build.sh
     # 1 processo com 4 threads: cabe nos 512 MB do plano gratuito (2 processos com as bibliotecas
     # de machine learning do Agente Geológico estouravam a memória)
     startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
