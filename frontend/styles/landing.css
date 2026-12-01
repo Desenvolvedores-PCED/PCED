@@ -843,6 +843,18 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* Logo horizontal (SENAI CIMATEC): box branco com área de respiro, logo com mais de 80 px, sem sombra */
+.partner-mark.has-logo.is-wide {
+  width: 108px;
+  padding: 8px 10px;
+  box-shadow: none;
+}
+
+.partner-mark.is-placeholder {
+  border-style: dashed;
+  background: transparent;
+}
+
 .partner-logo-img {
   width: 100%;
   height: 100%;

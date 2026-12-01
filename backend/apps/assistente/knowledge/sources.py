@@ -295,7 +295,7 @@ class SponsorSource(ChunkSource):
     """Patrocinadores e parceiros (um único trecho com todos)."""
 
     def chunks(self) -> Iterator[Chunk]:
-        sponsors = list(Sponsor.objects.all())
+        sponsors = list(Sponsor.objects.exclude(tag="A confirmar"))  # vagas sem parceiro definido ficam de fora
         if sponsors:
             yield Chunk(
                 source_type="parceiros",

@@ -10,25 +10,30 @@
 
 import { useRef } from "react";
 
+import { isPlaceholderSponsor, partnerLogo } from "@/domain/content/sponsors";
 import { useCssVars } from "@/hooks/useCssVars";
 import { initials } from "@/lib/text";
 import type { Sponsor } from "@/types/api";
 
-const PARTNER_LOGOS: Record<string, string> = {
-  "SENAI CIMATEC": "/assets/images/partners/senai_cimatec.svg",
-  UFRB: "/assets/images/partners/ufrb.svg",
-  "Austral Energy Consulting": "/assets/images/partners/austral.svg",
-  "ETEP Oilfield Equipment": "/assets/images/partners/etep.svg",
-};
-
 function PartnerChip({ sponsor, hidden }: { sponsor: Sponsor; hidden: boolean }) {
-  const logo = PARTNER_LOGOS[sponsor.nome];
+  const logo = partnerLogo(sponsor.nome);
+  const placeholder = isPlaceholderSponsor(sponsor);
+  const markClass = [
+    "partner-mark",
+    logo && "has-logo",
+    logo?.wide && "is-wide",
+    placeholder && "is-placeholder",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <li className="partner-chip" aria-hidden={hidden || undefined}>
-      <span className={logo ? "partner-mark has-logo" : "partner-mark"} aria-hidden="true">
+      <span className={markClass} aria-hidden="true">
         {logo ? (
-          <img className="partner-logo-img" src={logo} alt="" loading="lazy" />
+          <img className="partner-logo-img" src={logo.src} alt="" loading="lazy" />
+        ) : placeholder ? (
+          "?"
         ) : (
           initials(sponsor.nome)
         )}

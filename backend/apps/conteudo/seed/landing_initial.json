@@ -76,19 +76,9 @@
   },
   {
     "model": "conteudo.sponsor",
-    "pk": 2,
-    "fields": {
-      "ordem": 1,
-      "nome": "UFRB",
-      "descricao": "Universidade Federal do Recôncavo da Bahia — Cooperação Acadêmica",
-      "tag": "Academia"
-    }
-  },
-  {
-    "model": "conteudo.sponsor",
     "pk": 3,
     "fields": {
-      "ordem": 2,
+      "ordem": 1,
       "nome": "Austral Energy Consulting",
       "descricao": "Consultoria em Energia & Soluções Especializadas",
       "tag": "Consultoria"
@@ -98,7 +88,7 @@
     "model": "conteudo.sponsor",
     "pk": 4,
     "fields": {
-      "ordem": 3,
+      "ordem": 2,
       "nome": "ETEP Oilfield Equipment",
       "descricao": "Equipamentos e Serviços para Operações Onshore",
       "tag": "Indústria"
@@ -106,12 +96,32 @@
   },
   {
     "model": "conteudo.sponsor",
-    "pk": 7,
+    "pk": 8,
+    "fields": {
+      "ordem": 3,
+      "nome": "Parceiro XXXX",
+      "descricao": "Nome e logo a confirmar",
+      "tag": "A confirmar"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 9,
     "fields": {
       "ordem": 4,
-      "nome": "PRH-ANP",
-      "descricao": "Programa de Recursos Humanos da ANP — Formação e Capacitação",
-      "tag": "Fomento & Capacitação"
+      "nome": "Parceiro YYYY",
+      "descricao": "Nome e logo a confirmar",
+      "tag": "A confirmar"
+    }
+  },
+  {
+    "model": "conteudo.sponsor",
+    "pk": 10,
+    "fields": {
+      "ordem": 5,
+      "nome": "Parceiro ZZZZ",
+      "descricao": "Nome e logo a confirmar",
+      "tag": "A confirmar"
     }
   }
 ]

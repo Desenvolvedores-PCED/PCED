@@ -7,6 +7,8 @@
 
 import type { PcedData } from "@/types/api";
 
+import { isPlaceholderSponsor } from "./sponsors";
+
 /** Campos reais ativos na demonstração. */
 const DEMO_FIELD_IDS: ReadonlySet<string> = new Set(["quiambina", "mamoeiro"]);
 
@@ -24,6 +26,6 @@ export function computeStats(data: Pick<PcedData, "fields" | "sponsors" | "users
     modules: 0,
     papers: 0,
     users: data.usersCount ?? 0,
-    partners: data.sponsors.length,
+    partners: data.sponsors.filter((s) => !isPlaceholderSponsor(s)).length,
   };
 }

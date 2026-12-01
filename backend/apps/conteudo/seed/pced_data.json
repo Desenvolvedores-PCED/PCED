@@ -48,11 +48,6 @@
       "tag": "Iniciativa"
     },
     {
-      "nome": "UFRB",
-      "desc": "Universidade Federal do Recôncavo da Bahia — Cooperação Acadêmica",
-      "tag": "Academia"
-    },
-    {
       "nome": "Austral Energy Consulting",
       "desc": "Consultoria em Energia & Soluções Especializadas",
       "tag": "Consultoria"
@@ -63,9 +58,19 @@
       "tag": "Indústria"
     },
     {
-      "nome": "PRH-ANP",
-      "desc": "Programa de Recursos Humanos da ANP — Formação e Capacitação",
-      "tag": "Fomento & Capacitação"
+      "nome": "Parceiro XXXX",
+      "desc": "Nome e logo a confirmar",
+      "tag": "A confirmar"
+    },
+    {
+      "nome": "Parceiro YYYY",
+      "desc": "Nome e logo a confirmar",
+      "tag": "A confirmar"
+    },
+    {
+      "nome": "Parceiro ZZZZ",
+      "desc": "Nome e logo a confirmar",
+      "tag": "A confirmar"
     }
   ],
   "fields": [
