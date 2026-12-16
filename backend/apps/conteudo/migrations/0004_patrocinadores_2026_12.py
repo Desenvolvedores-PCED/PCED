@@ -20,7 +20,9 @@ def aplicar(apps, schema_editor):
 
     primeiros = []
     for trecho in FICAM:
-        primeiros += [s for s in Sponsor.objects.filter(nome__icontains=trecho).order_by("ordem") if s not in primeiros]
+        primeiros += [
+            s for s in Sponsor.objects.filter(nome__icontains=trecho).order_by("ordem") if s not in primeiros
+        ]
 
     Sponsor.objects.exclude(pk__in=[s.pk for s in primeiros]).exclude(nome__in=VAGAS).delete()
     vagas = [

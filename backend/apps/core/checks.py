@@ -8,6 +8,26 @@ servidor de subir; avisam quando algo arriscado está configurado em produção.
 from django.conf import settings
 from django.core.checks import Tags, Warning, register
 
+# Middlewares que aplicam a proteção CSRF (o do projeto estende o do Django).
+CSRF_MIDDLEWARES = (
+    "apps.core.security.csrf.SiteProxyCsrfMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+)
+
+
+@register(Tags.security)
+def csrf_middleware_check(app_configs, **kwargs) -> list[Warning]:
+    """Garante um middleware de CSRF ativo (o aviso security.W003 do Django é silenciado)."""
+    if any(middleware in settings.MIDDLEWARE for middleware in CSRF_MIDDLEWARES):
+        return []
+    return [
+        Warning(
+            "Nenhum middleware de proteção CSRF está ativo.",
+            hint="Inclua SiteProxyCsrfMiddleware (ou CsrfViewMiddleware) em MIDDLEWARE.",
+            id="core.W005",
+        )
+    ]
+
 
 @register(Tags.security, deploy=True)
 def project_security_checks(app_configs, **kwargs) -> list[Warning]:

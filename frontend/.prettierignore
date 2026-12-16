@@ -8,6 +8,8 @@ test-results/
 package-lock.json
 next-env.d.ts
 src/domain/geoagent/data/
+# Build antigo do site em React (arquivos gerados, versionados só para o legado)
+dist/
 
 # CSS herdado do site anterior: mantém a formatação manual (reformatar tudo só geraria ruído)
 styles/

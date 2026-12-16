@@ -22,7 +22,7 @@ import { ApiError, firstErrorMessage } from "@/lib/api/ApiClient";
 import { ROUTES } from "@/lib/routes";
 import { accountService } from "@/services/AccountService";
 import { applyAccount } from "@/services/accountSession";
-import type { AccountType, EducationLevel, ProfileCategory, RvAccessPayload } from "@/types/api";
+import type { EducationLevel, ProfileCategory, RvAccessPayload } from "@/types/api";
 
 import { CloseButton, Modal } from "./Modal";
 
@@ -30,11 +30,6 @@ interface Option<T extends string> {
   value: T;
   label: string;
 }
-
-const ACCOUNT_TYPES: Option<AccountType>[] = [
-  { value: "individual", label: "Pessoa física" },
-  { value: "institucional", label: "Empresa ou instituição" },
-];
 
 const INDIVIDUAL_CATEGORIES: Option<ProfileCategory>[] = [
   { value: "estudante", label: "Estudante" },
@@ -48,6 +43,15 @@ const INSTITUTIONAL_CATEGORIES: Option<ProfileCategory>[] = [
   { value: "empresa", label: "Representante de empresa" },
   { value: "orgao_publico", label: "Representante de órgão ou instituição pública" },
 ];
+
+/** Categorias em um só seletor, agrupadas por tipo de cadastro. */
+const CATEGORY_GROUPS: { label: string; options: Option<ProfileCategory>[] }[] = [
+  { label: "Pessoa física", options: INDIVIDUAL_CATEGORIES },
+  { label: "Empresa ou instituição", options: INSTITUTIONAL_CATEGORIES },
+];
+
+/** Categorias de representante de organização (o tipo de conta é derivado delas no servidor). */
+const INSTITUTIONAL: ReadonlySet<ProfileCategory> = new Set(["empresa", "orgao_publico"]);
 
 const EDUCATION_LEVELS: Option<EducationLevel>[] = [
   { value: "tecnico", label: "Técnico" },
@@ -120,7 +124,6 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
   const [openedMode, setOpenedMode] = useState(initialMode);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [accountType, setAccountType] = useState<AccountType>("individual");
   const [category, setCategory] = useState<ProfileCategory | "">("");
   const copy = COPY[origin] ?? PLATFORM_COPY;
 
@@ -130,19 +133,13 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
     setMode(initialMode);
   }
 
-  const institutional = accountType === "institucional";
-  const categories = institutional ? INSTITUTIONAL_CATEGORIES : INDIVIDUAL_CATEGORIES;
-  const academic = !institutional && category !== "" && ACADEMIC.has(category);
+  const institutional = category !== "" && INSTITUTIONAL.has(category);
+  const academic = category !== "" && ACADEMIC.has(category);
 
   const close = () => {
     setError(null);
     onClose();
   };
-
-  function changeAccountType(value: AccountType) {
-    setAccountType(value);
-    setCategory("");
-  }
 
   function switchMode(next: AuthMode) {
     setMode(next);
@@ -184,7 +181,6 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
         nome: text("nome"),
         email: text("email"),
         instituicao: text("instituicao"),
-        tipo_conta: accountType,
         categoria: category,
         cargo: text("cargo"),
         area_atuacao: text("area_atuacao"),
@@ -199,7 +195,6 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
       });
       applyAccount(account);
       form.reset();
-      setAccountType("individual");
       setCategory("");
       close();
       alert(`Bem-vindo(a), ${account.nome}! Sua conta na plataforma foi criada.`);
@@ -291,29 +286,6 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
           ) : (
             <form onSubmit={submit}>
               <p className="auth-intro">{copy.intro}</p>
-              <fieldset className="auth-account-type">
-                <legend className="form-label">Tipo de cadastro:</legend>
-                <div className="auth-segmented">
-                  {ACCOUNT_TYPES.map((type) => (
-                    <label key={type.value} className="auth-segment">
-                      <input
-                        type="radio"
-                        name="tipo_conta"
-                        value={type.value}
-                        checked={accountType === type.value}
-                        onChange={() => changeAccountType(type.value)}
-                      />
-                      <span>{type.label}</span>
-                    </label>
-                  ))}
-                </div>
-                {institutional && (
-                  <p className="auth-hint">
-                    O cadastro institucional é feito por um(a) representante identificado(a). Cada colaborador
-                    mantém seu próprio perfil individual.
-                  </p>
-                )}
-              </fieldset>
 
               <div className="form-group">
                 <label className="form-label" htmlFor="authName">
@@ -362,12 +334,22 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
                   <option value="" disabled>
                     Selecione
                   </option>
-                  {categories.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
+                  {CATEGORY_GROUPS.map((group) => (
+                    <optgroup key={group.label} label={group.label}>
+                      {group.options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
+                {institutional && (
+                  <p className="auth-hint">
+                    O cadastro institucional é feito por um(a) representante identificado(a). Cada colaborador
+                    mantém seu próprio perfil individual.
+                  </p>
+                )}
               </div>
 
               <div className="form-group">

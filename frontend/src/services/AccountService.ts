@@ -25,7 +25,6 @@ export interface AccountRegistration {
   nome: string;
   email: string;
   instituicao: string;
-  tipo_conta: AccountType;
   categoria: ProfileCategory | "";
   cargo: string;
   area_atuacao: string;

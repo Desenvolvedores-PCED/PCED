@@ -60,7 +60,6 @@ class RVAccessRegistrationForm(forms.ModelForm):
             "instituicao",
             "perfil",
             "origem",
-            "tipo_conta",
             "categoria",
             "cargo",
             "area_atuacao",
@@ -72,7 +71,7 @@ class RVAccessRegistrationForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for name in ("perfil", "origem", "tipo_conta", "categoria"):
+        for name in ("perfil", "origem", "categoria"):
             self.fields[name].required = False
         self.fields["nome"].min_length = 3
 
@@ -106,25 +105,31 @@ class RVAccessRegistrationForm(forms.ModelForm):
     def clean_perfil(self) -> str:
         return self.cleaned_data.get("perfil") or RVAccessRegistration.Perfil.ESTUDANTE
 
-    def clean_tipo_conta(self) -> str:
-        return self.cleaned_data.get("tipo_conta") or RVAccessRegistration.TipoConta.INDIVIDUAL
-
     def clean(self):
         data = super().clean()
-        tipo = data.get("tipo_conta")
-        categoria = data.get("categoria")
-        institucionais = RVAccessRegistration.CATEGORIAS_INSTITUCIONAIS
+        categoria = data.get("categoria") or ""
+        # Compatibilidade: clientes antigos enviam só "perfil". O legado só é convertido
+        # quando "categoria" nem veio no pedido (vazia explícita continua sendo erro).
+        if not categoria and "categoria" not in self.data:
+            categoria = RVAccessRegistration.categoria_do_perfil(data.get("perfil") or "")
 
         if not categoria:
             self.add_error("categoria", "Selecione o tipo de perfil.")
-        elif tipo == RVAccessRegistration.TipoConta.INSTITUCIONAL:
-            if categoria not in institucionais:
-                self.add_error("categoria", "Cadastro institucional exige perfil de empresa ou órgão.")
-            if not data.get("cargo"):
-                self.add_error("cargo", "Informe o cargo do(a) representante.")
-        elif categoria in institucionais:
-            self.add_error("tipo_conta", "Representantes de organização usam o cadastro institucional.")
+        elif categoria in RVAccessRegistration.CATEGORIAS_INSTITUCIONAIS and not data.get("cargo"):
+            self.add_error("cargo", "Informe o cargo do(a) representante.")
+
+        self._categoria_unificada = categoria
         return data
+
+    def save(self, commit: bool = True):
+        """Grava sempre a categoria escolhida e o tipo de conta derivado dela."""
+        registration = super().save(commit=False)
+        categoria = getattr(self, "_categoria_unificada", "") or registration.categoria
+        registration.categoria = categoria
+        registration.tipo_conta = RVAccessRegistration.tipo_conta_para(categoria)
+        if commit:
+            registration.save()
+        return registration
 
 
 class AccountRegistrationForm(RVAccessRegistrationForm):

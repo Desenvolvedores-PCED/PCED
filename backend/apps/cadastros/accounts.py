@@ -29,14 +29,11 @@ def account_payload(user) -> dict | None:
     if not user.is_authenticated:
         return None
     registration = getattr(user, "cadastro_plataforma", None)
-    perfil = ""
-    if registration is not None:
-        perfil = registration.get_categoria_display() or registration.perfil
     return {
         "nome": registration.nome if registration else user.get_full_name() or user.username,
         "email": user.email,
-        "perfil": perfil,
-        "categoria": registration.categoria if registration else "",
+        "perfil": registration.perfil_exibicao if registration else "",
+        "categoria": registration.categoria_efetiva if registration else "",
         "tipoConta": registration.tipo_conta if registration else "",
         "instituicao": registration.instituicao if registration else "",
     }

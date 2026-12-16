@@ -29,8 +29,8 @@ def rv_access(request: HttpRequest) -> JsonResponse:
         {
             "id": registration.id,
             "nome": registration.nome,
-            "perfil": registration.get_categoria_display() or registration.perfil,
-            "categoria": registration.categoria,
+            "perfil": registration.perfil_exibicao,
+            "categoria": registration.categoria_efetiva,
             "tipoConta": registration.tipo_conta,
             "termoVersao": registration.termo_versao,
         },

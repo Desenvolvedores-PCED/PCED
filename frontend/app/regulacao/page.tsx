@@ -74,9 +74,9 @@ export default function RegulatoryPage() {
                 Regulação da Exploração e Produção de Óleo e Gás no Brasil
               </h1>
               <p className="regulatory-hero-lead">
-                Ambiente de aprendizagem dedicado à compreensão dos processos, normas e exigências da
-                Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), desde a disponibilização
-                de áreas para contratação até a fase de produção e o descomissionamento de instalações.
+                Ambiente de aprendizagem dedicado à compreensão dos processos, normas e exigências da Agência
+                Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), desde a disponibilização de áreas
+                para contratação até a fase de produção e o descomissionamento de instalações.
               </p>
             </div>
           </header>
@@ -92,4 +92,3 @@ export default function RegulatoryPage() {
     </div>
   );
 }
-
