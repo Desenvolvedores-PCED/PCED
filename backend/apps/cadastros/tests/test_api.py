@@ -66,16 +66,34 @@ class RVAccessApiTests(SeededTestCase):
         self.assertIn("categoria", response.json()["errors"])
 
     def test_institutional_account_rules(self):
-        org = {**VALID, "tipo_conta": "institucional", "categoria": "empresa"}
-        # Representante sem cargo e perfil individual em conta institucional são recusados
+        org = {**VALID, "categoria": "empresa"}
+        # Representante de organização precisa do cargo
         self.assertEqual(self.post(org).status_code, 400)
-        self.assertEqual(self.post({**org, "categoria": "estudante", "cargo": "Gerente"}).status_code, 400)
-        # Perfil de empresa em conta individual também
+        # Categoria de empresa também exige cargo
         self.assertEqual(self.post({**VALID, "categoria": "empresa"}).status_code, 400)
 
         response = self.post({**org, "cargo": "Gerente de Reservatórios"})
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json()["tipoConta"], "institucional")
+
+    def test_tipo_conta_is_derived_from_category(self):
+        # O cliente não escolhe o tipo de conta: um "tipo_conta" enviado é ignorado
+        response = self.post(
+            {**VALID, "categoria": "empresa", "cargo": "Gerente", "tipo_conta": "individual"}
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()["tipoConta"], "institucional")
+        self.assertEqual(RVAccessRegistration.objects.latest("pk").tipo_conta, "institucional")
+
+    def test_legacy_profile_maps_to_category_when_category_is_absent(self):
+        payload = {k: v for k, v in VALID.items() if k != "categoria"}
+        response = self.post(payload)
+
+        self.assertEqual(response.status_code, 201)
+        registration = RVAccessRegistration.objects.get()
+        self.assertEqual(registration.categoria, "pesquisador")
+        self.assertEqual(registration.tipo_conta, "individual")
 
     def test_rejects_invalid_email(self):
         response = self.post({**VALID, "email": "invalido"})

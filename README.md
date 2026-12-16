@@ -230,7 +230,9 @@ Django a cada visita); depois disso, basta recarregar a página.
 ### Contas da plataforma (login com senha)
 
 Quem usa o site cria uma conta com e-mail e senha (mínimo de 12 caracteres) em **Entrar →
-Criar conta**. O progresso da Minha Área (módulos, conquistas, histórico, perfil complementar)
+Criar conta**. O tipo do cadastro vem do perfil escolhido: representantes de empresa ou de órgão
+público são cadastros institucionais (informam o cargo) e os demais são pessoa física — não há
+mais a escolha separada de "tipo de cadastro". O progresso da Minha Área (módulos, conquistas, histórico, perfil complementar)
 fica salvo na conta e aparece em qualquer navegador. Essas contas nunca entram no admin
 (não são "membros da equipe"). Erros de senha repetidos bloqueiam o login por 1 hora, como
 no admin.

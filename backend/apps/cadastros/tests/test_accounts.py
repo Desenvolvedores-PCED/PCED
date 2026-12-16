@@ -51,6 +51,30 @@ class AccountTests(TestCase):
         self.assertIn("error", response.json())
         self.assertFalse(get_user_model().objects.exists())
 
+    def test_company_representative_becomes_institutional(self):
+        response = self.post(
+            "/api/conta/cadastro/",
+            {
+                **NOVA,
+                "categoria": "empresa",
+                "cargo": "Diretora de Reservatórios",
+                "instituicao": "Petrobras",
+            },
+        )
+
+        self.assertEqual(response.status_code, 201)
+        conta = response.json()["conta"]
+        self.assertEqual(conta["tipoConta"], "institucional")
+        self.assertEqual(conta["categoria"], "empresa")
+        self.assertEqual(conta["perfil"], "Representante de empresa")
+
+    def test_institutional_registration_requires_representative_role(self):
+        response = self.post("/api/conta/cadastro/", {**NOVA, "categoria": "orgao_publico"})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("cargo", response.json()["errors"])
+        self.assertFalse(get_user_model().objects.exists())
+
     def test_rejects_weak_or_mismatched_password(self):
         weak = self.post(
             "/api/conta/cadastro/", {**NOVA, "senha": "12345678", "senha_confirmacao": "12345678"}

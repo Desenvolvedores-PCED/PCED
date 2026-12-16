@@ -53,13 +53,22 @@ const categoryOptions = () =>
     .map((option) => option.value)
     .filter(Boolean);
 
-test("separa as categorias de pessoa física e de organização", () => {
+test("reúne as categorias de pessoa física e de organização em um só seletor", () => {
   renderModal();
 
-  expect(categoryOptions()).toEqual(["estudante", "docente", "pesquisador", "profissional", "outro"]);
-  fireEvent.click(screen.getByLabelText("Empresa ou instituição"));
+  expect(categoryOptions()).toEqual([
+    "estudante",
+    "docente",
+    "pesquisador",
+    "profissional",
+    "outro",
+    "empresa",
+    "orgao_publico",
+  ]);
 
-  expect(categoryOptions()).toEqual(["empresa", "orgao_publico"]);
+  fireEvent.change(screen.getByLabelText("Tipo de perfil:"), { target: { value: "empresa" } });
+
+  expect(screen.queryByLabelText("Organização:")).not.toBeNull();
   expect((screen.getByLabelText("Cargo do(a) representante:") as HTMLInputElement).required).toBe(true);
 });
 
@@ -107,7 +116,6 @@ test("cria a conta com senha, aceite do termo e token CSRF", async () => {
   expect(JSON.parse(String(init.body))).toMatchObject({
     nome: "Ana Teste",
     categoria: "pesquisador",
-    tipo_conta: "individual",
     aceite_termos: true,
     senha: "trilha-reconcavo-2026",
     senha_confirmacao: "trilha-reconcavo-2026",

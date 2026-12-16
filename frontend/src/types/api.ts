@@ -235,8 +235,11 @@ export interface RvAccessPayload {
   nome: string;
   email: string;
   instituicao: string;
+  /** Legado do cadastro RV: o servidor converte em categoria quando ela não é enviada. */
   perfil?: RvProfile | "";
+  /** Derivado da categoria no servidor (não é mais escolhido pelo cliente). */
   tipo_conta?: AccountType;
+  /** Fonte única de identidade do cadastro unificado. */
   categoria?: ProfileCategory | "";
   cargo?: string;
   area_atuacao?: string;
