@@ -346,8 +346,8 @@ export function AuthModal({ open, onClose, origin, onReadTerms, initialMode = "e
                 </select>
                 {institutional && (
                   <p className="auth-hint">
-                    O cadastro institucional é feito por um(a) representante identificado(a). Cada
-                    colaborador mantém seu próprio perfil individual.
+                    O cadastro institucional é feito por um(a) representante identificado(a). Cada colaborador
+                    mantém seu próprio perfil individual.
                   </p>
                 )}
               </div>

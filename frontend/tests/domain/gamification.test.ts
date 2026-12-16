@@ -58,7 +58,12 @@ test("conquistas evoluem por níveis e dependem de ações registradas", () => {
     profile: EMPTY_PROFILE,
   });
 
-  expect(active.sequencia).toMatchObject({ value: 8, reached: 2, current: { target: 7 }, next: { target: 30 } });
+  expect(active.sequencia).toMatchObject({
+    value: 8,
+    reached: 2,
+    current: { target: 7 },
+    next: { target: 30 },
+  });
   expect(active.modulos).toMatchObject({ value: 2, reached: 2, next: { target: 4 } });
   expect(active.analista).toMatchObject({ reached: 2, next: undefined });
   expect(active.simulador!.reached).toBe(0);
