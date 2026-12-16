@@ -46,11 +46,20 @@ test.describe("plataforma", () => {
     await page.goto("/plataforma");
   });
 
-  test("filtro do mapa e gaveta do campo", async ({ page, problems }) => {
-    await page.getByRole("button", { name: "Gás Natural" }).click();
-    await expect(page.locator(".counter-badge")).toHaveText(/\d+ de \d+ campos/);
+  test("busca no mapa, filtro da modalidade e gaveta do campo", async ({ page, problems }) => {
+    // Aba "Campos": filtros detalhados da modalidade e contador de itens
+    await page.getByRole("button", { name: /^Campos/ }).click();
+    await expect(page.locator(".counter-badge")).toHaveText(/\d+ itens/);
 
-    await page.locator("button.field-quick-item").first().click();
+    // Busca um campo da base da ANP e destaca o resultado no mapa
+    await page.getByRole("combobox", { name: "Buscar nas camadas da ANP" }).fill("Araçás");
+    const result = page.getByRole("option", { name: /^ARAÇÁS / }).first();
+    await expect(result).toBeVisible();
+    await result.click();
+    await expect(page.locator(".map-toolbar-highlight")).toContainText("ARAÇÁS");
+
+    // "Ver dados" abre a gaveta com a produção do campo
+    await page.getByRole("button", { name: "Ver dados" }).click();
     const drawer = page.locator("dialog.field-drawer-overlay");
     await expect(drawer).toBeVisible();
     await expect(drawer.locator(".production-bar").first()).toBeVisible();
@@ -116,26 +125,42 @@ test.describe("plataforma", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("cadastro RV: sucesso mostra o nome; limite (429) mostra o erro no formulário", async ({ page }) => {
+  test("cadastro: sucesso mostra o nome; limite (429) mostra o erro no formulário", async ({ page }) => {
     let status = 429;
-    await page.route("**/api/rv-access/", (route) =>
+    await page.route("**/api/conta/cadastro/", (route) =>
       route.fulfill(
         status === 429
           ? { status, json: { error: "Você atingiu o limite de cadastros. Tente mais tarde." } }
-          : { status, json: { nome: "Maria Teste", perfil: "Estudante/Docente" } },
+          : {
+              status,
+              json: {
+                conta: {
+                  nome: "Maria Teste",
+                  email: "maria@example.com",
+                  perfil: "Estudante",
+                  categoria: "estudante",
+                  tipoConta: "individual",
+                  instituicao: "UFBA",
+                },
+              },
+            },
       ),
     );
 
     await page.getByRole("button", { name: "Cadastrar-se para Acesso RV" }).click();
-    const dialog = page.getByRole("dialog", { name: /Cadastro de Acesso/ });
-    await dialog.getByLabel("Nome Completo:").fill("Maria Teste");
-    await dialog.getByLabel(/E-mail/).fill("maria@example.com");
-    await dialog.getByLabel(/Instituição/).fill("UFBA");
-    await dialog.getByRole("button", { name: /Entrar e Liberar/ }).click();
+    const dialog = page.getByRole("dialog", { name: /Cadastro na Plataforma PCED/ });
+    await dialog.getByLabel("Nome completo:", { exact: true }).fill("Maria Teste");
+    await dialog.getByLabel("E-mail:", { exact: true }).fill("maria@example.com");
+    await dialog.getByLabel("Tipo de perfil:", { exact: true }).selectOption("estudante");
+    await dialog.getByLabel(/Instituição, universidade ou empresa/).fill("UFBA");
+    await dialog.getByLabel("Senha:", { exact: true }).fill("trilha-reconcavo-2026");
+    await dialog.getByLabel("Confirmar senha:", { exact: true }).fill("trilha-reconcavo-2026");
+    await dialog.getByRole("checkbox").check();
+    await dialog.getByRole("button", { name: "Concluir cadastro" }).click();
     await expect(dialog.getByRole("alert")).toHaveText(/limite de cadastros/);
 
     status = 201;
-    await dialog.getByRole("button", { name: /Entrar e Liberar/ }).click();
+    await dialog.getByRole("button", { name: "Concluir cadastro" }).click();
     await expect(dialog).toBeHidden();
     await expect(page.locator(".btn-auth-header .auth-label")).toHaveText("Maria");
   });
