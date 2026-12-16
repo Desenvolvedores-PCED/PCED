@@ -72,6 +72,12 @@ MIDDLEWARE = [
     "axes.middleware.AxesMiddleware",
 ]
 
+# O CSRF é aplicado pelo SiteProxyCsrfMiddleware, que ESTENDE o CsrfViewMiddleware do
+# Django. A checagem de deploy security.W003 só reconhece o caminho exato do middleware
+# padrão, então o aviso é silenciado; a presença da proteção é garantida pela checagem
+# própria core.W005 (apps/core/checks.py).
+SILENCED_SYSTEM_CHECKS = ["security.W003"]
+
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
