@@ -8,7 +8,13 @@
  */
 
 import { ApiError, type ApiClient, apiClient } from "@/lib/api/ApiClient";
-import type { AccountType, EducationLevel, ProfileCategory } from "@/types/api";
+import type {
+  AccountProfileUpdate,
+  AccountType,
+  EducationLevel,
+  PasswordChange,
+  ProfileCategory,
+} from "@/types/api";
 
 import type { LearningProgress } from "./LearningProgressStore";
 
@@ -19,6 +25,12 @@ export interface Account {
   categoria: ProfileCategory | "";
   tipoConta: AccountType | "";
   instituicao: string;
+  cargo?: string;
+  areaAtuacao?: string;
+  curso?: string;
+  nivelFormacao?: EducationLevel | "";
+  pais?: string;
+  estado?: string;
 }
 
 export interface AccountRegistration {
@@ -67,6 +79,18 @@ export class AccountService {
   async signOut(): Promise<void> {
     await this.send("/conta/sair/", {});
     this.token = null;
+  }
+
+  /** Edita os próprios dados cadastrais e devolve a conta já atualizada. */
+  async updateProfile(data: AccountProfileUpdate): Promise<Account> {
+    const { conta } = await this.send<{ conta: Account }>("/conta/perfil/", data);
+    return conta;
+  }
+
+  /** Troca a senha (exige a atual); o servidor encerra a sessão, que precisa ser refeita. */
+  async changePassword(data: PasswordChange): Promise<void> {
+    await this.send("/conta/senha/", data);
+    this.token = null; // por segurança, busca um token novo no próximo envio
   }
 
   async getProgress(): Promise<LearningProgress> {

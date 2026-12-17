@@ -24,6 +24,8 @@ RATE_LIMITS = {
     **RATE_LIMITS,  # noqa: F405
     "rv_access": "0/h",
     "account_register": "0/h",
+    "account_profile": "0/h",
+    "account_password": "0/h",
     "forum_post": "0/h",
     "desafio_post": "0/h",
 }

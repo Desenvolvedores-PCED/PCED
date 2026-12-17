@@ -594,6 +594,27 @@
   color: var(--text-strong);
 }
 
+/* Campos que só exibem dados (não editáveis): mesma aparência de um controle desabilitado */
+.student-settings .form-control:disabled {
+  background: var(--surface-inset);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Dois campos lado a lado nos formulários das configurações */
+.student-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .student-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 .student-settings-actions {
   display: flex;
   flex-wrap: wrap;

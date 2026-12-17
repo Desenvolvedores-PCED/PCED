@@ -36,6 +36,8 @@ ASSISTANT = {
 RATE_LIMITS = {
     "rv_access": "5/h",
     "account_register": "20/h",
+    "account_profile": "1000/h",
+    "account_password": "1000/h",
     "forum_post": "10/h",
     "desafio_post": "10/h",
     "desafio_participacao": "30/h",
