@@ -16,4 +16,6 @@ urlpatterns = [
     path("conta/entrar/", account_views.sign_in, name="conta-entrar"),
     path("conta/sair/", account_views.sign_out, name="conta-sair"),
     path("conta/progresso/", account_views.progress, name="conta-progresso"),
+    path("conta/perfil/", account_views.profile_update, name="conta-perfil"),
+    path("conta/senha/", account_views.password_change, name="conta-senha"),
 ]

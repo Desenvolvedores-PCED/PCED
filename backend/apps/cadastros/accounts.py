@@ -17,7 +17,7 @@ from apps.conteudo.selectors import active_legal_instrument
 from apps.core.http import ApiError
 from apps.core.security.rate_limit import RateLimit, RateLimiter
 
-from .forms import AccountRegistrationForm
+from .forms import AccountPasswordForm, AccountProfileForm, AccountRegistrationForm
 from .models import LearningProgress, RVAccessRegistration
 from .progress import clean_progress
 
@@ -36,6 +36,12 @@ def account_payload(user) -> dict | None:
         "categoria": registration.categoria_efetiva if registration else "",
         "tipoConta": registration.tipo_conta if registration else "",
         "instituicao": registration.instituicao if registration else "",
+        "cargo": registration.cargo if registration else "",
+        "areaAtuacao": registration.area_atuacao if registration else "",
+        "curso": registration.curso if registration else "",
+        "nivelFormacao": registration.nivel_formacao if registration else "",
+        "pais": registration.pais if registration else "",
+        "estado": registration.estado if registration else "",
     }
 
 
@@ -47,6 +53,16 @@ class AccountService:
             "account_register",
             RateLimit.parse(settings.RATE_LIMITS["account_register"]),
             message="Muitas contas criadas a partir desta conexão. Tente novamente mais tarde.",
+        )
+        self.profile_limiter = RateLimiter(
+            "account_profile",
+            RateLimit.parse(settings.RATE_LIMITS["account_profile"]),
+            message="Muitas alterações de perfil nesta conta. Tente novamente mais tarde.",
+        )
+        self.password_limiter = RateLimiter(
+            "account_password",
+            RateLimit.parse(settings.RATE_LIMITS["account_password"]),
+            message="Muitas tentativas de troca de senha. Aguarde antes de tentar novamente.",
         )
 
     @transaction.atomic
@@ -105,3 +121,37 @@ class AccountService:
         data = clean_progress(payload)
         LearningProgress.objects.update_or_create(usuario=user, defaults={"dados": data})
         return data
+
+    @transaction.atomic
+    def update_profile(self, user, payload: dict) -> dict:
+        """Edita os dados cadastrais da própria conta e devolve o payload atualizado."""
+        registration = getattr(user, "cadastro_plataforma", None)
+        if registration is None:
+            raise ApiError("Cadastro não encontrado para esta conta.", status=400)
+        form = AccountProfileForm(payload, instance=registration)
+        if not form.is_valid():
+            first_error = next(iter(form.errors.values()))[0]
+            raise ApiError(first_error, status=400, errors=form.errors)
+        # Só alterações válidas gastam o limite (corrigir um campo e reenviar não penaliza)
+        self.profile_limiter.hit(f"user:{user.pk}")
+
+        registration = form.save()
+        nome = registration.nome[:150]
+        if user.first_name != nome:
+            user.first_name = nome
+            user.save(update_fields=["first_name"])
+        return account_payload(user)
+
+    def change_password(self, request: HttpRequest, user, payload: dict) -> None:
+        """Troca a senha após conferir a atual e encerra a sessão (é preciso entrar de novo)."""
+        # Toda tentativa conta: senha atual errada repetida é força bruta
+        self.password_limiter.hit(f"user:{user.pk}")
+        form = AccountPasswordForm(payload, user=user)
+        if not form.is_valid():
+            first_error = next(iter(form.errors.values()))[0]
+            raise ApiError(first_error, status=400, errors=form.errors)
+
+        user.set_password(form.cleaned_data["nova_senha"])
+        user.save(update_fields=["password"])
+        # A sessão atual é encerrada: a próxima entrada exige a senha nova
+        logout(request)

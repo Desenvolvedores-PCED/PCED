@@ -209,6 +209,9 @@ RATE_LIMITS = {
     "rv_access": env_str("RATE_LIMIT_RV_ACCESS", "5/h"),
     # Criação de contas: só conta cadastros concluídos (erros de digitação não gastam o limite)
     "account_register": env_str("RATE_LIMIT_ACCOUNT_REGISTER", "20/h"),
+    # Edição do próprio perfil e troca de senha (por conta; a senha conta toda tentativa)
+    "account_profile": env_str("RATE_LIMIT_ACCOUNT_PROFILE", "20/h"),
+    "account_password": env_str("RATE_LIMIT_ACCOUNT_PASSWORD", "10/h"),
     # Fóruns: novos tópicos e respostas por conexão (todos passam pela moderação)
     "forum_post": env_str("RATE_LIMIT_FORUM_POST", "10/h"),
     # Fórum das empresas: novas publicações (moderadas) e participação/envio de resolução

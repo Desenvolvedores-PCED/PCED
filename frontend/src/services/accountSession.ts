@@ -27,6 +27,12 @@ export async function refreshAccount(): Promise<void> {
   }
 }
 
+/** Encerra a sessão só no navegador (o servidor já a encerrou, ex.: após trocar a senha). */
+export function clearAccountSession(): void {
+  stopProgressSync();
+  sessionUserStore().signOut();
+}
+
 /** Sai da conta no servidor e na interface. */
 export async function signOutAccount(): Promise<void> {
   stopProgressSync();

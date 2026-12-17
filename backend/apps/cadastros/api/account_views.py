@@ -78,3 +78,25 @@ def progress(request: HttpRequest) -> JsonResponse:
     else:
         data = service.get_progress(request.user)
     return JsonResponse({"progresso": data})
+
+
+@never_cache
+@csrf_protect
+@require_POST
+@api_errors
+def profile_update(request: HttpRequest) -> JsonResponse:
+    """Edita os dados cadastrais da própria conta (e-mail e categoria não mudam)."""
+    _require_login(request)
+    conta = AccountService().update_profile(request.user, parse_json_body(request))
+    return JsonResponse({"conta": conta})
+
+
+@never_cache
+@csrf_protect
+@require_POST
+@api_errors
+def password_change(request: HttpRequest) -> JsonResponse:
+    """Troca a senha da conta conferindo a senha atual; a sessão é encerrada depois."""
+    _require_login(request)
+    AccountService().change_password(request, request.user, parse_json_body(request))
+    return JsonResponse({"ok": True})

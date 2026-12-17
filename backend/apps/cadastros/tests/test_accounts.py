@@ -20,7 +20,9 @@ NOVA = {
 }
 
 
-class AccountTests(TestCase):
+class AccountApiTestCase(TestCase):
+    """Base com cliente que confere CSRF e atalhos comuns aos testes de conta."""
+
     def setUp(self):
         cache.clear()
         self.client = Client(enforce_csrf_checks=True)
@@ -30,6 +32,15 @@ class AccountTests(TestCase):
         headers = {"HTTP_X_CSRFTOKEN": self.token} if token else {}
         return self.client.post(path, json.dumps(payload or {}), content_type="application/json", **headers)
 
+    def create_account(self, **overrides) -> dict:
+        """Cria uma conta logada pelo formulário de cadastro e devolve o payload da conta."""
+        response = self.post("/api/conta/cadastro/", {**NOVA, **overrides})
+        self.assertEqual(response.status_code, 201)
+        self.token = self.client.get("/api/conta/csrf/").json()["csrfToken"]  # o login renova o token
+        return response.json()["conta"]
+
+
+class AccountTests(AccountApiTestCase):
     def test_register_creates_user_signs_in_and_records_terms(self):
         response = self.post("/api/conta/cadastro/", NOVA)
 
@@ -213,3 +224,178 @@ class RegistrationLimitTests(TestCase):
                 )
 
             self.assertEqual(self.post(NOVA).status_code, 201)
+
+
+PERFIL = {
+    "nome": "Ana Editada",
+    "instituicao": "Universidade Federal da Bahia",
+    "cargo": "Pesquisadora",
+    "area_atuacao": "Engenharia de reservatórios",
+    "curso": "Engenharia de Petróleo",
+    "nivel_formacao": "mestrado",
+    "pais": "Brasil",
+    "estado": "BA",
+}
+
+
+class ProfileUpdateTests(AccountApiTestCase):
+    """Edição dos próprios dados cadastrais: persistência, validação e isolamento."""
+
+    def test_updates_fields_and_returns_the_new_payload(self):
+        self.create_account()
+
+        response = self.post("/api/conta/perfil/", PERFIL)
+
+        self.assertEqual(response.status_code, 200)
+        conta = response.json()["conta"]
+        self.assertEqual(conta["nome"], "Ana Editada")
+        self.assertEqual(conta["instituicao"], "Universidade Federal da Bahia")
+        self.assertEqual(conta["cargo"], "Pesquisadora")
+        self.assertEqual(conta["areaAtuacao"], "Engenharia de reservatórios")
+        self.assertEqual(conta["curso"], "Engenharia de Petróleo")
+        self.assertEqual(conta["nivelFormacao"], "mestrado")
+        self.assertEqual(conta["pais"], "Brasil")
+        self.assertEqual(conta["estado"], "BA")
+        # A sessão continua a mesma e já vê os dados novos
+        self.assertEqual(self.client.get("/api/conta/").json()["conta"]["nome"], "Ana Editada")
+        self.assertEqual(get_user_model().objects.get().first_name, "Ana Editada")
+        # E-mail e categoria não mudam
+        self.assertEqual(conta["email"], "ana@exemplo.com")
+        self.assertEqual(conta["categoria"], "estudante")
+
+    def test_rejects_invalid_names(self):
+        self.create_account()
+
+        for nome in ("A", "=formula", "Nome\x00com controle"):
+            with self.subTest(nome=nome):
+                response = self.post("/api/conta/perfil/", {**PERFIL, "nome": nome})
+                self.assertEqual(response.status_code, 400)
+                self.assertIn("nome", response.json()["errors"])
+
+    def test_institutional_account_still_requires_cargo(self):
+        self.create_account(categoria="empresa", cargo="Diretora")
+        self.token = self.client.get("/api/conta/csrf/").json()["csrfToken"]
+
+        response = self.post("/api/conta/perfil/", {**PERFIL, "cargo": ""})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("cargo", response.json()["errors"])
+
+    def test_requires_login(self):
+        response = self.post("/api/conta/perfil/", PERFIL)
+
+        self.assertEqual(response.status_code, 401)
+
+    def test_rejects_without_csrf_token(self):
+        self.create_account()
+
+        response = self.post("/api/conta/perfil/", PERFIL, token=False)
+
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(RVAccessRegistration.objects.get().nome, "Ana Teste")
+
+    def test_only_changes_your_own_registration(self):
+        self.create_account()
+        other = get_user_model().objects.create_user("outra@exemplo.com", "outra@exemplo.com", SENHA)
+        other_registration = RVAccessRegistration.objects.create(
+            nome="Outra Pessoa",
+            email="outra@exemplo.com",
+            instituicao="Outra Instituição",
+            usuario=other,
+        )
+
+        response = self.post("/api/conta/perfil/", PERFIL)
+
+        self.assertEqual(response.status_code, 200)
+        other_registration.refresh_from_db()
+        self.assertEqual(other_registration.nome, "Outra Pessoa")
+        self.assertEqual(other_registration.instituicao, "Outra Instituição")
+        self.assertEqual(
+            RVAccessRegistration.objects.get(usuario__username="ana@exemplo.com").nome, "Ana Editada"
+        )
+
+
+NOVA_SENHA = "trilha-nova-reconcavo-2027"
+
+
+class PasswordChangeTests(AccountApiTestCase):
+    """Troca de senha: senha atual obrigatória, validadores e sessão mantida."""
+
+    def change(self, **payload):
+        data = {
+            "senha_atual": SENHA,
+            "nova_senha": NOVA_SENHA,
+            "nova_senha_confirmacao": NOVA_SENHA,
+            **payload,
+        }
+        return self.post("/api/conta/senha/", data)
+
+    def test_replaces_password_and_ends_the_session(self):
+        self.create_account()
+
+        response = self.change()
+
+        self.assertEqual(response.status_code, 200)
+        user = get_user_model().objects.get()
+        self.assertTrue(user.check_password(NOVA_SENHA))
+        self.assertFalse(user.check_password(SENHA))
+        # A sessão atual foi encerrada: é preciso entrar de novo, com a senha nova
+        self.assertIsNone(self.client.get("/api/conta/").json()["conta"])
+        self.token = self.client.get("/api/conta/csrf/").json()["csrfToken"]
+        antiga = self.post("/api/conta/entrar/", {"email": "ana@exemplo.com", "senha": SENHA})
+        nova = self.post("/api/conta/entrar/", {"email": "ana@exemplo.com", "senha": NOVA_SENHA})
+        self.assertEqual(antiga.status_code, 400)
+        self.assertEqual(nova.status_code, 200)
+
+    def test_rejects_wrong_current_password(self):
+        self.create_account()
+
+        response = self.change(senha_atual="senha-errada-123")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("senha_atual", response.json()["errors"])
+        self.assertTrue(get_user_model().objects.get().check_password(SENHA))
+
+    def test_rejects_weak_or_mismatched_new_password(self):
+        self.create_account()
+
+        weak = self.change(nova_senha="12345678", nova_senha_confirmacao="12345678")
+        mismatch = self.change(nova_senha_confirmacao="outra-senha-longa-123")
+        same = self.change(nova_senha=SENHA, nova_senha_confirmacao=SENHA)
+
+        self.assertEqual(weak.status_code, 400)
+        self.assertIn("nova_senha", weak.json()["errors"])
+        self.assertEqual(mismatch.status_code, 400)
+        self.assertIn("nova_senha_confirmacao", mismatch.json()["errors"])
+        self.assertEqual(same.status_code, 400)
+        self.assertIn("nova_senha", same.json()["errors"])
+
+    def test_requires_login(self):
+        response = self.change()
+
+        self.assertEqual(response.status_code, 401)
+
+    def test_rejects_without_csrf_token(self):
+        self.create_account()
+
+        response = self.post(
+            "/api/conta/senha/",
+            {"senha_atual": SENHA, "nova_senha": NOVA_SENHA, "nova_senha_confirmacao": NOVA_SENHA},
+            token=False,
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(get_user_model().objects.get().check_password(SENHA))
+
+    def test_every_attempt_counts_against_the_limit(self):
+        from django.conf import settings
+        from django.test import override_settings
+
+        self.create_account()
+        with override_settings(RATE_LIMITS={**settings.RATE_LIMITS, "account_password": "1/h"}):
+            first = self.change(senha_atual="senha-errada-123")
+            second = self.change()
+
+        self.assertEqual(first.status_code, 400)
+        self.assertEqual(second.status_code, 429)
+        self.assertIn("Retry-After", second.headers)

@@ -9,6 +9,8 @@ caracteres de controle (usados em ataques de injeção em logs e planilhas).
 import re
 
 from django import forms
+from django.contrib.auth.password_validation import validate_password
+from django.core.validators import MinLengthValidator
 
 from .models import RVAccessRegistration
 
@@ -39,7 +41,35 @@ _TEXT_FIELDS = {
 }
 
 
-class RVAccessRegistrationForm(forms.ModelForm):
+class CleanTextFieldsMixin:
+    """Limpa os textos livres compartilhados pelo cadastro e pela edição de perfil."""
+
+    def _clean_field(self, name: str) -> str:
+        return _clean_text(self.cleaned_data.get(name, ""), _TEXT_FIELDS[name])
+
+    def clean_nome(self) -> str:
+        return self._clean_field("nome")
+
+    def clean_instituicao(self) -> str:
+        return self._clean_field("instituicao")
+
+    def clean_cargo(self) -> str:
+        return self._clean_field("cargo")
+
+    def clean_area_atuacao(self) -> str:
+        return self._clean_field("area_atuacao")
+
+    def clean_curso(self) -> str:
+        return self._clean_field("curso")
+
+    def clean_pais(self) -> str:
+        return self._clean_field("pais")
+
+    def clean_estado(self) -> str:
+        return self._clean_field("estado")
+
+
+class RVAccessRegistrationForm(CleanTextFieldsMixin, forms.ModelForm):
     """
     Cadastro unificado da plataforma (perfil individual ou de representante institucional).
 
@@ -74,30 +104,6 @@ class RVAccessRegistrationForm(forms.ModelForm):
         for name in ("perfil", "origem", "categoria"):
             self.fields[name].required = False
         self.fields["nome"].min_length = 3
-
-    def _clean_field(self, name: str) -> str:
-        return _clean_text(self.cleaned_data.get(name, ""), _TEXT_FIELDS[name])
-
-    def clean_nome(self) -> str:
-        return self._clean_field("nome")
-
-    def clean_instituicao(self) -> str:
-        return self._clean_field("instituicao")
-
-    def clean_cargo(self) -> str:
-        return self._clean_field("cargo")
-
-    def clean_area_atuacao(self) -> str:
-        return self._clean_field("area_atuacao")
-
-    def clean_curso(self) -> str:
-        return self._clean_field("curso")
-
-    def clean_pais(self) -> str:
-        return self._clean_field("pais")
-
-    def clean_estado(self) -> str:
-        return self._clean_field("estado")
 
     def clean_email(self) -> str:
         return self.cleaned_data["email"].strip().lower()
@@ -153,7 +159,6 @@ class AccountRegistrationForm(RVAccessRegistrationForm):
 
     def clean(self):
         from django.contrib.auth import get_user_model
-        from django.contrib.auth.password_validation import validate_password
 
         data = super().clean()
         senha, confirmacao = data.get("senha"), data.get("senha_confirmacao")
@@ -166,4 +171,80 @@ class AccountRegistrationForm(RVAccessRegistrationForm):
                 validate_password(senha, probe)
             except forms.ValidationError as exc:
                 self.add_error("senha", exc)
+        return data
+
+
+class AccountProfileForm(CleanTextFieldsMixin, forms.ModelForm):
+    """
+    Edição dos próprios dados cadastrais.
+
+    E-mail (é o login) e categoria (define o tipo de conta) ficam de fora de propósito:
+    mudá-los exigiria validar unicidade e poderia escalar privilégios.
+    """
+
+    class Meta:
+        model = RVAccessRegistration
+        fields = [
+            "nome",
+            "instituicao",
+            "cargo",
+            "area_atuacao",
+            "curso",
+            "nivel_formacao",
+            "pais",
+            "estado",
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        nome = self.fields["nome"]
+        nome.min_length = 3
+        nome.validators.append(MinLengthValidator(3))
+        for name in ("instituicao", "cargo", "area_atuacao", "curso", "nivel_formacao", "pais", "estado"):
+            self.fields[name].required = False
+
+    def clean(self):
+        data = super().clean()
+        categoria = self.instance.categoria_efetiva
+        # A conta institucional continua precisando do cargo do(a) representante
+        if categoria in RVAccessRegistration.CATEGORIAS_INSTITUCIONAIS and not data.get("cargo"):
+            self.add_error("cargo", "Informe o cargo do(a) representante.")
+        return data
+
+
+class AccountPasswordForm(forms.Form):
+    """
+    Troca de senha da própria conta.
+
+    Exige a senha atual (quem estiver com a sessão aberta não troca a senha sem conhecê-la) e
+    aplica os mesmos validadores do cadastro à nova senha.
+    """
+
+    senha_atual = forms.CharField(strip=False, max_length=128)
+    nova_senha = forms.CharField(strip=False, max_length=128)
+    nova_senha_confirmacao = forms.CharField(strip=False, max_length=128)
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_senha_atual(self) -> str:
+        senha = self.cleaned_data["senha_atual"]
+        if not self.user.check_password(senha):
+            raise forms.ValidationError("Senha atual incorreta.")
+        return senha
+
+    def clean(self):
+        data = super().clean()
+        nova, confirmacao = data.get("nova_senha"), data.get("nova_senha_confirmacao")
+        if nova and confirmacao and nova != confirmacao:
+            self.add_error("nova_senha_confirmacao", "As senhas não conferem.")
+        elif nova:
+            if nova == data.get("senha_atual"):
+                self.add_error("nova_senha", "A nova senha precisa ser diferente da atual.")
+            else:
+                try:
+                    validate_password(nova, self.user)
+                except forms.ValidationError as exc:
+                    self.add_error("nova_senha", exc)
         return data

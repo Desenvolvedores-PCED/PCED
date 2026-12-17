@@ -268,6 +268,25 @@ export interface DemandInterestResponse {
   interessados: number;
 }
 
+/** Campos editáveis do próprio cadastro (e-mail e categoria não mudam). */
+export interface AccountProfileUpdate {
+  nome: string;
+  instituicao: string;
+  cargo: string;
+  area_atuacao: string;
+  curso: string;
+  nivel_formacao: EducationLevel | "";
+  pais: string;
+  estado: string;
+}
+
+/** Troca de senha: exige a senha atual e a confirmação da nova. */
+export interface PasswordChange {
+  senha_atual: string;
+  nova_senha: string;
+  nova_senha_confirmacao: string;
+}
+
 export interface AssistantConfig {
   iaAtiva: boolean;
   turnstileSiteKey: string;
